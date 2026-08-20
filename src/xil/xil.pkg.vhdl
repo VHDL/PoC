@@ -110,8 +110,6 @@ package xil is
 		LastIndex => 0
 	);
 
-	function get_DNABITS return natural;
-
 	type T_ALARM_MODE is (ALARM_MODE_HYSTERESIS, ALARM_MODE_WINDOW);
 
 	function get_valueSysMon_SYSMONE4_USplus_OverTempUpper(temp : real) return std_logic_vector;
@@ -136,13 +134,13 @@ package xil is
 
 	component xil_DNAPort is
 		generic (
-			SIM_DNA_VALUE : bit_vector := resize("0", get_DNABITS)   -- DNA value for simulation
+			SIM_DNA_VALUE : bit_vector := resize("0", THIS_DEVICE.DNA_BITS)   -- DNA value for simulation
 		);
 		port (
 			Clock   : in  std_logic;
 			Reset   : in  std_logic;
 			Valid   : out std_logic;
-			DataOut : out std_logic_vector(get_DNABITS -1 downto 0)
+			DataOut : out std_logic_vector(THIS_DEVICE.DNA_BITS - 1 downto 0)
 		);
 	end component;
 
@@ -157,19 +155,6 @@ end package;
 
 
 package body xil is
-
-	function get_DNABITS return natural is
-	begin
-		case THIS_DEVICE.DevSeries is
-			when DEVICE_SERIES_7_SERIES     => return 64;
-			when DEVICE_SERIES_ULTRASCALE_PLUS |
-				 DEVICE_SERIES_ULTRASCALE   => return 96;
-			when others => 
-				report "DNABITS not implemented for selected device!" severity failure;
-				return 0;
-		end case;
-	end function;
-
 	--calculations based on UG580, section "Over Temperature Automatic Shutdown"
 
 	function get_valueSysMon_SYSMONE4_USplus_OverTempUpper(temp : real) return std_logic_vector is
