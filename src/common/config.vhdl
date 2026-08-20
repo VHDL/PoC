@@ -453,41 +453,41 @@ package config is
 	);
 
 	type T_DEVICE_SERIES is (
-    DEVICE_SERIES_UNKNOWN,
-    DEVICE_SERIES_GENERIC,
+		DEVICE_SERIES_UNKNOWN,
+		DEVICE_SERIES_GENERIC,
 
-    -- AMD / Xilinx
-    DEVICE_SERIES_7_SERIES,
-    DEVICE_SERIES_ULTRASCALE,
-    DEVICE_SERIES_ULTRASCALE_PLUS,
-    DEVICE_SERIES_VERSAL,
+		-- AMD / Xilinx
+		DEVICE_SERIES_7_SERIES,
+		DEVICE_SERIES_ULTRASCALE,
+		DEVICE_SERIES_ULTRASCALE_PLUS,
+		DEVICE_SERIES_VERSAL,
 
-    -- Intel / Altera
-    DEVICE_SERIES_CYCLONE_10_GX,
-    DEVICE_SERIES_ARRIA_10,
-    DEVICE_SERIES_STRATIX_10,
-    DEVICE_SERIES_AGILEX,
+		-- Intel / Altera
+		DEVICE_SERIES_CYCLONE_10_GX,
+		DEVICE_SERIES_ARRIA_10,
+		DEVICE_SERIES_STRATIX_10,
+		DEVICE_SERIES_AGILEX,
 
-    -- Lattice
-    DEVICE_SERIES_ECP5,
-    DEVICE_SERIES_MACHXO2,
-    DEVICE_SERIES_MACHXO3,
-    DEVICE_SERIES_CROSSLINK_NX,
-    DEVICE_SERIES_CERTUS_NX,
-    DEVICE_SERIES_CERTUSPRO_NX,
-    DEVICE_SERIES_MACHXO5_NX,
-    DEVICE_SERIES_AVANT,
-    DEVICE_SERIES_ICE40,
+		-- Lattice
+		DEVICE_SERIES_ECP5,
+		DEVICE_SERIES_MACHXO2,
+		DEVICE_SERIES_MACHXO3,
+		DEVICE_SERIES_CROSSLINK_NX,
+		DEVICE_SERIES_CERTUS_NX,
+		DEVICE_SERIES_CERTUSPRO_NX,
+		DEVICE_SERIES_MACHXO5_NX,
+		DEVICE_SERIES_AVANT,
+		DEVICE_SERIES_ICE40,
 
-    -- Microchip
-    DEVICE_SERIES_POLARFIRE,
-    DEVICE_SERIES_POLARFIRE_SOC,
-    DEVICE_SERIES_SMARFUSION2,
-    DEVICE_SERIES_IGLOO2,
+		-- Microchip
+		DEVICE_SERIES_POLARFIRE,
+		DEVICE_SERIES_POLARFIRE_SOC,
+		DEVICE_SERIES_SMARFUSION2,
+		DEVICE_SERIES_IGLOO2,
 
-    -- Efinix
-    DEVICE_SERIES_TRION,
-    DEVICE_SERIES_TITANIUM
+		-- Efinix
+		DEVICE_SERIES_TRION,
+		DEVICE_SERIES_TITANIUM
 	);
 
 	-- List of known devices
@@ -920,56 +920,56 @@ package body config is
 
 	-- some devices share some common features: e.g. XADC, BlockRAM, ...
 	function DEVICE_SERIES(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE_SERIES is
-    constant DEV : T_DEVICE := DEVICE(DeviceString);
-begin
-    case DEV is
-        when DEVICE_GENERIC =>
-            return DEVICE_SERIES_GENERIC;
+		constant DEV : T_DEVICE := DEVICE(DeviceString);
+	begin
+		case DEV is
+				when DEVICE_GENERIC =>
+						return DEVICE_SERIES_GENERIC;
 
-        -- AMD / Xilinx
-        when DEVICE_ARTIX7
-           | DEVICE_KINTEX7
-           | DEVICE_VIRTEX7
-           | DEVICE_ZYNQ7
-           | DEVICE_SPARTAN7 =>
-            return DEVICE_SERIES_7_SERIES;
+				-- AMD / Xilinx
+				when DEVICE_ARTIX7
+						| DEVICE_KINTEX7
+						| DEVICE_VIRTEX7
+						| DEVICE_ZYNQ7
+						| DEVICE_SPARTAN7 =>
+						return DEVICE_SERIES_7_SERIES;
 
-        when DEVICE_KINTEX_ULTRA
-           | DEVICE_VIRTEX_ULTRA =>
-            return DEVICE_SERIES_ULTRASCALE;
+				when DEVICE_KINTEX_ULTRA
+						| DEVICE_VIRTEX_ULTRA =>
+						return DEVICE_SERIES_ULTRASCALE;
 
-        when DEVICE_KINTEX_ULTRA_PLUS
-           | DEVICE_VIRTEX_ULTRA_PLUS
-           | DEVICE_ZYNQ_ULTRA_PLUS =>
-            return DEVICE_SERIES_ULTRASCALE_PLUS;
+				when DEVICE_KINTEX_ULTRA_PLUS
+						| DEVICE_VIRTEX_ULTRA_PLUS
+						| DEVICE_ZYNQ_ULTRA_PLUS =>
+						return DEVICE_SERIES_ULTRASCALE_PLUS;
 
-        -- Intel / Altera
-        when DEVICE_ARRIA10 =>
-            return DEVICE_SERIES_ARRIA_10;
+				-- Intel / Altera
+				when DEVICE_ARRIA10 =>
+						return DEVICE_SERIES_ARRIA_10;
 
-        when DEVICE_STRATIX10 =>
-            return DEVICE_SERIES_STRATIX_10;
+				when DEVICE_STRATIX10 =>
+						return DEVICE_SERIES_STRATIX_10;
 
-        -- Lattice
-        when DEVICE_ECP5 =>
-            return DEVICE_SERIES_ECP5;
+				-- Lattice
+				when DEVICE_ECP5 =>
+						return DEVICE_SERIES_ECP5;
 
-        when DEVICE_MACHXO2 =>
-            return DEVICE_SERIES_MACHXO2;
+				when DEVICE_MACHXO2 =>
+						return DEVICE_SERIES_MACHXO2;
 
-        when DEVICE_ICE40 =>
-            return DEVICE_SERIES_ICE40;
+				when DEVICE_ICE40 =>
+						return DEVICE_SERIES_ICE40;
 
-        -- Microchip / Microsemi
-        when DEVICE_POLARFIRE =>
-            return DEVICE_SERIES_POLARFIRE;
+				-- Microchip / Microsemi
+				when DEVICE_POLARFIRE =>
+						return DEVICE_SERIES_POLARFIRE;
 
-        when DEVICE_SMARTFUSION2 =>
-            return DEVICE_SERIES_SMARFUSION2;
+				when DEVICE_SMARTFUSION2 =>
+						return DEVICE_SERIES_SMARFUSION2;
 
-        when others =>
-            return DEVICE_SERIES_UNKNOWN;
-    end case;
+				when others =>
+						return DEVICE_SERIES_UNKNOWN;
+		end case;
 end function;
 
 	function DEVICE_GENERATION(DeviceString : string := C_DEVICE_STRING_EMPTY) return natural is
@@ -1142,7 +1142,7 @@ end function;
 	end function;
 
 	function DNA_BITS(
-    DeviceString : string := C_DEVICE_STRING_EMPTY
+		DeviceString : string := C_DEVICE_STRING_EMPTY
 	) return natural is
 			constant SERIES : T_DEVICE_SERIES := DEVICE_SERIES(DeviceString);
 	begin
