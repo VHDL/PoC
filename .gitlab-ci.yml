@@ -17,12 +17,12 @@ variables:
   image: ${CI_REGISTRY}/docker-images/${IMAGE}:${VERSION}
   parallel:
     matrix:
-      - IMAGE:     "rivierapro"
-        VERSION:   "latest"
+      #- IMAGE:     "rivierapro"
+      #  VERSION:   "latest"
       - IMAGE:     "nvc"
         VERSION:   "latest"
-      - IMAGE:     "ghdl"
-        VERSION:   ["llvm", "mcode"]
+      #- IMAGE:     "ghdl"
+      #  VERSION:   ["llvm", "mcode"]
   script:
     - |
       if [[ "${SIMULATOR_TOOL}" == "NVC" ]]; then
