@@ -168,35 +168,23 @@ MikTeX:
 pages:
   stage: GitLabPages
   image: ${CI_REGISTRY}/docker-images/base-image:alpine
-  parallel:
-    matrix:
-      - IMAGE:   "nvc"
-        VERSION: "latest"
-      - IMAGE:   "ghdl"
-        VERSION: "llvm"
   needs:
-    - job: PoC-sim  # main only
+    - job: Sphinx
       artifacts: true
-      parallel:
-        matrix:
-          - IMAGE:   $[[ matrix.IMAGE ]]
-            VERSION: $[[ matrix.VERSION ]]
-      optional: true
+#    - job: MikTeX
+#      artifacts: true
   rules:
-    - if: >
-        $SIMULATOR_PAGES == "$[[ matrix.IMAGE ]]" &&
-        $CI_PIPELINE_SOURCE == "push" &&
-        $CI_COMMIT_BRANCH =~ /^(main|master|dev)$/
-  variables:
-    GIT_SUBMODULE_STRATEGY: normal
-  pages: true
+    #- if: >
+    #    $SIMULATOR_PAGES == "$[[ matrix.IMAGE ]]" &&
+    #    $CI_PIPELINE_SOURCE == "push" &&
+    #    $CI_COMMIT_BRANCH =~ /^(main|master|dev)$/
   before_script:
     - apk update
     - apk add tree
   script:
     - CopyDir docs/_build/html public
     #- CopyFile PoC.pdf  public
-    #- tree public
+    - tree .
   after_script:
     - echo "Pages accessible at ${CI_PAGES_URL}"
   artifacts:
