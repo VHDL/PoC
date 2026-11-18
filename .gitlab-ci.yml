@@ -175,9 +175,8 @@ pages:
 #      artifacts: true
   rules:
     - if: >
-        $SIMULATOR_PAGES == "$[[ matrix.IMAGE ]]" &&
         $CI_PIPELINE_SOURCE == "push" &&
-        $CI_COMMIT_BRANCH =~ /^(main|master|dev|plc2/master|plc2/release)$/
+        $CI_COMMIT_BRANCH =~ /^(main|master|dev|plc2\/master|plc2\/release)$/
   before_script:
     - apk update
     - apk add tree
