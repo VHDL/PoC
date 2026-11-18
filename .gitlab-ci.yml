@@ -17,12 +17,12 @@ variables:
   image: ${CI_REGISTRY}/docker-images/${IMAGE}:${VERSION}
   parallel:
     matrix:
-      #- IMAGE:     "rivierapro"
-      #  VERSION:   "latest"
+      - IMAGE:     "rivierapro"
+        VERSION:   "latest"
       - IMAGE:     "nvc"
         VERSION:   "latest"
-      #- IMAGE:     "ghdl"
-      #  VERSION:   ["llvm", "mcode"]
+      - IMAGE:     "ghdl"
+        VERSION:   ["llvm", "mcode"]
   script:
     - |
       if [[ "${SIMULATOR_TOOL}" == "NVC" ]]; then
@@ -174,10 +174,10 @@ pages:
 #    - job: MikTeX
 #      artifacts: true
   rules:
-    #- if: >
-    #    $SIMULATOR_PAGES == "$[[ matrix.IMAGE ]]" &&
-    #    $CI_PIPELINE_SOURCE == "push" &&
-    #    $CI_COMMIT_BRANCH =~ /^(main|master|dev)$/
+    - if: >
+        $SIMULATOR_PAGES == "$[[ matrix.IMAGE ]]" &&
+        $CI_PIPELINE_SOURCE == "push" &&
+        $CI_COMMIT_BRANCH =~ /^(main|master|dev|plc2/master|plc2/release)$/
   before_script:
     - apk update
     - apk add tree
