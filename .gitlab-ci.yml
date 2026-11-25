@@ -173,15 +173,15 @@ pages:
       artifacts: true
 #    - job: MikTeX
 #      artifacts: true
-  rules:
-    - if: >
-        $CI_PIPELINE_SOURCE == "push" &&
-        $CI_COMMIT_BRANCH =~ /^(main|master|dev|plc2\/master|plc2\/release)$/
+  #rules:
+  #  - if: >
+  #      $CI_PIPELINE_SOURCE == "push" &&
+  #      $CI_COMMIT_BRANCH =~ /^(main|master|dev|plc2\/master|plc2\/release)$/
   before_script:
     - apk update
     - apk add tree
   script:
-    - CopyDir docs/_build/html public
+    - CopyDir docs/_build/html/* public
     #- CopyFile PoC.pdf  public
     - tree .
   after_script:
