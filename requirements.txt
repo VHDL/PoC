@@ -1,2 +1,0 @@
-colorama >= 0.4.6
-py-flags >= 1.1.2
