@@ -77,7 +77,7 @@ If ``OUTSTANDING_REQ`` is:
   critical path (clock-to-output delay) for ``cpu_rdy``, the throughput is
   degraded to one request per 2 clock cycles at maximum.
 
-* 2: then 2 requests are buffered by :ref:`IP/fifo_glue`. This setting has
+* 2: then 2 requests are buffered by a FIFO. This setting has
   the lowest area requirements without degrading the performance.
 
 * >2: then the requests are buffered by :ref:`IP/fifo_cc_got`. The number of

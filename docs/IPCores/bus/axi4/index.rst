@@ -1,6 +1,6 @@
 .. _NS/axi4:
 .. index::
-   see: axi4
+   see: axi4; AXI4
 
 PoC.bus.axi4
 ============

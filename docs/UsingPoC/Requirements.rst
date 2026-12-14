@@ -139,7 +139,6 @@ SmartGit or SourceTree
 
 .. rubric:: Footnotes
 
-.. [#f1] Xilinx discontinued ISE since Oct. 2013. The last release was 14.7.
 .. [#f2] Due to numerous bugs in the Xilinx Vivado Synthesis (incl. 2016.1), PoC
    can offer only a restricted Vivado support. See PoC's ``Vivado`` branch for a
    set of workarounds. The list of issues is documented on the

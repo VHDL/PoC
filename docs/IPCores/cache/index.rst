@@ -9,7 +9,7 @@ The namespace `PoC.cache` offers different cache implementations.
 
  * :ref:`IP/cache_CPU`: Cache with cache controller to be used within a CPU.
 
- * :ref:`IP/cache_Memory`: Cache with :ref:`INT:PoC.Memory` interface on the "CPU" side.
+ * :ref:`IP/cache_Memory`: Cache with :ref:`INT:PoC.Mem` interface on the "CPU" side.
 
  * :ref:`IP/cache_Parallel`: Cache with parallel tag-unit and data memory (using infered memory).
 

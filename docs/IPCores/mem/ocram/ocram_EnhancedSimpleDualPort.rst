@@ -1,8 +1,5 @@
 .. _IP/ocram_EnhancedSimpleDualPort:
 
-PoC.mem.ocram.esdp
-.. _IP/ocram_EnhancedSimpleDualPort:
-
 PoC.mem.ocram.EnhancedSimpleDualPort
 ####################################
 

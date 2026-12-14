@@ -20,7 +20,6 @@ These are arithmetic entities....
  * :ref:`IP/arith_Counter_Ring`
  * :ref:`IP/arith_Divider`
  * :ref:`IP/arith_FirstOne`
- * :ref:`IP/arith_muls_wide`
  * :ref:`IP/arith_Prefix_And`
  * :ref:`IP/arith_Prefix_Or`
  * :ref:`IP/arith_PRNG`

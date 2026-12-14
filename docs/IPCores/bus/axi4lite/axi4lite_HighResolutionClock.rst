@@ -5,7 +5,7 @@
 axi4lite_HighResolutionClock
 ############################
 
-Based on :ref:`IP/axi4lite_Register`, :ref:`IP/clock_highresolution`
+Based on :ref:`IP/axi4lite_Register`, ``PoC.misc.clock.HighResolution``
 
 .. todo::
 
