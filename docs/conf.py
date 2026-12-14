@@ -304,6 +304,13 @@ todo_link_only = True
 
 
 # ==============================================================================
+# sphinxcontrib.wavedrom
+# ==============================================================================
+# Render waveforms for non-HTML builders (e.g. LaTeX) with the Python implementation 'wavedrom' instead of
+# 'npx wavedrom-cli', which isn't available in the CI image.
+render_using_wavedrompy = True
+
+# ==============================================================================
 # sphinx-reports
 # ==============================================================================
 pyTooling_Unittest_Testsuites  = {
