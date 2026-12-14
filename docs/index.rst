@@ -64,14 +64,14 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
 .. attention:: v3.0.0
 
-   .. rublic:: Planned Additions
+   .. rubric:: Planned Additions
 
    * AXI4 multiplexer / demultiplexer
    * AXI4-Lite multiplexer / demultiplexer
 
-   .. rublic:: Planned Changes
+   .. rubric:: Planned Changes
 
-   * Rename branch ``master`` to ``main```
+   * Rename branch ``master`` to ``main``
    * Restructure AXI4 subdirectories.
    * Whitespace fixes.
    * ``axi4lite_VersionRegister``

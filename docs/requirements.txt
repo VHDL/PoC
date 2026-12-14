@@ -14,7 +14,7 @@ autoapi >= 2.0.1
 sphinx_design ~= 0.8.0
 sphinx-copybutton >= 0.5.2
 sphinx_autodoc_typehints ~= 3.17
-pyTooling.Sphinx ~= 1.1
+pyTooling.Sphinx[reports] ~= 1.1
 #pyedaa.osvvm ~= 0.8
 
 sphinxcontrib-wavedrom ~= 3.0
