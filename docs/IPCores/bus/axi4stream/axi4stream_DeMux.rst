@@ -16,7 +16,7 @@ PoC.bus.axi4stream.DeMux
 
 A generic AXI4-Stream de-multiplexer.
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 .. rubric:: Entity Declaration:
 

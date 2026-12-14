@@ -19,7 +19,7 @@ PoC.net.ipv4.RX
       * |gh-src| :pocsrc:`Sourcecode <net/ipv4/ipv4_RX.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/ipv4/ipv4_RX_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

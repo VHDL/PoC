@@ -19,7 +19,7 @@ PoC.net.mdio.Controller
       * |gh-src| :pocsrc:`Sourcecode <net/mdio/mdio_Controller.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mdio/mdio_Controller_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

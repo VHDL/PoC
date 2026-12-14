@@ -19,7 +19,7 @@ PoC.net.udp.Wrapper
       * |gh-src| :pocsrc:`Sourcecode <net/udp/udp_Wrapper.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/udp/udp_Wrapper_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

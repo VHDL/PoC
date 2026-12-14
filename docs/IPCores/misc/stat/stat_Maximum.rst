@@ -19,7 +19,7 @@ PoC.misc.stat.Maximum
       * |gh-src| :pocsrc:`Sourcecode <misc/stat/stat_Maximum.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/stat/stat_Maximum_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

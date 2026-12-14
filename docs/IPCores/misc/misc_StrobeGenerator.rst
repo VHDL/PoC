@@ -19,7 +19,7 @@ PoC.misc.StrobeGenerator
       * |gh-src| :pocsrc:`Sourcecode <misc/misc_StrobeGenerator.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/misc_StrobeGenerator_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

@@ -19,7 +19,7 @@ PoC.io.iic.IICSwitch_PCA9548A
       * |gh-src| :pocsrc:`Sourcecode <io/iic/iic_IICSwitch_PCA9548A.vhdl>`
       * |gh-tb| :poctb:`Testbench <io/iic/iic_IICSwitch_PCA9548A_tb.vhdl>`
 
-.. TODO:: No documentation available. TODO
+.. todo:: No documentation available. TODO
 
 
 

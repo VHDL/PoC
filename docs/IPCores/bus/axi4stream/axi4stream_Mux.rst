@@ -16,7 +16,7 @@ PoC.bus.axi4stream.Mux
 
 A generic AXI4-Stream multiplexer.
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 .. rubric:: Entity Declaration:
 

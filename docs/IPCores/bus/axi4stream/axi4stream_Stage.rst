@@ -16,7 +16,7 @@ PoC.bus.axi4stream.Stage
 
 A generic AXI4-Stream Stage (Two-Stage FIFO).
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 .. rubric:: Entity Declaration:
 

@@ -222,7 +222,7 @@ Agreement (CLA).
 9. Keep your ``master`` up-to-date
 ===================================
 
-.. TODO:: undocumented
+.. todo:: undocumented
 
 
 Give us Feedback

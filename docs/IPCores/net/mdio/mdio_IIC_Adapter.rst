@@ -19,7 +19,7 @@ PoC.net.mdio.IIC_Adapter
       * |gh-src| :pocsrc:`Sourcecode <net/mdio/mdio_IIC_Adapter.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mdio/mdio_IIC_Adapter_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

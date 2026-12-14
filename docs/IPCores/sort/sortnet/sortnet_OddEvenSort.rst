@@ -19,7 +19,7 @@ PoC.sort.sortnet.OddEvenSort
       * |gh-src| :pocsrc:`Sourcecode <sort/sortnet/sortnet_OddEvenSort.vhdl>`
       * |gh-tb| :poctb:`Testbench <sort/sortnet/sortnet_OddEvenSort_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

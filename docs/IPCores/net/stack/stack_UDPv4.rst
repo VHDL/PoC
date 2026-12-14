@@ -19,7 +19,7 @@ PoC.net.stack.UDPv4
       * |gh-src| :pocsrc:`Sourcecode <net/stack/stack_UDPv4.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/stack/stack_UDPv4_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

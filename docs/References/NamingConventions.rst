@@ -2,7 +2,7 @@
 Naming Conventions
 ##################
 
-.. TODO:: Write an intruduction paragraph for this page.
+.. todo:: Write an intruduction paragraph for this page.
 
 
 Root Directory Overview (PoCRoot)

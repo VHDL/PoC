@@ -15,7 +15,7 @@ PoC.bus.axi4stream.FIFO_TempGot
       * |gh-src| :pocsrc:`Sourcecode <bus/axi4stream/axi4stream_FIFO_TempGot.vhdl>`
 
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 .. rubric:: Entity Declaration:
 

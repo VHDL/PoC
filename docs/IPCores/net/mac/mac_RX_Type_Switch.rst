@@ -19,7 +19,7 @@ PoC.net.mac.RX_Type_Switch
       * |gh-src| :pocsrc:`Sourcecode <net/mac/mac_RX_Type_Switch.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mac/mac_RX_Type_Switch_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

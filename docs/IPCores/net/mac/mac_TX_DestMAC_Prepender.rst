@@ -19,7 +19,7 @@ PoC.net.mac.TX_DestMAC_Prepender
       * |gh-src| :pocsrc:`Sourcecode <net/mac/mac_TX_DestMAC_Prepender.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mac/mac_TX_DestMAC_Prepender_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

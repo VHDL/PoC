@@ -19,7 +19,7 @@ PoC.mem.lut.Sine
       * |gh-src| :pocsrc:`Sourcecode <mem/lut/lut_Sine.vhdl>`
       * |gh-tb| :poctb:`Testbench <mem/lut/lut_Sine_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

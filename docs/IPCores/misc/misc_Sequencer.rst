@@ -19,7 +19,7 @@ PoC.misc.Sequencer
       * |gh-src| :pocsrc:`Sourcecode <misc/misc_Sequencer.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/misc_Sequencer_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 
