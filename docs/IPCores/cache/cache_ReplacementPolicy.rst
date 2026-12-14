@@ -1,23 +1,23 @@
-.. _IP/cache_replacement_policy:
+.. _IP/cache_ReplacementPolicy:
 
-PoC.cache.replacement_policy
-############################
+PoC.cache.ReplacementPolicy
+###########################
 
 .. only:: html
 
    .. |gh-src| image:: /_static/logos/GitHub-Mark-32px.png
                :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/src/cache/cache_replacement_policy.vhdl
+               :target: https://github.com/VHDL/PoC/blob/main/src/cache/cache_ReplacementPolicy.vhdl
                :alt: Source Code on GitHub
    .. |gh-tb| image:: /_static/logos/GitHub-Mark-32px.png
                :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/tb/cache/cache_replacement_policy_tb.vhdl
+               :target: https://github.com/VHDL/PoC/blob/main/tb/cache/cache_ReplacementPolicy_tb.vhdl
                :alt: Source Code on GitHub
 
    .. sidebar:: GitHub Links
 
-      * |gh-src| :pocsrc:`Sourcecode <cache/cache_replacement_policy.vhdl>`
-      * |gh-tb| :poctb:`Testbench <cache/cache_replacement_policy_tb.vhdl>`
+      * |gh-src| :pocsrc:`Sourcecode <cache/cache_ReplacementPolicy.vhdl>`
+      * |gh-tb| :poctb:`Testbench <cache/cache_ReplacementPolicy_tb.vhdl>`
 
 
 **Supported policies:**
@@ -67,14 +67,15 @@ cache set (see above).
 
 .. rubric:: Entity Declaration:
 
-.. literalinclude:: ../../../src/cache/cache_replacement_policy.vhdl
+.. literalinclude:: ../../../src/cache/cache_ReplacementPolicy.vhdl
    :language: vhdl
    :tab-width: 2
    :linenos:
-   :lines: 85-104
+   :start-at: entity cache_ReplacementPolicy is
+   :end-at: end entity;
 
 
 
 .. only:: latex
 
-   Source file: :pocsrc:`cache/cache_replacement_policy.vhdl <cache/cache_replacement_policy.vhdl>`
+   Source file: :pocsrc:`cache/cache_ReplacementPolicy.vhdl <cache/cache_ReplacementPolicy.vhdl>`

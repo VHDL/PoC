@@ -3,21 +3,8 @@
 PoC.io.vga.timing
 #################
 
-.. only:: html
+.. note:: The sources of this IP core are not published, yet.
 
-   .. |gh-src| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/src/io/vga/vga_timing.vhdl
-               :alt: Source Code on GitHub
-   .. |gh-tb| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/tb/io/vga/vga_timing_tb.vhdl
-               :alt: Source Code on GitHub
-
-   .. sidebar:: GitHub Links
-
-      * |gh-src| :pocsrc:`Sourcecode <io/vga/vga_timing.vhdl>`
-      * |gh-tb| :poctb:`Testbench <io/vga/vga_timing_tb.vhdl>`
 
 Configuration:
 --------------
@@ -59,19 +46,3 @@ beam_on is '1' iff both xvalid and yvalid = '1'.
 xpos and ypos also show the pixel location during blanking.
 This might be useful in some applications. But be careful, that the ranges
 differ between SMT and CVT.
-
-
-
-.. rubric:: Entity Declaration:
-
-.. literalinclude:: ../../../../src/io/vga/vga_timing.vhdl
-   :language: vhdl
-   :tab-width: 2
-   :linenos:
-   :lines: 80-96
-
-
-
-.. only:: latex
-
-   Source file: :pocsrc:`io/vga/vga_timing.vhdl <io/vga/vga_timing.vhdl>`

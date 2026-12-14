@@ -16,4 +16,4 @@ These are I2C entities....
    iic_BusController <iic_BusController>
    iic_Controller <iic_Controller>
    iic_Controller_SFF8431 <iic_Controller_SFF8431>
-   iic_Switch_PCA9548A <iic_Switch_PCA9548A>
+   iic_IICSwitch_PCA9548A <iic_IICSwitch_PCA9548A>

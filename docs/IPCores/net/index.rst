@@ -14,6 +14,7 @@ These are bus entities....
  * :ref:`NS/ipv4`
  * :ref:`NS/ipv6`
  * :ref:`NS/mac`
+ * :ref:`NS/mdio`
  * :ref:`NS/ndp`
  * :ref:`NS/stack`
  * :ref:`NS/udp`
@@ -33,6 +34,7 @@ These are bus entities....
    ipv4 <ipv4/index>
    ipv6 <ipv6/index>
    mac <mac/index>
+   mdio <mdio/index>
    ndp <ndp/index>
    stack <stack/index>
    udp <udp/index>

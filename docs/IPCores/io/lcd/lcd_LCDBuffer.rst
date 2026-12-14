@@ -3,36 +3,7 @@
 PoC.io.lcd.LCDBuffer
 ####################
 
-.. only:: html
+.. note:: The sources of this IP core are not published, yet.
 
-   .. |gh-src| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/src/io/lcd/lcd_LCDBuffer.vhdl
-               :alt: Source Code on GitHub
-   .. |gh-tb| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/tb/io/lcd/lcd_LCDBuffer_tb.vhdl
-               :alt: Source Code on GitHub
-
-   .. sidebar:: GitHub Links
-
-      * |gh-src| :pocsrc:`Sourcecode <io/lcd/lcd_LCDBuffer.vhdl>`
-      * |gh-tb| :poctb:`Testbench <io/lcd/lcd_LCDBuffer_tb.vhdl>`
 
 .. TODO:: No documentation available.
-
-
-
-.. rubric:: Entity Declaration:
-
-.. literalinclude:: ../../../../src/io/lcd/lcd_LCDBuffer.vhdl
-   :language: vhdl
-   :tab-width: 2
-   :linenos:
-   :lines: 42-58
-
-
-
-.. only:: latex
-
-   Source file: :pocsrc:`io/lcd/lcd_LCDBuffer.vhdl <io/lcd/lcd_LCDBuffer.vhdl>`

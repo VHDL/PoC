@@ -3,18 +3,7 @@
 WordAligner
 ###########
 
+.. note:: The sources of this IP core are not published, yet.
+
+
 .. TODO:: No documentation available.
-
-
-.. rubric:: Entity Declaration:
-
-.. literalinclude:: ../../../src/misc/misc_WordAligner.vhdl
-   :language: vhdl
-   :tab-width: 2
-   :linenos:
-   :lines: 39-52
-
-Source file: `misc/misc_WordAligner.vhdl <https://github.com/VHDL/PoC/blob/main/src/misc/misc_WordAligner.vhdl>`_
-
-
-
