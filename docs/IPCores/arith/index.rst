@@ -39,6 +39,7 @@ These are arithmetic entities....
    :hidden:
 
    arith_Adder_Wide <arith_Adder_Wide>
+   arith_cca <arith_cca>
    arith_CarryChain_inc <arith_CarryChain_inc>
    arith_Convert_Binary2BCD <arith_Convert_Binary2BCD>
    arith_Counter_BCD <arith_Counter_BCD>
@@ -47,7 +48,6 @@ These are arithmetic entities....
    arith_Counter_Ring <arith_Counter_Ring>
    arith_Divider <arith_Divider>
    arith_FirstOne <arith_FirstOne>
-   arith_muls_wide <arith_muls_wide>
    arith_Prefix_And <arith_Prefix_And>
    arith_Prefix_Or <arith_Prefix_Or>
    arith_PRNG <arith_PRNG>

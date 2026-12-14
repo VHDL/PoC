@@ -19,8 +19,8 @@ PoC.bus.axi4
 .. toctree::
    :hidden:
 
-   axi4 Package <axi4>
+   axi4 Package <axi4.pkg>
    axi4_OSVVM Package <axi4_OSVVM>
    FIFO <axi4_FIFO>
    FIFO_CDC <axi4_FIFO_CDC>
-   AXI4Lite_Converter <AXI4Lite_Converter>
+   AXI4Lite_Converter <axi4_AXI4Lite_Converter>

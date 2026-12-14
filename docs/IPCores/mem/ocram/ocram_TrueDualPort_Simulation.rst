@@ -43,4 +43,4 @@ correct Mixed-Port Read-During-Write Behavior and handles X propagation.
 
 .. only:: latex
 
-   Source file: :pocsrc:`mem/ocram/ocram_TrueDualPort_simSimulation.vhdl <mem/ocram/ocram_TrueDualPort_Simulation.vhdl>`
+   Source file: :pocsrc:`mem/ocram/ocram_TrueDualPort_Simulation.vhdl <mem/ocram/ocram_TrueDualPort_Simulation.vhdl>`

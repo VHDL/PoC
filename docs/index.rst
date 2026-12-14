@@ -223,7 +223,6 @@ following `biblatex <https://www.ctan.org/pkg/biblatex>`_ entry to cite us:
    unittests/index
    References/CommandReference
    References/Database
-   PyInfrastructure/index
    More ... <References/more>
 
 .. raw:: latex
@@ -237,16 +236,3 @@ following `biblatex <https://www.ctan.org/pkg/biblatex>`_ entry to cite us:
    ChangeLog/index
    Glossary
    genindex
-
-.. ifconfig:: visibility in ('PoCInternal')
-
-   .. raw:: latex
-
-      \part{Main Internal}
-
-   .. toctree::
-      :caption: Internal
-      :hidden:
-
-      Internal/ToDo
-      Internal/Sphinx

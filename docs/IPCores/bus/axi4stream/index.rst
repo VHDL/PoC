@@ -22,7 +22,7 @@ PoC.bus.axi4stream
 .. toctree::
    :hidden:
 
-   axi4stream Package <axi4stream>
+   axi4stream Package <axi4stream.pkg>
    Mux <axi4stream_Mux>
    DeMux <axi4stream_DeMux>
    Stage <axi4stream_Stage>

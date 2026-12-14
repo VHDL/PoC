@@ -29,7 +29,7 @@ The namespace `PoC.cache` offers different cache implementations.
 
 
 .. toctree::
-:hidden:
+   :hidden:
 
    cache_CPU <cache_CPU>
    cache_Memory <cache_Memory>
