@@ -134,6 +134,7 @@ Sphinx:
     matrix:
       - SPHINX_BUILDER: ["html", "latex"]
   before_script:
+    - apk add --no-cache cairo libxcb-dev    # sphinxcontrib.wavedrom -> cairosvg -> cairocffi/xcffib load libcairo and libxcb.so
     - pip install -U -r docs/requirements.txt
   script:
     - cd docs
