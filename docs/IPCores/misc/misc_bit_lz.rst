@@ -24,7 +24,7 @@ An LZ77-based bit stream compressor.
 
 .. rubric:: Output Format
 
-::
+.. code-block:: text
 
    1 | Literal
      A literal bit string of length COUNT_BITS+OFFSET_BITS.
@@ -55,7 +55,7 @@ An LZ77-based bit stream compressor.
 
 .. rubric:: Parameter Constraints
 
-::
+.. code-block:: text
 
     COUNT_BITS <= OFFSET_BITS < 2**COUNT_BITS - COUNT_BITS
 

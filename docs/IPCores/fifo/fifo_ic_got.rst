@@ -47,7 +47,9 @@ If a fill state is not of interest, set ``*_STATE_BITS = 0``.
 ``FillState`` and ``EmptyState`` are combinatorial outputs and include an address
 comparator (subtractor) in their path.
 
-Examples::
+Examples:
+
+.. code-block:: text
 
    - FILL_STATE_BITS = 1: FillState == 0 => 0/2 full
                          FillState == 1 => 1/2 full (half full)

@@ -8,7 +8,7 @@ PoC.io.vga.timing
 
 .. rubric:: Configuration
 
-::
+.. code-block:: text
 
    MODE = 0: VGA mode with  640x480  pixels, 60 Hz, frequency(clk) ~  25 MHz
    MODE = 1: HD  720p with 1280x720  pixels, 60 Hz, frequency(clk) =  74,5 MHz
