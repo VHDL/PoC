@@ -219,7 +219,7 @@ extensions = [
 # pyTooling
 	"pyTooling.Sphinx",
 	# "pyEDAA.OSVVM.Sphinx",
-#	"wavedrom",
+	"sphinxcontrib.wavedrom",
 # User defined extensions
 # 	'DocumentMember',
 # 	'poc'
