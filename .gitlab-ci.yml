@@ -154,8 +154,7 @@ MikTeX:
       artifacts: true
   script:
     - cd docs/_build/latex
-    # docs/conf.py uses latex_engine = "lualatex"; exec-LaTeX.sh supports only --pdflatex and --xelatex
-    - latexmk --lualatex -shell-escape --file-line-error -interaction=nonstopmode -halt-on-error "PoC.tex"
+    - exec-LaTeX.sh --lualatex "PoC.tex"    # docs/conf.py uses latex_engine = "lualatex"
   after_script:
     - CopyFile docs/_build/latex/PoC.pdf .
   artifacts:
