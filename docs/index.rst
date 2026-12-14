@@ -222,7 +222,6 @@ following `biblatex <https://www.ctan.org/pkg/biblatex>`_ entry to cite us:
 
    unittests/index
    References/CommandReference
-   References/Database
    More ... <References/more>
 
 .. raw:: latex
