@@ -5,7 +5,7 @@
 axi4lite_OCRAM_Adapter
 ######################
 
-.. todo::
+.. todo:: Needs documentation.
 
 .. _IP/axi4lite_OCRAM_Adapter/goals:
 
@@ -71,7 +71,7 @@ Generics
 .. _IP/axi4lite_OCRAM_Adapter/gen/OCRAM_ADDRESS_BITS:
 
 :generic:`OCRAM_ADDRESS_BITS`
-----------------------------
+-----------------------------
 
 :Name:          :generic:`OCRAM_ADDRESS_BITS`
 :Type:          :type:`positive`
@@ -93,7 +93,7 @@ Generics
 .. _IP/axi4lite_OCRAM_Adapter/gen/PREFFERED_READ_ACCESS:
 
 :generic:`PREFFERED_READ_ACCESS`
---------------------------
+--------------------------------
 
 :Name:          :generic:`PREFFERED_READ_ACCESS`
 :Type:          :type:`boolean`
@@ -123,7 +123,7 @@ Ports
 :port:`Reset`
 -------------
 
-:Name:          :port:``Reset`
+:Name:          :port:`Reset`
 :Type:          :type:`std_logic`
 :Mode:          in
 :Default Value: — — — —

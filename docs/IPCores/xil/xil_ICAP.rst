@@ -22,9 +22,10 @@ PoC.xil.ICAP
 This module wraps Xilinx "Internal Configuration Access Port" (ICAP) primitives in a generic
 module. |br|
 Supported devices are:
- * Spartan-6
- * Virtex-4, Virtex-5, Virtex-6
- * Series-7 (Artix-7, Kintex-7, Virtex-7, Zynq-7000)
+
+* Spartan-6
+* Virtex-4, Virtex-5, Virtex-6
+* Series-7 (Artix-7, Kintex-7, Virtex-7, Zynq-7000)
 
 
 

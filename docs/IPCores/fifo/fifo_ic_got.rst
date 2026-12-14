@@ -42,19 +42,20 @@ that both these indicators cannot replace the ``full`` or ``valid`` outputs as
 they may be implemented as giving pessimistic bounds that are minimally off
 the true fill state.
 
-If a fill state is not of interest, set *STATE_*_BITS = 0.
+If a fill state is not of interest, set ``*_STATE_BITS = 0``.
 
 ``FillState`` and ``EmptyState`` are combinatorial outputs and include an address
 comparator (subtractor) in their path.
 
-Examples:
-- FILL_STATE_BITS = 1: FillState == 0 => 0/2 full
-                      FillState == 1 => 1/2 full (half full)
+Examples::
 
-- FILL_STATE_BITS = 2: FillState == 0 => 0/4 full
-                      FillState == 1 => 1/4 full
-                      FillState == 2 => 2/4 full
-                      FillState == 3 => 3/4 full
+   - FILL_STATE_BITS = 1: FillState == 0 => 0/2 full
+                         FillState == 1 => 1/2 full (half full)
+
+   - FILL_STATE_BITS = 2: FillState == 0 => 0/4 full
+                         FillState == 1 => 1/4 full
+                         FillState == 2 => 2/4 full
+                         FillState == 3 => 3/4 full
 
 
 

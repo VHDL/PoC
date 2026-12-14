@@ -264,7 +264,7 @@ On Windows
 .. index::
    pair: Pre-compilation; Xilinx Vivado
 
-.. _USING/PreCompile/Primitives:XilinxVivado
+.. _USING/PreCompile/Primitives:XilinxVivado:
 
 Xilinx Vivado
 =============

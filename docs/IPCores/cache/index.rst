@@ -16,15 +16,16 @@ The namespace `PoC.cache` offers different cache implementations.
  * :ref:`IP/cache_Parallel2`: Cache with parallel tag-unit and data memory (using :ref:`IP/ocram_SinglePort`).
 
  * :ref:`IP/cache_TagUnit_Parallel`: Tag-Unit with parallel tag comparison. Configurable as:
-* Full-associative cache,
-* Direct-mapped cache, or
-* Set-associative cache.
+
+   * Full-associative cache,
+   * Direct-mapped cache, or
+   * Set-associative cache.
 
  * :ref:`IP/cache_TagUnit_Sequential`: Tag-Unit with sequential tag comparison. Configurable as:
 
-* Full-associative cache,
-* Direct-mapped cache, or
-* Set-associative cache.
+   * Full-associative cache,
+   * Direct-mapped cache, or
+   * Set-associative cache.
 
 
 

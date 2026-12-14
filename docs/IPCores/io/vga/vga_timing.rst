@@ -6,26 +6,28 @@ PoC.io.vga.timing
 .. note:: The sources of this IP core are not published, yet.
 
 
-Configuration:
---------------
-MODE = 0: VGA mode with  640x480  pixels, 60 Hz, frequency(clk) ~  25	MHz
-MODE = 1: HD  720p with 1280x720  pixels, 60 Hz, frequency(clk) =  74,5 MHz
-MODE = 2: HD 1080p with 1920x1080 pixels, 60 Hz, frequency(clk) = 138,5 MHz
+.. rubric:: Configuration
 
-MODE = 2 uses reduced blanking => only suitable for LCDs.
+::
 
-For MODE = 0, CVT can be configured:
-- CVT = false: Use Safe Mode Timing (SMT).
-	 The legacy fall-back mode supported by CRTs as well as LCDs.
-	 HSync: low-active. VSync: low-active.
-	 frequency(clk) = 25.175 MHz. (25 MHz works => 31 kHz / 59 Hz)
-- CVT = true: The "new" Coordinated Video Timing (since 2003).
-	 The CVT supports some new features, such as reduced blanking (for LCDs) or
-	 aspect ratio encoding. See the web for more details.
-	 Standard CRT-based timing (CVT-GTF) has been implemented for best
-	 compatibility:
-	 HSync: low-active. VSync: high-active.
-	 frequency(clk) = 23.75 MHz. (25 MHz works => 31 kHz / 62 Hz)
+   MODE = 0: VGA mode with  640x480  pixels, 60 Hz, frequency(clk) ~  25 MHz
+   MODE = 1: HD  720p with 1280x720  pixels, 60 Hz, frequency(clk) =  74,5 MHz
+   MODE = 2: HD 1080p with 1920x1080 pixels, 60 Hz, frequency(clk) = 138,5 MHz
+
+   MODE = 2 uses reduced blanking => only suitable for LCDs.
+
+   For MODE = 0, CVT can be configured:
+   - CVT = false: Use Safe Mode Timing (SMT).
+      The legacy fall-back mode supported by CRTs as well as LCDs.
+      HSync: low-active. VSync: low-active.
+      frequency(clk) = 25.175 MHz. (25 MHz works => 31 kHz / 59 Hz)
+   - CVT = true: The "new" Coordinated Video Timing (since 2003).
+      The CVT supports some new features, such as reduced blanking (for LCDs) or
+      aspect ratio encoding. See the web for more details.
+      Standard CRT-based timing (CVT-GTF) has been implemented for best
+      compatibility:
+      HSync: low-active. VSync: high-active.
+      frequency(clk) = 23.75 MHz. (25 MHz works => 31 kHz / 62 Hz)
 
 Usage:
 ------

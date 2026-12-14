@@ -133,8 +133,8 @@ The PoC-Library is meant to be integrated into other HDL projects (preferably
 Git versioned projects). Therefore it's recommended to create a library folder
 and add the PoC-Library as a `git submodule <http://git-scm.com/book/en/v2/Git-Tools-Submodules>`_.
 
-The following command line instructions will create a library folder :file:`lib\`
-and clone PoC as a git submodule into the subfolder :file:`<ProjectRoot>\lib\PoC\`.
+The following command line instructions will create a library folder :file:`lib\\`
+and clone PoC as a git submodule into the subfolder :file:`<ProjectRoot>\\lib\\PoC\\`.
 
 On Linux
 ========
