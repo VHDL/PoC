@@ -26,15 +26,15 @@ This eases the coexistence of pre-compiled primitives from ISE and Vivado.
 
 .. rubric:: Command Line Options
 
-.. option:: --help
+.. option:: -h, --help
 
    Show the embedded help page(s).
 
-.. option:: --clean
+.. option:: -c, --clean
 
    Clean up directory before analyzing.
 
-.. option:: --all
+.. option:: -a, --all
 
    Pre-compile all libraries and packages for all simulators.
 
