@@ -455,10 +455,39 @@ package config is
 	type T_DEVICE_SERIES is (
 		DEVICE_SERIES_UNKNOWN,
 		DEVICE_SERIES_GENERIC,
-		-- Xilinx FPGA series
+
+		-- AMD / Xilinx
 		DEVICE_SERIES_7_SERIES,
 		DEVICE_SERIES_ULTRASCALE,
-		DEVICE_SERIES_ULTRASCALE_PLUS
+		DEVICE_SERIES_ULTRASCALE_PLUS,
+		DEVICE_SERIES_VERSAL,
+
+		-- Intel / Altera
+		DEVICE_SERIES_CYCLONE_10_GX,
+		DEVICE_SERIES_ARRIA_10,
+		DEVICE_SERIES_STRATIX_10,
+		DEVICE_SERIES_AGILEX,
+
+		-- Lattice
+		DEVICE_SERIES_ECP5,
+		DEVICE_SERIES_MACHXO2,
+		DEVICE_SERIES_MACHXO3,
+		DEVICE_SERIES_CROSSLINK_NX,
+		DEVICE_SERIES_CERTUS_NX,
+		DEVICE_SERIES_CERTUSPRO_NX,
+		DEVICE_SERIES_MACHXO5_NX,
+		DEVICE_SERIES_AVANT,
+		DEVICE_SERIES_ICE40,
+
+		-- Microchip
+		DEVICE_SERIES_POLARFIRE,
+		DEVICE_SERIES_POLARFIRE_SOC,
+		DEVICE_SERIES_SMARFUSION2,
+		DEVICE_SERIES_IGLOO2,
+
+		-- Efinix
+		DEVICE_SERIES_TRION,
+		DEVICE_SERIES_TITANIUM
 	);
 
 	-- List of known devices
@@ -548,6 +577,7 @@ package config is
 
 		TransceiverType : T_TRANSCEIVER;
 		LUT_FanIn       : positive;
+		DNA_BITS        : natural;
 	end record;
 
 	constant THIS_DEVICE : T_DEVICE_INFO;
@@ -581,6 +611,7 @@ package config is
 
 	function TRANSCEIVER_TYPE(DeviceString : string := C_DEVICE_STRING_EMPTY)   return T_TRANSCEIVER;
 	function LUT_FANIN(DeviceString : string := C_DEVICE_STRING_EMPTY)          return positive;
+	function DNA_BITS(DeviceString : string := C_DEVICE_STRING_EMPTY)       return natural;
 
 	function DEVICE_INFO(DeviceString : string := C_DEVICE_STRING_EMPTY)        return T_DEVICE_INFO;
 
@@ -889,25 +920,57 @@ package body config is
 
 	-- some devices share some common features: e.g. XADC, BlockRAM, ...
 	function DEVICE_SERIES(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE_SERIES is
-		constant MY_DEV  : string(1 to 32)  := getLocalDeviceString(DeviceString);
-		constant DEV    : T_DEVICE        := DEVICE(DeviceString);
+		constant DEV : T_DEVICE := DEVICE(DeviceString);
 	begin
 		case DEV is
-			when DEVICE_GENERIC =>
-				return DEVICE_SERIES_GENERIC;
-			-- all Xilinx ****7 devices
-			when DEVICE_ARTIX7 | DEVICE_KINTEX7 | DEVICE_VIRTEX7 | DEVICE_ZYNQ7 | DEVICE_SPARTAN7 =>
-				return DEVICE_SERIES_7_SERIES;
-			-- all Xilinx ****UltraScale devices
-			when DEVICE_KINTEX_ULTRA | DEVICE_VIRTEX_ULTRA =>
-				return DEVICE_SERIES_ULTRASCALE;
-			-- all Xilinx ****UltraScale+ devices
-			when DEVICE_KINTEX_ULTRA_PLUS | DEVICE_VIRTEX_ULTRA_PLUS | DEVICE_ZYNQ_ULTRA_PLUS =>
-				return DEVICE_SERIES_ULTRASCALE_PLUS;
-			when others =>
-				return DEVICE_SERIES_UNKNOWN;
+				when DEVICE_GENERIC =>
+						return DEVICE_SERIES_GENERIC;
+
+				-- AMD / Xilinx
+				when DEVICE_ARTIX7
+						| DEVICE_KINTEX7
+						| DEVICE_VIRTEX7
+						| DEVICE_ZYNQ7
+						| DEVICE_SPARTAN7 =>
+						return DEVICE_SERIES_7_SERIES;
+
+				when DEVICE_KINTEX_ULTRA
+						| DEVICE_VIRTEX_ULTRA =>
+						return DEVICE_SERIES_ULTRASCALE;
+
+				when DEVICE_KINTEX_ULTRA_PLUS
+						| DEVICE_VIRTEX_ULTRA_PLUS
+						| DEVICE_ZYNQ_ULTRA_PLUS =>
+						return DEVICE_SERIES_ULTRASCALE_PLUS;
+
+				-- Intel / Altera
+				when DEVICE_ARRIA10 =>
+						return DEVICE_SERIES_ARRIA_10;
+
+				when DEVICE_STRATIX10 =>
+						return DEVICE_SERIES_STRATIX_10;
+
+				-- Lattice
+				when DEVICE_ECP5 =>
+						return DEVICE_SERIES_ECP5;
+
+				when DEVICE_MACHXO2 =>
+						return DEVICE_SERIES_MACHXO2;
+
+				when DEVICE_ICE40 =>
+						return DEVICE_SERIES_ICE40;
+
+				-- Microchip / Microsemi
+				when DEVICE_POLARFIRE =>
+						return DEVICE_SERIES_POLARFIRE;
+
+				when DEVICE_SMARTFUSION2 =>
+						return DEVICE_SERIES_SMARFUSION2;
+
+				when others =>
+						return DEVICE_SERIES_UNKNOWN;
 		end case;
-	end function;
+end function;
 
 	function DEVICE_GENERATION(DeviceString : string := C_DEVICE_STRING_EMPTY) return natural is
 		constant SERIES    : T_DEVICE_SERIES    := DEVICE_SERIES(DeviceString);
@@ -1052,9 +1115,8 @@ package body config is
 	end function;
 
 	function LUT_FANIN(DeviceString : string := C_DEVICE_STRING_EMPTY) return positive is
-		constant MY_DEV  : string(1 to 32)  := getLocalDeviceString(DeviceString);
 		constant DEV    : T_DEVICE        := DEVICE(DeviceString);
-		constant SERIES  : T_DEVICE_SERIES  := DEVICE_SERIES(DeviceString);
+		constant SERIES : T_DEVICE_SERIES := DEVICE_SERIES(DeviceString);
 	begin
 		case SERIES is
 			when DEVICE_SERIES_GENERIC =>                               return 6;
@@ -1077,6 +1139,53 @@ package body config is
 			when others => report "LUT fan-in is unknown for the given device, using default (4)." severity failure;
 										 return 4;
 		end case;
+	end function;
+
+	function DNA_BITS(
+		DeviceString : string := C_DEVICE_STRING_EMPTY
+	) return natural is
+			constant SERIES : T_DEVICE_SERIES := DEVICE_SERIES(DeviceString);
+	begin
+			case SERIES is
+					-- AMD / Xilinx
+					when DEVICE_SERIES_7_SERIES =>
+							return 64;  --57;
+
+					when DEVICE_SERIES_ULTRASCALE
+						 | DEVICE_SERIES_ULTRASCALE_PLUS =>
+							return 96;
+
+					when DEVICE_SERIES_VERSAL =>
+							return 128;
+
+					-- Intel
+					when DEVICE_SERIES_CYCLONE_10_GX
+						 | DEVICE_SERIES_ARRIA_10
+						 | DEVICE_SERIES_STRATIX_10
+						 | DEVICE_SERIES_AGILEX =>
+							return 64;
+
+					-- Lattice
+					when DEVICE_SERIES_ECP5
+						 | DEVICE_SERIES_MACHXO2 =>
+							return 64;
+
+					when DEVICE_SERIES_ICE40 =>
+							return 0;
+
+					-- Microchip / Microsemi
+					when DEVICE_SERIES_POLARFIRE
+						 | DEVICE_SERIES_SMARFUSION2 =>
+							return 128;
+
+					-- Efinix
+					when DEVICE_SERIES_TRION
+						 | DEVICE_SERIES_TITANIUM =>
+							return 0;
+
+					when others =>
+							return 0;
+			end case;
 	end function;
 
 	function TRANSCEIVER_TYPE(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_TRANSCEIVER is
@@ -1169,19 +1278,20 @@ package body config is
 		Result.DevNumber        := DEVICE_NUMBER(DeviceString);
 		Result.TransceiverType  := TRANSCEIVER_TYPE(DeviceString);
 		Result.LUT_FanIn        := LUT_FANIN(DeviceString);
-		
-		report "PoC.config:: DEVICE_INFO.Vendor         = " & T_VENDOR'image(Result.Vendor         )      severity note;
-		report "PoC.config:: DEVICE_INFO.Device         = " & T_DEVICE'image(Result.Device         )      severity note;
+		Result.DNA_BITS         := DNA_BITS(DeviceString);
+
+		report "PoC.config:: DEVICE_INFO.Vendor         = " & T_VENDOR'image(Result.Vendor              ) severity note;
+		report "PoC.config:: DEVICE_INFO.Device         = " & T_DEVICE'image(Result.Device              ) severity note;
 		report "PoC.config:: DEVICE_INFO.DevFamily      = " & T_DEVICE_FAMILY'image(Result.DevFamily    ) severity note;
 		report "PoC.config:: DEVICE_INFO.DevSubType     = " & T_DEVICE_SUBTYPE'image(Result.DevSubType  ) severity note;
 		report "PoC.config:: DEVICE_INFO.DevSeries      = " & T_DEVICE_SERIES'image(Result.DevSeries    ) severity note;
-		report "PoC.config:: DEVICE_INFO.DevGeneration  = " & integer'image(Result.DevGeneration  )       severity note;
-		report "PoC.config:: DEVICE_INFO.DevNumber      = " & integer'image(Result.DevNumber      )       severity note;
+		report "PoC.config:: DEVICE_INFO.DevGeneration  = " & integer'image(Result.DevGeneration        ) severity note;
+		report "PoC.config:: DEVICE_INFO.DevNumber      = " & integer'image(Result.DevNumber            ) severity note;
 		report "PoC.config:: DEVICE_INFO.TransceiverType= " & T_TRANSCEIVER'image(Result.TransceiverType) severity note;
-		report "PoC.config:: DEVICE_INFO.LUT_FanIn      = " & integer'image(Result.LUT_FanIn      )       severity note;
+		report "PoC.config:: DEVICE_INFO.LUT_FanIn      = " & integer'image(Result.LUT_FanIn            ) severity note;
+		report "PoC.config:: DEVICE_INFO.DNA_BITS       = " & integer'image(Result.DNA_BITS             ) severity note;
 		return Result;
 	end function;
-
 
 	-- Convert T_DEVICE to string representation as required by "altera_mf" library
 	function getAlteraDeviceName (device : T_DEVICE) return string is
