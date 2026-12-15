@@ -25,3 +25,4 @@ These are :abbr:`UART (Universal Asynchronous Receiver Transmitter)` entities...
    uart_RX <uart_RX>
    uart_TX <uart_TX>
    uart_FIFO <uart_FIFO>
+   uart_FT245 <uart_FT245>

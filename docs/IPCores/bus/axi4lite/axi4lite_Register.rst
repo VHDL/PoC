@@ -665,7 +665,7 @@ be achieved. Possible modes are:
 ----------------------------------
 
 :Mode:        :value:`LatchHighBit_ClearOnWrite`
-:Description: ``Interrupt Capable`` Same as `latchHighBit_clearOnRead `, but it is only cleared  by actively writing
+:Description: ``Interrupt Capable`` Same as :value:`LatchHighBit_ClearOnRead`, but it is only cleared  by actively writing
               into this register. The written value is ignored.
 
 
@@ -682,7 +682,7 @@ be achieved. Possible modes are:
 ---------------------------------
 
 :Mode:        :value:`LatchLowBit_ClearOnWrite`
-:Description: ``Interrupt Capable`` Same as `latchLowBit_clearOnRead `, but it is only cleared  by actively writing into
+:Description: ``Interrupt Capable`` Same as :value:`LatchLowBit_ClearOnRead`, but it is only cleared  by actively writing into
               this register. The written value is ignored.
 
 

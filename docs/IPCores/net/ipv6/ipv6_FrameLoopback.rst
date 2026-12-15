@@ -19,7 +19,7 @@ PoC.net.ipv6.FrameLoopback
       * |gh-src| :pocsrc:`Sourcecode <net/ipv6/ipv6_FrameLoopback.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/ipv6/ipv6_FrameLoopback_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

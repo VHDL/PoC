@@ -64,14 +64,14 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
 .. attention:: v3.0.0
 
-   .. rublic:: Planned Additions
+   .. rubric:: Planned Additions
 
    * AXI4 multiplexer / demultiplexer
    * AXI4-Lite multiplexer / demultiplexer
 
-   .. rublic:: Planned Changes
+   .. rubric:: Planned Changes
 
-   * Rename branch ``master`` to ``main```
+   * Rename branch ``master`` to ``main``
    * Restructure AXI4 subdirectories.
    * Whitespace fixes.
    * ``axi4lite_VersionRegister``
@@ -222,8 +222,6 @@ following `biblatex <https://www.ctan.org/pkg/biblatex>`_ entry to cite us:
 
    unittests/index
    References/CommandReference
-   References/Database
-   PyInfrastructure/index
    More ... <References/more>
 
 .. raw:: latex
@@ -237,16 +235,3 @@ following `biblatex <https://www.ctan.org/pkg/biblatex>`_ entry to cite us:
    ChangeLog/index
    Glossary
    genindex
-
-.. ifconfig:: visibility in ('PoCInternal')
-
-   .. raw:: latex
-
-      \part{Main Internal}
-
-   .. toctree::
-      :caption: Internal
-      :hidden:
-
-      Internal/ToDo
-      Internal/Sphinx

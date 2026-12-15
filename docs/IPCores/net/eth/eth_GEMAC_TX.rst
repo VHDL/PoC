@@ -19,7 +19,7 @@ PoC.net.eth.GEMAC_TX
       * |gh-src| :pocsrc:`Sourcecode <net/eth/eth_GEMAC_TX.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/eth/eth_GEMAC_TX_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

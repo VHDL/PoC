@@ -35,7 +35,6 @@ This package holds all component declarations for this namespace.
 * :ref:`PoC.arith.Divider <IP/arith_Divider>`
 * :ref:`PoC.arith.firstone <IP/arith_FirstOne>`
 * PoC.arith.inc_ovcy_xilinx
-* :ref:`PoC.arith.muls_wide <IP/arith_muls_wide>`
 * PoC.arith.prefix_and_xilinx
 * PoC.arith.prefix_or_xilinx
 * :ref:`PoC.arith.prng <IP/arith_PRNG>`

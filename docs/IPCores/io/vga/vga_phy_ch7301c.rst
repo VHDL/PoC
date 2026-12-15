@@ -3,21 +3,8 @@
 PoC.io.vga.phy_ch7301c
 ######################
 
-.. only:: html
+.. note:: The sources of this IP core are not published, yet.
 
-   .. |gh-src| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/src/io/vga/vga_phy_ch7301c.vhdl
-               :alt: Source Code on GitHub
-   .. |gh-tb| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/tb/io/vga/vga_phy_ch7301c_tb.vhdl
-               :alt: Source Code on GitHub
-
-   .. sidebar:: GitHub Links
-
-      * |gh-src| :pocsrc:`Sourcecode <io/vga/vga_phy_ch7301c.vhdl>`
-      * |gh-tb| :poctb:`Testbench <io/vga/vga_phy_ch7301c_tb.vhdl>`
 
 The clock frequency must be the same as used for the timing module,
 e.g., 25 MHZ for VGA 640x480. A phase-shifted clock must be provided:
@@ -51,19 +38,3 @@ tests/ml505/vga_test_ml505.vhdl for an example.
 +----------+--------------------------------------+---------------------------------+
 |0x21 DC   | 0x09                                 | Enable DAC if RGB bypass is on  |
 +----------+--------------------------------------+---------------------------------+
-
-
-
-.. rubric:: Entity Declaration:
-
-.. literalinclude:: ../../../../src/io/vga/vga_phy_ch7301c.vhdl
-   :language: vhdl
-   :tab-width: 2
-   :linenos:
-   :lines: 70-83
-
-
-
-.. only:: latex
-
-   Source file: :pocsrc:`io/vga/vga_phy_ch7301c.vhdl <io/vga/vga_phy_ch7301c.vhdl>`

@@ -26,7 +26,7 @@ are fulfilled. Chose one of the following integration kinds:
     * No possibility to contribute bugfixes and extensions via Git pull requests.
 
     **Next steps:** |br|
-    1. See :ref:`Downloads <USING/Download>` for how to download a stand-alone version (*.zip-file) of the PoC-Library. |br|
+    1. See :ref:`Downloads <USING/Download>` for how to download a stand-alone version (``*.zip`` file) of the PoC-Library. |br|
     2. See :ref:`Configuration <USING/PoCConfig>` for how to configure PoC on a local system.
 
 * Stand-Alone IP Core Library cloned from Git:

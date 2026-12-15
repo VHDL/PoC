@@ -19,7 +19,7 @@ PoC.misc.filter.And
       * |gh-src| :pocsrc:`Sourcecode <misc/filter/filter_And.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/filter/filter_And_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

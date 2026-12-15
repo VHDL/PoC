@@ -9,7 +9,7 @@ work with the PoC-Library and VHDL.
 GNU Emacs
 *********
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 Git

@@ -19,7 +19,7 @@ PoC.cache.TagUnit_Sequential
       * |gh-src| :pocsrc:`Sourcecode <cache/cache_TagUnit_Sequential.vhdl>`
       * |gh-tb| :poctb:`Testbench <cache/cache_TagUnit_Sequential_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

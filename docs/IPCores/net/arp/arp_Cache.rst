@@ -19,7 +19,7 @@ PoC.net.arp.Cache
       * |gh-src| :pocsrc:`Sourcecode <net/arp/arp_Cache.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/arp/arp_Cache_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

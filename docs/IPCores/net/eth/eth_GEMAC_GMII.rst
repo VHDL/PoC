@@ -19,7 +19,7 @@ PoC.net.eth.GEMAC_GMII
       * |gh-src| :pocsrc:`Sourcecode <net/eth/eth_GEMAC_GMII.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/eth/eth_GEMAC_GMII_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

@@ -3,5 +3,5 @@
 PoC.FIFO Interface
 ##################
 
-.. TODO::
+.. todo::
    Define the PoC.FIFO interface (writer and reader) used in ``PoC.fifo.*`` ...

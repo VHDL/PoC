@@ -76,7 +76,7 @@ synthesized to a netlist.
 Running a single Synthesis
 **************************
 
-A synthesis run is supervised by PoC's :ref:`PoCRoot\\py\\PoC.py <CMDREF/PoC>`
+A synthesis run is supervised by PoC's :file:`<PoCRoot>\\py\\PoC.py`
 service tool, which offers a consistent interface to all synthesizers.
 Unfortunately, every platform has it's specialties, so a wrapper script is
 needed as abstraction from the host's operating system. Depending on the choosen

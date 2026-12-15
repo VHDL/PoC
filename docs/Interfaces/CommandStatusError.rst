@@ -3,5 +3,5 @@
 Command-Status-Error (PoC.CSE) Interface
 ########################################
 
-.. TODO::
+.. todo::
    Define the PoC.CSE (Command-Status-Error) interface used in ...

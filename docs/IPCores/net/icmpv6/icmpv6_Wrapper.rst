@@ -3,36 +3,7 @@
 PoC.net.icmpv6.Wrapper
 ######################
 
-.. only:: html
-
-   .. |gh-src| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/src/net/icmpv6/icmpv6_Wrapper.vhdl
-               :alt: Source Code on GitHub
-   .. |gh-tb| image:: /_static/logos/GitHub-Mark-32px.png
-               :scale: 40
-               :target: https://github.com/VHDL/PoC/blob/main/tb/net/icmpv6/icmpv6_Wrapper_tb.vhdl
-               :alt: Source Code on GitHub
-
-   .. sidebar:: GitHub Links
-
-      * |gh-src| :pocsrc:`Sourcecode <net/icmpv6/icmpv6_Wrapper.vhdl>`
-      * |gh-tb| :poctb:`Testbench <net/icmpv6/icmpv6_Wrapper_tb.vhdl>`
-
-.. TODO:: No documentation available.
+.. note:: The sources of this IP core are not published, yet.
 
 
-
-.. rubric:: Entity Declaration:
-
-.. literalinclude:: ../../../../src/net/icmpv6/icmpv6_Wrapper.vhdl
-   :language: vhdl
-   :tab-width: 2
-   :linenos:
-   :lines: 42-67
-
-
-
-.. only:: latex
-
-   Source file: :pocsrc:`net/icmpv6/icmpv6_Wrapper.vhdl <net/icmpv6/icmpv6_Wrapper.vhdl>`
+.. todo:: No documentation available.
