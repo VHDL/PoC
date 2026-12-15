@@ -49,7 +49,7 @@
    :alt: Documentation License
    :height: 22
    :target: Doc-License.html
-.. |SHIELD:png:PoC-doc-license| image:: https://raster.shields.io/badge/doc-CC--BY%204.0-green?longCache=true&style=flat-square&logo=CreativeCommons&logoColor=fff
+.. |SHIELD:png:PoC-doc-license| image:: https://raster.shields.io/static/v1?label=doc&message=CC-BY%204.0&color=green&longCache=true&style=flat-square&logo=CreativeCommons&logoColor=fff
    :alt: Documentation License
    :height: 22
    :target: https://GitHub.com/VHDL/PoC/blob/main/docs/Doc-License.rst
