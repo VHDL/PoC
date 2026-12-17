@@ -59,31 +59,43 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
    .. rubric:: News
 
-.. attention:: v3.0.0
+.. attention:: v3.1.0 (in preparation on branch ``plc2/release``)
 
-   .. rubric:: Planned Additions
+   .. rubric:: New
 
-   * AXI4 multiplexer / demultiplexer
-   * AXI4-Lite multiplexer / demultiplexer
+   * AXI4-Stream ⇄ PoC.Stream adapters: ``axi4stream_To_Stream``, ``stream_To_AXI4Stream``
+   * Clock buffers with clock enable: ``misc_ClockBuffer``, ``xil_ClockBuffer``
+   * OSVVM-based testbenches for the common packages ``config``, ``physical`` and ``strings``, for ``dstruct`` and
+     for the ``fifo`` cores
+   * Vivado scripting in ``tools/Vivado``; ``tools/poc.tcl`` as single entry point for synthesis and simulation
 
-   .. rubric:: Planned Changes
+   .. rubric:: Changes
 
-   * Rename branch ``master`` to ``main``
-   * Restructure AXI4 subdirectories.
+   * :ref:`xil_SystemMonitor <IP/xil_SystemMonitor>` supports Series-7, UltraScale and UltraScale+ devices.
+   * The DNA bit width is part of the device description (``THIS_DEVICE.DNA_BITS``).
+   * Documentation: block diagrams and pages for the AXI4 components, waveforms, completed glossary, extended
+     :ref:`change log <CHANGE:v3.1.0>`.
+
+.. note:: v3.0.0
+
+   * Uniform naming scheme for most IP cores and files (``<namespace>_<Name>``, e.g. ``arith_addw`` →
+     ``arith_Adder_Wide``). User code instantiating renamed entities must be updated.
+   * Restructured AXI4 subdirectories: ``src/bus/axi4``, ``src/bus/axi4lite``, ``src/bus/axi4stream``.
+   * AXI4 multiplexer / demultiplexer (``axi4_Mux``, ``axi4_DeMux``), AXI4-Lite demultiplexer (``axi4lite_DeMux``).
+   * ``build.pro`` files everywhere; ``my_config`` / ``my_project`` renamed to ``project_configuration`` /
+     ``local_configuration``.
    * Whitespace fixes.
-   * ``axi4lite_VersionRegister``
 
-     * Reworked memory layout
-     * Linux driver
+   See :ref:`CHANGE:v3.0.0` for details.
 
 .. admonition:: v2.3.0
 
    * New AXI4-Lite devices
 
-     * ``axi4lite_BlockRAMAdapter``
-     * ``axi4lite_DRPdapter``
+     * ``axi4lite_OCRAM_Adapter``
+     * ``DRP_AXI4Lite_Bridge``
      * ``axi4lite_UART``
-     * ``axi4lite_HRClock``
+     * ``axi4lite_HighResolutionClock``
 
    * Documentation updates
    * More OSVVM-based testcases
