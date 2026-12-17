@@ -241,10 +241,10 @@ begin
 	genUltraScalePlus: if (DEVICE_SERIES = DEVICE_SERIES_ULTRASCALE_PLUS) generate
 		signal SysMon_Alarm  : std_logic_vector(15 downto 0);
 	begin
-		assert false report "PoC.xil_SystemMonitor:: OT_set = " & to_string(get_valueSysMon_SYSMONE4_USplus_OverTempUpper(OverTemp_set_DegC)) &
-												   " OT_rst = " & to_string(get_valueSysMon_SYSMONE4_USplus_TempLower(OverTemp_rst_DegC, MODE_OVER_TEMPERATURE_ALARM)) &
-												 " User_set = " & to_string(get_valueSysMon_SYSMONE4_USplus_UserTempUpper(UserTemp_set_DegC)) &
-												 " User_rst = " & to_string(get_valueSysMon_SYSMONE4_USplus_TempLower(UserTemp_rst_DegC, MODE_USER_ALARM))
+		assert false report "PoC.xil_SystemMonitor:: OT_set = " & to_string(getSysMonParameter_OverTemperature(OverTemp_set_DegC)) &
+												   " OT_rst = " & to_string(getSysMonParameter_Temperature(OverTemp_rst_DegC, MODE_OVER_TEMPERATURE_ALARM)) &
+												 " User_set = " & to_string(getSysMonParameter_UserTemperature(UserTemp_set_DegC)) &
+												 " User_rst = " & to_string(getSysMonParameter_Temperature(UserTemp_rst_DegC, MODE_USER_ALARM))
 		severity note;
 
 		SysMonitor: SYSMONE4
@@ -268,14 +268,14 @@ begin
 				INIT_4D          => X"0000", -- Sequencer Bipolar selection
 				INIT_4E          => X"0000", -- Sequencer Acq time selection
 				INIT_4F          => X"0000", -- Sequencer Acq time selection
-				INIT_50          => get_valueSysMon_SYSMONE4_USplus_UserTempUpper(UserTemp_set_DegC), -- Temp alarm trigger   -> ALM[0]
+				INIT_50          => getSysMonParameter_UserTemperature(UserTemp_set_DegC), -- Temp alarm trigger   -> ALM[0]
 				INIT_51          => X"4E81", -- Vccint upper alarm limit       -> ALM[1]
 				INIT_52          => X"A147", -- Vccaux upper alarm limit       -> ALM[2]
-				INIT_53          => get_valueSysMon_SYSMONE4_USplus_OverTempUpper(OverTemp_set_DegC), -- Temp alarm OT upper  -> OT
-				INIT_54          => get_valueSysMon_SYSMONE4_USplus_TempLower(UserTemp_rst_DegC, MODE_USER_ALARM), -- Temp alarm reset     -> ALM[0]
+				INIT_53          => getSysMonParameter_OverTemperature(OverTemp_set_DegC), -- Temp alarm OT upper  -> OT
+				INIT_54          => getSysMonParameter_Temperature(UserTemp_rst_DegC, MODE_USER_ALARM), -- Temp alarm reset     -> ALM[0]
 				INIT_55          => X"4963", -- Vccint lower alarm limit       -> ALM[1]
 				INIT_56          => X"9555", -- Vccaux lower alarm limit       -> ALM[2]
-				INIT_57          => get_valueSysMon_SYSMONE4_USplus_TempLower(OverTemp_rst_DegC, MODE_OVER_TEMPERATURE_ALARM), -- Temp alarm OT reset  -> OT
+				INIT_57          => getSysMonParameter_Temperature(OverTemp_rst_DegC, MODE_OVER_TEMPERATURE_ALARM), -- Temp alarm OT reset  -> OT
 				INIT_58          => X"4E81", -- Vccbram upper alarm limit      -> ALM[3]
 				INIT_5C          => X"4963", -- Vbccram lower alarm limit      -> ALM[4]
 				INIT_59          => X"5555", -- vccpsintlp upper alarm limit   -> ALM[5]

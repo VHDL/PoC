@@ -112,9 +112,9 @@ package xil is
 
 	type T_ALARM_MODE is (ALARM_MODE_HYSTERESIS, ALARM_MODE_WINDOW);
 
-	function get_valueSysMon_SYSMONE4_USplus_OverTempUpper(temp : real) return std_logic_vector;
-	function get_valueSysMon_SYSMONE4_USplus_TempLower(temp : real; mode : T_ALARM_MODE) return std_logic_vector;
-	function get_valueSysMon_SYSMONE4_USplus_UserTempUpper(temp : real) return std_logic_vector;
+	function getSysMonParameter_OverTemperature(temp : real) return std_logic_vector;
+	function getSysMonParameter_Temperature(temp : real; mode : T_ALARM_MODE) return std_logic_vector;
+	function getSysMonParameter_UserTemperature(temp : real) return std_logic_vector;
 
 	-- helper function to compute UG580 Equation 2-11
 	function temp_to_adc_SYSMONE4(temp : real; bits : positive) return std_logic_vector;
@@ -157,14 +157,22 @@ end package;
 package body xil is
 	--calculations based on UG580, section "Over Temperature Automatic Shutdown"
 
-	function get_valueSysMon_SYSMONE4_USplus_OverTempUpper(temp : real) return std_logic_vector is
+	function getSysMonParameter_OverTemperature(temp : real) return std_logic_vector is
 		variable var : std_logic_vector(15 downto 0);
 	begin
-		var := temp_to_adc_SYSMONE4(temp, 12) & 4x"3";
+		-- SYSMONE4 encoding (UG580) is only valid for AMD/Xilinx UltraScale+ devices
+		if (THIS_DEVICE.Vendor = VENDOR_XILINX) and (THIS_DEVICE.DevSeries = DEVICE_SERIES_ULTRASCALE_PLUS) then
+			var := temp_to_adc_SYSMONE4(temp, 12) & 4x"3";
+		else
+			assert false report "PoC.xil.getSysMonParameter_OverTemperature:: Requires an AMD/Xilinx UltraScale+ device, but the configured device is " &
+			                    T_VENDOR'image(THIS_DEVICE.Vendor) & " / " & T_DEVICE_SERIES'image(THIS_DEVICE.DevSeries) & "."
+				severity error;
+			var := (others => '0');
+		end if;
 		return var;
 	end function;
 
-	function get_valueSysMon_SYSMONE4_USplus_TempLower(temp : real; mode : T_ALARM_MODE) return std_logic_vector
+	function getSysMonParameter_Temperature(temp : real; mode : T_ALARM_MODE) return std_logic_vector
 	is
 		variable var      : real;
 		variable ret      : std_logic_vector(15 downto 0);
@@ -173,13 +181,31 @@ package body xil is
 		with mode select mode_bit :=
 		'0' when ALARM_MODE_HYSTERESIS,
 		'1' when ALARM_MODE_WINDOW;
-		ret := temp_to_adc_SYSMONE4(temp, 15) & mode_bit;
+		-- SYSMONE4 encoding (UG580) is only valid for AMD/Xilinx UltraScale+ devices
+		if (THIS_DEVICE.Vendor = VENDOR_XILINX) and (THIS_DEVICE.DevSeries = DEVICE_SERIES_ULTRASCALE_PLUS) then
+			ret := temp_to_adc_SYSMONE4(temp, 15) & mode_bit;
+		else
+			assert false report "PoC.xil.getSysMonParameter_Temperature:: Requires an AMD/Xilinx UltraScale+ device, but the configured device is " &
+			                    T_VENDOR'image(THIS_DEVICE.Vendor) & " / " & T_DEVICE_SERIES'image(THIS_DEVICE.DevSeries) & "."
+				severity error;
+			ret := (others => '0');
+		end if;
 		return ret;
 	end function;
 
-	function get_valueSysMon_SYSMONE4_USplus_UserTempUpper(temp : real) return std_logic_vector is
+	function getSysMonParameter_UserTemperature(temp : real) return std_logic_vector is
+		variable var : std_logic_vector(15 downto 0);
 	begin
-		return temp_to_adc_SYSMONE4(temp, 16);
+		-- SYSMONE4 encoding (UG580) is only valid for AMD/Xilinx UltraScale+ devices
+		if (THIS_DEVICE.Vendor = VENDOR_XILINX) and (THIS_DEVICE.DevSeries = DEVICE_SERIES_ULTRASCALE_PLUS) then
+			var := temp_to_adc_SYSMONE4(temp, 16);
+		else
+			assert false report "PoC.xil.getSysMonParameter_UserTemperature:: Requires an AMD/Xilinx UltraScale+ device, but the configured device is " &
+			                    T_VENDOR'image(THIS_DEVICE.Vendor) & " / " & T_DEVICE_SERIES'image(THIS_DEVICE.DevSeries) & "."
+				severity error;
+			var := (others => '0');
+		end if;
+		return var;
 	end function;
 
 	function temp_to_adc_SYSMONE4(temp : real; bits : positive) return std_logic_vector
