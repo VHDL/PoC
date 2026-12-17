@@ -1,5 +1,3 @@
-.. include:: shields.inc
-
 .. raw:: latex
 
    \part{Introduction}
@@ -24,14 +22,13 @@
 
 --------------------------------------------------------------------------------
 
-.. only:: html
+.. shields::
+   :github:                VHDL/PoC
+   :source-license:        github:LICENSE.md
+   :documentation-license: CC-BY-4.0 github:docs/References/Licenses/Doc-License.rst
+   :documentation:         github-pages
 
-   |SHIELD:svg:PoC-github| |SHIELD:svg:PoC-src-license| |SHIELD:svg:PoC-ghp-doc| |SHIELD:svg:PoC-doc-license|
-
-
-.. only:: latex
-
-   |SHIELD:png:PoC-github| |SHIELD:png:PoC-src-license| |SHIELD:png:PoC-ghp-doc| |SHIELD:png:PoC-doc-license|
+   github, src-license, ghp-doc, doc-license
 
 
 The PoC-Library Documentation

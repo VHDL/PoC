@@ -134,11 +134,13 @@ Sphinx:
     matrix:
       - SPHINX_BUILDER: ["html", "latex"]
   before_script:
-    - apk add --no-cache cairo libxcb-dev    # sphinxcontrib.wavedrom -> cairosvg -> cairocffi/xcffib load libcairo and libxcb.so
+    - apk add --no-cache cairo libxcb-dev file    # sphinxcontrib.wavedrom -> cairosvg -> cairocffi/xcffib load libcairo and libxcb.so; file: MIME types for the LaTeX workarounds
     - pip install -U -r docs/requirements.txt
   script:
     - cd docs
     - sphinx-build --verbose --builder ${SPHINX_BUILDER} -d _build/doctrees --jobs 4 -w _build/${SPHINX_BUILDER}.log . _build/${SPHINX_BUILDER}
+    # Workarounds for sphinx-doc/sphinx#13190 and #13189 (downloaded images without the right extension), adopted from pyTooling/Actions
+    - if [ "${SPHINX_BUILDER}" = "latex" ]; then bash ../.gitlab/Sphinx-LaTeX-Images.sh _build/latex; fi
   artifacts:
     paths:
       - docs/_build/${SPHINX_BUILDER}
