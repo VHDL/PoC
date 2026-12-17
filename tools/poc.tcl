@@ -1446,8 +1446,8 @@ namespace eval ::poc::synth {
 
     proc poc_ListIPs {{pattern "*"}} {
         # Print all known IP cores, optionally filtered by a pattern.
-        # pattern - glob pattern matched against full key, short name, or
-        #  namespace segment (default "*", i.e. everything)
+        # pattern - glob pattern matched case-insensitively against full key,
+        #  short name, or namespace segment (default "*", i.e. everything)
         #
         # A namespace's canonical package (short name "pkg") is displayed
         # under its namespace instead (e.g. PoC.sync.pkg is shown as
@@ -1459,9 +1459,9 @@ namespace eval ::poc::synth {
         foreach fullName [_coreNames] {
             set parts [split $fullName "."]
             set short [lindex $parts end]
-            if {[string match $pattern $fullName]  ||
-                [string match $pattern $short]     ||
-                [lsearch $parts $pattern] >= 0} {
+            if {[string match -nocase $pattern $fullName]  ||
+                [string match -nocase $pattern $short]     ||
+                [lsearch -nocase $parts $pattern] >= 0} {
                 # Display-only: a namespace's canonical package has short
                 # name "pkg", which doesn't distinguish one package from
                 # another in a list of many -- show its namespace instead.
