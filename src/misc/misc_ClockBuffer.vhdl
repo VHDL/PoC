@@ -52,6 +52,6 @@ begin
 			);
 	else generate
 		Clock_Out <= Clock_In when Clock_Enable = '1' else '0';
-		assert false report "Buffer for Vendor '" & T_Vendor'image(Vendor) & "' not implemented yet. Using generic implementation." severity Note;
+		assert false report "Buffer for Vendor '" & T_Vendor'image(Vendor) & "' not implemented yet. Using generic implementation." severity WARNING;
 	end generate;
 end architecture;
