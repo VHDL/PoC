@@ -1,0 +1,111 @@
+.. _CHANGE:v1.2.0:
+
+New in v1.2.0 (18.06.2018)
+================================================================================================================================================================
+
+* VHDL Common Packages
+
+  * ``PoC.utils``: new type ``T_POLARITY`` (``HIGH_ACTIVE``, ``LOW_ACTIVE``) with ``not``, ``xor`` and ``xnor``
+    operators; new type ``T_CLOCK_EDGE``; ``not`` operators for ``T_BIT_ORDER`` and ``T_BYTE_ORDER``; new overloads
+    of ``gray2bin``, ``bin2gray``, ``bin2onehot`` and ``bin2onecold``.
+  * ``PoC.config``: reworked board database; new boards Digilent Nexys4 and Nexys4 DDR (with SMSC LAN8720A MII
+    Ethernet PHY) and Microsemi SF2Plus and Everest.
+
+* New Entities
+
+  * ``arith_trng`` - true random number generator (TRNG).
+  * :ref:`xil_SystemMonitor <IP/xil_SystemMonitor>` - replaces ``xil_SystemMonitor_Virtex6`` and
+    ``xil_SystemMonitor_Series7``.
+
+* Updated Entities
+
+  * Reworked synchronizers in :ref:`NS/sync` (:ref:`sync_Bits <IP/sync_Bits>`, :ref:`sync_Command <IP/sync_Command>`,
+    :ref:`sync_Pulse <IP/sync_Pulse>`, :ref:`sync_Reset <IP/sync_Reset>`, :ref:`sync_Strobe <IP/sync_Strobe>`,
+    :ref:`sync_Vector <IP/sync_Vector>` and their Altera/Xilinx variants); ``SYNC_DEPTH`` defaults to
+    ``T_MISC_SYNC_DEPTH'low``.
+  * ``ddrio_inout_xilinx``, ``ddrio_out_xilinx``, ``sdram_ctrl_phy_de0``, ``sdram_ctrl_phy_s3esk``: explicit
+    instantiation of I/O buffers to support netlisting.
+  * :ref:`io_FanControl <IP/io_FanControl>` uses the new ``xil_SystemMonitor``.
+  * :ref:`arp_BroadCast_Requester <IP/arp_BroadCast_Requester>`: updated.
+
+* New Testbenches
+
+  * ``arith_prng_tb.isim`` - variant of the ``arith_prng`` testbench for Xilinx ISE Simulator.
+  * Board configurations ``my_config_Nexys4`` and ``my_config_Nexys4DDR`` for testbenches.
+
+* Removed Entities
+
+  * ``xil_SystemMonitor_Virtex6``, ``xil_SystemMonitor_Series7`` (replaced by ``xil_SystemMonitor``).
+  * MIG constraint file ``xst/xil/mig/mig_KC705_MT8JTF12864HZ_1G6.xcf``.
+
+* New Constraints
+
+  * Digilent Arty (``ucf/Arty``) and Arty S7 (``ucf/ArtyS7``): SPI, system clock, buttons, (RGB) LEDs, USB-UART.
+  * Digilent Nexys4 (rev. B, ``ucf/Nexys4``): system clock, 7-segment display, buttons, (RGB) LEDs, switches, VGA.
+  * Digilent Nexys4 DDR (rev. C, ``ucf/Nexys4DDR``): IIC, PS/2, QSPI flash, system clock, Ethernet PHY (RMII),
+    7-segment display, buttons, (RGB) LEDs, switches, PMOD port A, USB-UART, VGA.
+  * Xilinx KC705 with FasterTechnology S14 FMC (HPC and LPC): reference clocks, LEDs, switches, SFP channels.
+  * Xilinx ZC706: SMA clock and SMA transceiver reference clock (UCF and XDC).
+  * Xilinx DRC waivers: ``Disable_DRC_Rules_GTHE3_Common``, ``Disable_DRC_Rules_GTPE2_Channel``,
+    ``Disable_DRC_Rules_GTXE2_Channel``.
+  * ``ucf/arith/arith_trng.xdc`` for the TRNG.
+
+* Shipped Tool and Helper Scripts
+
+  * New pre-compile scripts for UVVM (``compile-uvvm.sh|ps1``); fixed OSVVM pre-compile scripts and updated OSVVM to
+    2016.11, later 2018.04.
+  * Pre-compile scripts got ``--verbose`` and ``--debug`` options; ``shared.sh`` was renamed to ``precompile.sh``.
+  * New ``temp/precompiled`` directory.
+  * Notepad++ syntax highlighting for Xilinx XDC files.
+  * Added an ``.editorconfig`` file.
+  * Exported PyCharm debug configurations for sharing via Git.
+
+* Python Infrastructure
+
+  * Common changes
+
+    * The Python infrastructure was moved to a separate Git submodule called pyIPCMI (``lib/pyIPCMI``).
+    * New ``info`` command.
+    * New ``--dryrun`` feature; more installation checks.
+    * Tab completion on Linux; the environment is now loaded in Python, so wrapper scripts are going to be removed.
+    * Implemented a ``--relocated`` switch.
+    * Moved IP core database files.
+
+  * All Simulators
+
+    * Experimental code coverage collection for GHDL and ModelSim/QuestaSim.
+
+  * Aldec Riviera-PRO
+
+    * Experimental Riviera-PRO support (incl. Linux configuration section).
+
+  * Mentor QuestaSim
+
+    * Fixed ``modelsim.ini`` file not found issue; the directory name is ``ModelSimFiles`` instead of
+      ``QuestaSimFiles``.
+
+* New Dependencies
+
+  * Updated Git submodules: OSVVM (2018.04), UVVM (2.0.3, then ``UVVM.git`` master), VUnit, Cocotb; submodules use
+    relative paths.
+
+* Continuous Integration
+
+  * Added a GitLab-CI configuration (``.gitlab-ci.yml``, ``tools/GitLab-CI``).
+  * AppVeyor: dryrun and list tests (``PoC.dryrun.ps1``, ``PoC.list.ps1``).
+  * Travis-CI: dryrun tests, improved error reporting, GHDL 0.35, GRC 1.11.x; disabled the UVVM pre-compilation and
+    the ``sim_ClockGenerator`` testbench.
+
+* Documentation
+
+  * Updated Sphinx to >= 1.5.3; added ``prolog.inc``; missing Unicode characters for PDF creation.
+  * Patched ``autoapi.sphinx`` in ``docs/_extensions``; speed-up of the autoapi computation on ReadTheDocs.
+  * Added the ReadTheDocs theme as a submodule.
+  * Fixed news on the ReadTheDocs start page.
+  * Moved ``CONTRIBUTING.md`` to ``.github`` according to GitHub's template rules.
+  * Updated READMEs of ``PoC.cache``, ``PoC.mem`` and ``PoC.misc``.
+
+.. rubric:: Vivado variant ``v1.2.0-Vivado`` (18.06.2018)
+
+The tag ``v1.2.0-Vivado`` is ``v1.2.0`` merged into the ``Vivado`` branch and contains the same Vivado specific
+workarounds (``T_TIME`` instead of ``TIME`` in ``PoC.physical``) as described for ``v1.1.1-Vivado``.

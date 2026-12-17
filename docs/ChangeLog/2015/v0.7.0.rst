@@ -1,4 +1,49 @@
-.. :CHANGE:v0.7.0:
+.. _CHANGE:v0.7.0:
 
-New in v0.7 (27.06.2015)
+New in v0.7.0 (27.06.2015)
 ================================================================================================================================================================
+
+* New Entities
+
+  * PoC.misc
+
+    * ``misc_bit_lz`` - bitstream compressor (LZ)
+
+* Updated Entities
+
+  * ``io_FanControl``
+  * ``io_FrequencyCounter``
+  * ``io_PulseWidthModulation``
+  * ``misc_FrequencyMeasurement``
+  * ``xil_Reconfigurator``
+  * Changed floating point physical literals to integer literals to please Vivado Synthesis.
+
+* Updated Packages
+
+  * ``config``
+  * ``physical``
+  * ``utils`` - eliminated rounding mode ``ROUND_NONE``
+
+* New Testbenches
+
+  * ``misc_bit_lz_tb``
+
+* Updated Testbenches
+
+  * ``arith_prng_tb``
+  * ``sync_Command_tb``, ``sync_Flag_tb``, ``sync_Reset_tb``, ``sync_Strobe_tb``, ``sync_Vector_tb``
+
+* New Constraints
+
+  * Digilent Atlys (Spartan-6): IIC, system clock, Ethernet PHY (GMII, RGMII), buttons, LEDs, switches, HDMI RX/TX, USB-UART
+  * VC707: programmable user clock
+
+* Updated Constraints
+
+  * VC707: system clock, fan control, LEDs
+
+* Python Infrastructure
+
+  * New ``XSTCompiler.py`` to translate PoC IP cores into netlists with Xilinx XST
+  * ``Config.py`` supports Spartan FPGAs and more chip packages
+  * Fixed simulation scripts for GHDL and Vivado Simulator

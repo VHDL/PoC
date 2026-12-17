@@ -1,0 +1,66 @@
+.. _CHANGE:v2.3.0:
+
+New in v2.3.0 (14.05.2026)
+================================================================================================================================================================
+
+* VHDL Common Packages
+
+  * New package ``PoC.drp`` (``src/bus/drp/drp.pkg.vhdl``) for the Xilinx Dynamic Reconfiguration Port (DRP).
+  * New package ``PoC.clock`` (``src/misc/clock/clock.pkg.vhdl``).
+  * ``PoC.uart``: new types ``T_UART_PARITY_MODE`` and ``T_UART_PARITY_ERROR_HANDLING``.
+  * ``mem_GitVersionRegister``: function to read a memory file directly into a record constant.
+
+* New Entities
+
+  * New AXI4-Lite devices:
+
+    * :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>` - AXI4-Lite to on-chip RAM (block RAM) adapter.
+    * ``DRP_AXI4Lite_Bridge`` - AXI4-Lite to Xilinx DRP bridge.
+    * :ref:`axi4lite_UART <IP/axi4lite_UART>` - UART with AXI4-Lite register interface (parity, flow control, FIFOs).
+    * :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>` - high resolution clock (date/time with
+      nanoseconds) with AXI4-Lite interface.
+
+  * Clock IP cores in ``src/misc/clock``: ``clock_Counter``, ``clock_HighResolution``, ``clock_Timer``.
+
+* Updated Entities
+
+  * :ref:`AXI4Lite_GitVersionRegister <IP/axi4lite_GitVersionRegister>`: new output port with the register content
+    as records.
+  * :ref:`uart_rx <IP/uart_RX>`, :ref:`uart_tx <IP/uart_TX>`, :ref:`uart_fifo <IP/uart_FIFO>`: parity support
+    (``PARITY``, ``PARITY_ERROR_HANDLING``, ``PARITY_ERROR_IDENTIFIER``, ``parity_error`` output) and flow control.
+  * :ref:`io_PulseWidthModulation <IP/io_PulseWidthModulation>`: ``PWMIn`` is now ``unsigned``; fixed counter
+    overflow conditions.
+  * :ref:`io_FanControl <IP/io_FanControl>`, :ref:`lut_Sine <IP/lut_Sine>`,
+    :ref:`fifo_cc_got_tempput <IP/fifo_cc_got_tempput>`, :ref:`AXI4_to_AXI4Lite <IP/axi4_AXI4Lite_Converter>`,
+    ``arith_trng``: fixes and cleanups.
+  * Use ``to_string`` from PoC explicitly to fix GHDL simulations.
+
+* New Testbenches
+
+  * OSVVM based testbenches for :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>` (simple and asynchronous
+    read/write), :ref:`axi4lite_UART <IP/axi4lite_UART>` (receive, receive burst, receive with parity, transmit
+    burst, software flow control), :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>`
+    (correction, load times) and ``clock_HighResolution``.
+
+* Updated Testbenches
+
+  * :ref:`AXI4Lite_Register <IP/axi4lite_Register>`: renamed test case to ``AXI4Lite_Register_Initial``.
+
+* Shipped Tool and Helper Scripts
+
+  * New OSVVM helper script ``tools/OSVVM/poc.tcl``; updated ``regression.tcl`` and ``*.pro`` files (fixed file
+    naming, new ``spi.pro``).
+  * Added a Sigasi project definition (``.sigasi/project.sigasi``); added missing sources to the TerosHDL project
+    file.
+  * Removed the ``xst`` directory (Xilinx ISE XST option and filter files, MIG rules).
+
+* Continuous Integration
+
+  * Reworked ``Simulate.yml``; workflow dispatch allowed.
+  * GitLab-CI: stageless pipeline, merged JUnit reports, Sphinx and MiKTeX (PDF) jobs, GitLab pages for NVC results.
+
+* Documentation
+
+  * New pages for :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>`,
+    :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>` and :ref:`axi4lite_UART <IP/axi4lite_UART>`.
+  * Fixed documentation generation; removed the ``PoC.sim`` README.
