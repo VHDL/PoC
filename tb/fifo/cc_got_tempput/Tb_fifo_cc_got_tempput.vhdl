@@ -126,12 +126,14 @@ begin
 			port map (
 				Clock  => Clock,
 				Load   => Reset,
+				Seed   => (others => '1'),  -- all-zero seed locks the LFSR at zero
 				Enable => PutX,
 				Value  => DataIn
 			);
 
 		procWriter : process
 		begin
+			wait until Reset = '0';
 			wait until rising_edge(Clock);
 
 			for i in ISPEC'range loop
@@ -194,6 +196,10 @@ begin
 
 		procReader : process
 		begin
+			Got <= '0';
+			wait until Reset = '0';
+			wait until rising_edge(Clock);
+
 			for i in OSPEC'range loop
 				case OSPEC(i) is
 					when ' ' =>
@@ -228,6 +234,7 @@ begin
 			port map (
 				Clock  => Clock,
 				Load   => Reset,
+				Seed   => (others => '1'),  -- all-zero seed locks the LFSR at zero
 				Enable => GotX,
 				Value  => DataRef
 			);

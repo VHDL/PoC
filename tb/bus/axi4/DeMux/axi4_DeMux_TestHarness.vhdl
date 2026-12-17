@@ -198,6 +198,7 @@ begin
 	generic map(
 		BASE_ADDRESS      => BASE_ADDRESS,
 		BASE_ADDRESS_MASK => BASE_ADDRESS_MASK,
+		MASK_ADDRESS      => false,  -- Tests expect the unmasked address at the subordinates
 		-- PIPELINE_OUT      => PIPELINE_OUT
 		NUM_OUTSTANDING_READS  => NUM_TRANSACTIONS,
 		NUM_OUTSTANDING_WRITES => NUM_TRANSACTIONS

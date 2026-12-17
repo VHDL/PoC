@@ -27,7 +27,7 @@ include ./bus/RunAllTests.pro
 include ./common/RunAllTests.pro
 include ./dstruct/RunAllTests.pro
 include ./fifo/RunAllTests.pro
-include ./io/RunAllTests.pro
+disabled ./io/RunAllTests.pro       # Not a OSVVM TB
 # include ./mem/RunAllTests.pro     # Not a OSVVM TB
 include ./misc/RunAllTests.pro
 # include ./sim/RunAllTests.pro     # Not a OSVVM TB

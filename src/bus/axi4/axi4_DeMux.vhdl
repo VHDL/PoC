@@ -261,6 +261,8 @@ begin
 
 			Got    <= Out_S2M_write(i).BValid and Mux_In_S2M(i).Ready;
 			DataIn <= In_M2S_write.AWID;
+			-- Allocate the index with the AW handshake, AWID is the index presented in that cycle
+			Put(i) <= Out_M2S_write(i).AWValid and Out_S2M_write(i).AWReady;
 
 			Mux_In_M2S(i).Valid <= Out_S2M_write(i).BValid;
 			Mux_In_M2S(i).Data(high(BACKWARD_BIT_VEC, B_Resp_POS) downto low(BACKWARD_BIT_VEC, B_Resp_POS)) <= Out_S2M_write(i).BResp;
@@ -306,8 +308,6 @@ begin
 
 			Response_fifo_put <= '0';
 
-			Put    <= (others => '0');
-
 			case State is
 				when St_Idle =>
 					SelectIndex     := lssb_idx(Address_hit);
@@ -326,8 +326,6 @@ begin
 							In_S2M_write <= Out_S2M_write(SelectIndex);
 							Out_M2S_write(SelectIndex).AWValid <= In_M2S_write.AWValid;
 							Out_M2S_write(SelectIndex).WValid  <= In_M2S_write.WValid;
-
-							Put(SelectIndex) <= '1';
 
 							if (Out_S2M_write(SelectIndex).AWReady and In_M2S_write.WValid and In_M2S_write.WLast and Out_S2M_write(SelectIndex).WReady) = '1' then -- Full transaction closed in my cycle, stay in Idle
 							elsif (Out_S2M_write(SelectIndex).AWReady) = '1' then -- Address transmitted
