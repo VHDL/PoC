@@ -63,7 +63,7 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
    .. rubric:: New
 
-   * AXI4-Stream ⇄ PoC.Stream adapters: ``axi4stream_To_Stream``, ``stream_To_AXI4Stream``
+   * Adapters between AXI4-Stream and PoC.Stream: ``axi4stream_To_Stream``, ``stream_To_AXI4Stream``
    * Clock buffers with clock enable: ``misc_ClockBuffer``, ``xil_ClockBuffer``
    * OSVVM-based testbenches for the common packages ``config``, ``physical`` and ``strings``, for ``dstruct`` and
      for the ``fifo`` cores
