@@ -1,4 +1,38 @@
-.. :CHANGE:v0.6.0:
+.. _CHANGE:v0.6.0:
 
-New in v0.6 (09.06.2015)
+New in v0.6.0 (09.06.2015)
 ================================================================================================================================================================
+
+* New Entities
+
+  * PoC.misc.stat - Statistics modules
+
+    * ``stat_Maximum``
+    * ``stat_Minimum``
+
+* Updated Entities
+
+  * ``ocram_sdp``
+  * ``sync_Vector``
+
+* Updated Packages
+
+  * ``arith``
+  * ``utils``
+
+* New Testbenches
+
+  * ``arith_convert_bin2bcd_tb`` (the entity ``arith_convert_bin2bcd`` itself was published in v0.9.0)
+  * ``stat_Maximum_tb``
+  * ``stat_Minimum_tb``
+  * Added missing ``*.files`` files for the ``sync_*_tb`` testbenches of v0.5.0
+
+* Python Infrastructure
+
+  * GHDL: updated ``GHDLSimulator``
+  * Updated ``wrapper.sh`` and ``config.public.ini``
+
+.. note::
+
+   The commit message of this release also mentions ``PoC.mem.lut.Sine``, but the file ``lut_Sine.vhdl`` was
+   committed only in v0.11.0.

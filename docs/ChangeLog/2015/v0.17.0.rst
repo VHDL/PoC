@@ -1,4 +1,45 @@
-.. :CHANGE:v0.17.0:
+.. _CHANGE:v0.17.0:
 
 New in v0.17.0 (08.12.2015)
 ================================================================================================================================================================
+
+* New Packages
+
+  * ``common``
+  * ``math``
+
+* Updated Packages
+
+  * ``components``, ``utils``
+
+* New Entities
+
+  * PoC.misc.gearbox - data width converters
+
+    * ``gearbox_down_dc`` - downscaling gearbox, dependent clocks
+    * ``gearbox_up_dc`` - upscaling gearbox, dependent clocks
+
+  * PoC.sort.sortnet - sorting networks
+
+    * ``sortnet_BitonicSort``
+    * ``sortnet_OddEvenSort``
+
+* Updated Entities
+
+  * ``uart_fifo``, ``xil_BSCAN``
+
+* New Testbenches
+
+  * ``gearbox_down_dc_tb``, ``gearbox_up_dc_tb``
+  * ``sortnet_BitonicSort_tb``, ``sortnet_OddEvenSort_tb``
+  * QuestaSim waveform files (``*.wdo``) for these testbenches
+
+* Python Infrastructure
+
+  * XST synthesis tests: ``xst/empty.xcf`` and ``*.files`` files for the new gearbox and sortnet modules
+  * Updated ``GHDLSimulator``
+
+* Documentation
+
+  * New README files for almost every source sub directory (``src/``, arith, bus, bus.stream, bus.wb, comm, common,
+    net and its sub-namespaces, sort, sort.sortnet, xil), extended README for PoC.misc

@@ -1,0 +1,20 @@
+.. _CHANGE:v1.1.2:
+
+New in v1.1.2 (06.03.2017)
+================================================================================================================================================================
+
+This is a small maintenance release on top of :ref:`v1.1.1 <CHANGE:v1.1.1>`.
+
+* New Constraints
+
+  * Xilinx AC701 board (Artix-7): ``Bus.IIC``, ``Clock.SystemClock``, ``FanControl``, ``GPIO.Button.Special``,
+    ``GPIO.LED`` and ``USB_UART`` (``ucf/AC701/*.xdc``).
+
+* Documentation
+
+  * README: added a link for the news subscription (Gitter channel ``VLSI-EDA/News``).
+
+.. rubric:: Vivado variant ``v1.1.2-Vivado`` (06.03.2017)
+
+The tag ``v1.1.2-Vivado`` is ``v1.1.2`` merged into the ``Vivado`` branch and contains the same Vivado specific
+workarounds (``T_TIME`` instead of ``TIME`` in ``PoC.physical``) as described for ``v1.1.1-Vivado``.

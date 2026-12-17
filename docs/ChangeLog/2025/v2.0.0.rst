@@ -1,0 +1,70 @@
+.. _CHANGE:v2.0.0:
+
+New in v2.0.0 (25.06.2025)
+================================================================================================================================================================
+
+First release with AXI4, AXI4-Lite and AXI4-Stream IP cores.
+
+* VHDL Common Packages
+
+  * New OSVVM helper packages ``AXI4_OSVVM`` (:ref:`PKG/axi4_OSVVM`) and ``AXI4Lite_OSVVM``
+    (:ref:`PKG/axi4lite_OSVVM`).
+  * Updated ``AXI4Lite`` package for the new AXI4-Lite IP cores.
+  * License headers changed to the Apache License, 2.0 and a uniform copyright line.
+
+* New Entities
+
+  * :ref:`NS/axi4` namespace:
+
+    * :ref:`AXI4_FIFO <IP/axi4_FIFO>`
+    * :ref:`AXI4_FIFO_cdc <IP/axi4_FIFO_CDC>`
+    * ``AXI4_Termination_Manager``
+    * ``AXI4_Termination_Subordinate``
+    * :ref:`AXI4_to_AXI4Lite <IP/axi4_AXI4Lite_Converter>`
+
+  * :ref:`NS/axi4lite` namespace:
+
+    * :ref:`AXI4Lite_Register <IP/axi4lite_Register>` - configurable register file with AXI4-Lite interface.
+    * :ref:`AXI4Lite_FIFO <IP/axi4lite_FIFO>`
+    * :ref:`AXI4Lite_FIFO_cdc <IP/axi4lite_FIFO_CDC>`
+    * ``AXI4Lite_Termination_Manager``
+    * ``AXI4Lite_Termination_Subordinate``
+
+  * :ref:`NS/axi4stream` namespace:
+
+    * :ref:`AXI4Stream_Stage <IP/axi4stream_Stage>`
+    * :ref:`AXI4Stream_FIFO <IP/axi4stream_FIFO>`
+    * :ref:`AXI4Stream_FIFO_cdc <IP/axi4stream_FIFO_CDC>`
+    * :ref:`AXI4Stream_FIFO_tempgot <IP/axi4stream_FIFO_TempGot>`
+    * :ref:`AXI4Stream_FIFO_tempput <IP/axi4stream_FIFO_TempPut>`
+    * :ref:`AXI4Stream_Mux <IP/axi4stream_Mux>`
+    * :ref:`AXI4Stream_DeMux <IP/axi4stream_DeMux>`
+
+  * ``ocram_sdp_optimized`` - simple dual-port on-chip RAM variant.
+
+* Updated Entities
+
+  * Renamed ``stream_Buffer`` to :ref:`stream_FIFO <IP/stream_FIFO>`.
+  * Renamed ``fifo_glue`` to :ref:`fifo_stage <IP/fifo_Stage>`.
+  * Cleaned up the FIFO modules in :ref:`NS/fifo` (``fifo_cc_got``, ``fifo_cc_got_tempgot``, ``fifo_cc_got_tempput``,
+    ``fifo_ic_assembly``, ``fifo_ic_got``, ``fifo_shift``) and generic/generate names in many other IP cores.
+
+* New Testbenches
+
+  * OSVVM based testbench for :ref:`AXI4Lite_Register <IP/axi4lite_Register>`
+    (``tb/bus/axi4/AXI4Lite/AXI4Lite_Register``: test harness, test controller, random read/write test case).
+  * New test suite hierarchy ``tb/bus/RunAllTests.pro``.
+
+* Updated Testbenches
+
+  * Simulations are closed with OSVVM's ``EndOfTestReport``.
+
+* Shipped Tool and Helper Scripts
+
+  * ``regression.tcl``: enabled library and source builds; fixed submodule path for OSVVM.
+  * Updated pre-compile scripts for Altera, Lattice, OSVVM and Xilinx Vivado.
+  * Added a TerosHDL project file (``prj/TerosHDL/PileOfCores_TerosHDL.yml``).
+
+* Documentation
+
+  * Renamed documentation pages for ``stream_FIFO`` and ``fifo_stage``.
