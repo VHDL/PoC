@@ -19,7 +19,7 @@ PoC.bus.stream.Mux
       * |gh-src| :pocsrc:`Sourcecode <bus/stream/stream_Mux.vhdl>`
       * |gh-tb| :poctb:`Testbench <bus/stream/stream_Mux_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

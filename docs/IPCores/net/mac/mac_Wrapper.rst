@@ -19,7 +19,7 @@ PoC.net.mac.Wrapper
       * |gh-src| :pocsrc:`Sourcecode <net/mac/mac_Wrapper.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mac/mac_Wrapper_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

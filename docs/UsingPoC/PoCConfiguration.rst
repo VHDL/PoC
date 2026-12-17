@@ -311,7 +311,5 @@ GTKWave
 Hook Files
 ==========
 
-PoC's wrapper scripts can be customized through pre- and post-hook file. See
-:doc:`Wrapper Script Hook Files </References/WrapperScriptHookFiles>` for
-more details.
+PoC's wrapper scripts can be customized through pre- and post-hook file.
 

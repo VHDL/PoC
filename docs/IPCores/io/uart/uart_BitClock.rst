@@ -19,7 +19,7 @@ PoC.io.uart.BitClock
       * |gh-src| :pocsrc:`Sourcecode <io/uart/uart_BitClock.vhdl>`
       * |gh-tb| :poctb:`Testbench <io/uart/uart_BitClock_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 old comments:
   :abbr:`UART (Universal Asynchronous Receiver Transmitter)` BAUD rate generator

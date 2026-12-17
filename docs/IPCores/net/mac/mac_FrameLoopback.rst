@@ -19,7 +19,7 @@ PoC.net.mac.FrameLoopback
       * |gh-src| :pocsrc:`Sourcecode <net/mac/mac_FrameLoopback.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mac/mac_FrameLoopback_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

@@ -19,7 +19,7 @@ PoC.net.arp.IPPool
       * |gh-src| :pocsrc:`Sourcecode <net/arp/arp_IPPool.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/arp/arp_IPPool_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

@@ -19,7 +19,7 @@ PoC.net.ipv4.Wrapper
       * |gh-src| :pocsrc:`Sourcecode <net/ipv4/ipv4_Wrapper.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/ipv4/ipv4_Wrapper_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

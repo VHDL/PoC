@@ -58,7 +58,7 @@
 
 -- Authors:      Thomas B. Preußer <thomas.preusser@utexas.edu>
 -------------------------------------------------------------------------------
--- Copyright 2007-2014 Technische Universität Dresden - Germany
+-- Copyright 2007-2014 Technische Universitaet Dresden - Germany
 --                     Chair of VLSI-Design, Diagnostics and Architecture
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

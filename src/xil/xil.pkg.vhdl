@@ -110,7 +110,14 @@ package xil is
 		LastIndex => 0
 	);
 
-	function get_DNABITS return natural;
+	type T_ALARM_MODE is (ALARM_MODE_HYSTERESIS, ALARM_MODE_WINDOW);
+
+	function getSysMonParameter_OverTemperature(temp : real) return std_logic_vector;
+	function getSysMonParameter_Temperature(temp : real; mode : T_ALARM_MODE) return std_logic_vector;
+	function getSysMonParameter_UserTemperature(temp : real) return std_logic_vector;
+
+	-- helper function to compute UG580 Equation 2-11
+	function temp_to_adc_SYSMONE4(temp : real; bits : positive) return std_logic_vector;
 
 ------------COMPONENTS---------------------------
 	component xil_SystemMonitor is
@@ -127,28 +134,86 @@ package xil is
 
 	component xil_DNAPort is
 		generic (
-			SIM_DNA_VALUE : bit_vector := resize("0", get_DNABITS)   -- DNA value for simulation
+			SIM_DNA_VALUE : bit_vector := resize("0", THIS_DEVICE.DNA_BITS)   -- DNA value for simulation
 		);
 		port (
 			Clock   : in  std_logic;
 			Reset   : in  std_logic;
 			Valid   : out std_logic;
-			DataOut : out std_logic_vector(get_DNABITS -1 downto 0)
+			DataOut : out std_logic_vector(THIS_DEVICE.DNA_BITS - 1 downto 0)
 		);
+	end component;
+
+	component xil_ClockBuffer is
+	port (
+		Clock_In     : in  std_logic;
+		Clock_Enable : in  std_logic := '1';
+		Clock_Out    : out std_logic
+	);
 	end component;
 end package;
 
 
 package body xil is
+	--calculations based on UG580, section "Over Temperature Automatic Shutdown"
 
-	function get_DNABITS return natural is
+	function getSysMonParameter_OverTemperature(temp : real) return std_logic_vector is
+		variable var : std_logic_vector(15 downto 0);
 	begin
-		case THIS_DEVICE.DevSeries is
-			when DEVICE_SERIES_7_SERIES     => return 64;
-			when DEVICE_SERIES_ULTRASCALE_PLUS |
-				 DEVICE_SERIES_ULTRASCALE   => return 96;
-			when others => return 0;
-		end case;
+		-- SYSMONE4 encoding (UG580) is only valid for AMD/Xilinx UltraScale+ devices
+		if (THIS_DEVICE.Vendor = VENDOR_XILINX) and (THIS_DEVICE.DevSeries = DEVICE_SERIES_ULTRASCALE_PLUS) then
+			var := temp_to_adc_SYSMONE4(temp, 12) & 4x"3";
+		else
+			assert false report "PoC.xil.getSysMonParameter_OverTemperature:: Requires an AMD/Xilinx UltraScale+ device, but the configured device is " &
+			                    T_VENDOR'image(THIS_DEVICE.Vendor) & " / " & T_DEVICE_SERIES'image(THIS_DEVICE.DevSeries) & "."
+				severity error;
+			var := (others => '0');
+		end if;
+		return var;
+	end function;
+
+	function getSysMonParameter_Temperature(temp : real; mode : T_ALARM_MODE) return std_logic_vector
+	is
+		variable var      : real;
+		variable ret      : std_logic_vector(15 downto 0);
+		variable mode_bit : std_logic;
+	begin
+		with mode select mode_bit :=
+		'0' when ALARM_MODE_HYSTERESIS,
+		'1' when ALARM_MODE_WINDOW;
+		-- SYSMONE4 encoding (UG580) is only valid for AMD/Xilinx UltraScale+ devices
+		if (THIS_DEVICE.Vendor = VENDOR_XILINX) and (THIS_DEVICE.DevSeries = DEVICE_SERIES_ULTRASCALE_PLUS) then
+			ret := temp_to_adc_SYSMONE4(temp, 15) & mode_bit;
+		else
+			assert false report "PoC.xil.getSysMonParameter_Temperature:: Requires an AMD/Xilinx UltraScale+ device, but the configured device is " &
+			                    T_VENDOR'image(THIS_DEVICE.Vendor) & " / " & T_DEVICE_SERIES'image(THIS_DEVICE.DevSeries) & "."
+				severity error;
+			ret := (others => '0');
+		end if;
+		return ret;
+	end function;
+
+	function getSysMonParameter_UserTemperature(temp : real) return std_logic_vector is
+		variable var : std_logic_vector(15 downto 0);
+	begin
+		-- SYSMONE4 encoding (UG580) is only valid for AMD/Xilinx UltraScale+ devices
+		if (THIS_DEVICE.Vendor = VENDOR_XILINX) and (THIS_DEVICE.DevSeries = DEVICE_SERIES_ULTRASCALE_PLUS) then
+			var := temp_to_adc_SYSMONE4(temp, 16);
+		else
+			assert false report "PoC.xil.getSysMonParameter_UserTemperature:: Requires an AMD/Xilinx UltraScale+ device, but the configured device is " &
+			                    T_VENDOR'image(THIS_DEVICE.Vendor) & " / " & T_DEVICE_SERIES'image(THIS_DEVICE.DevSeries) & "."
+				severity error;
+			var := (others => '0');
+		end if;
+		return var;
+	end function;
+
+	function temp_to_adc_SYSMONE4(temp : real; bits : positive) return std_logic_vector
+	is
+		variable var : real;
+	begin
+		var := ((temp + 280.2308787) * (2.0 ** bits) / 509.3140064) + 0.5;
+		return std_logic_vector(to_unsigned(integer(var), bits));
 	end function;
 
 end package body;

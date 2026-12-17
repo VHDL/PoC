@@ -39,6 +39,7 @@ The package :ref:`PoC.misc <PKG/misc>` holds all component declarations for this
 .. toctree::
    :hidden:
 
+   misc_bit_lz <misc_bit_lz>
    misc_Delay <misc_Delay>
    misc_FrequencyMeasurement <misc_FrequencyMeasurement>
    misc_PulseTrain <misc_PulseTrain>

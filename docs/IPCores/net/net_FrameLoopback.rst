@@ -19,7 +19,7 @@ PoC.net.FrameLoopback
       * |gh-src| :pocsrc:`Sourcecode <net/net_FrameLoopback.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/net_FrameLoopback_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

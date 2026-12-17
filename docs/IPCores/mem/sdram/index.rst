@@ -26,10 +26,6 @@ machine :ref:`sdram_ctrl_fsm <IP/sdram_ctrl_fsm>` and the S3ESK specific physica
 MT46V32M16-6T DDR memory at a frequency of 100 MHz (DDR-200). A usage
 example is given in PoC-Examples_.
 
-.. Note::
-   See also :ref:`NS/mig` for board specific memory controller implementations
-   created by Xilinx's Memory Interface Generator (MIG).
-
 
 
 .. _PoC-Examples: https://github.com/VHDL/PoC-Examples

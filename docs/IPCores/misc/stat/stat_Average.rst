@@ -19,7 +19,7 @@ PoC.misc.stat.Average
       * |gh-src| :pocsrc:`Sourcecode <misc/stat/stat_Average.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/stat/stat_Average_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

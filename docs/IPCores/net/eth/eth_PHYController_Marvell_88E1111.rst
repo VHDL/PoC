@@ -19,7 +19,7 @@ PoC.net.eth.PHYController_Marvell_88E1111
       * |gh-src| :pocsrc:`Sourcecode <net/eth/eth_PHYController_Marvell_88E1111.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/eth/eth_PHYController_Marvell_88E1111_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

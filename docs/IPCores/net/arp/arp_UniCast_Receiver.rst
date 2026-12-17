@@ -19,7 +19,7 @@ PoC.net.arp.UniCast_Receiver
       * |gh-src| :pocsrc:`Sourcecode <net/arp/arp_UniCast_Receiver.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/arp/arp_UniCast_Receiver_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

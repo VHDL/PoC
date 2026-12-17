@@ -19,7 +19,7 @@ PoC.sort.sortnet.Stream_Adapter
       * |gh-src| :pocsrc:`Sourcecode <sort/sortnet/sortnet_Stream_Adapter.vhdl>`
       * |gh-tb| :poctb:`Testbench <sort/sortnet/sortnet_Stream_Adapter_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

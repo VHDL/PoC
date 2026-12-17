@@ -19,7 +19,7 @@ PoC.sort.sortnet.MergeSort_Streamed
       * |gh-src| :pocsrc:`Sourcecode <sort/sortnet/sortnet_MergeSort_Streamed.vhdl>`
       * |gh-tb| :poctb:`Testbench <sort/sortnet/sortnet_MergeSort_Streamed_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

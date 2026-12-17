@@ -7,7 +7,7 @@
 -- .. TODO:: No documentation available.
 --
 -- =============================================================================
--- Copyright 2007-2015 Technische Universität Dresden - Germany,
+-- Copyright 2007-2015 Technische Universitaet Dresden - Germany,
 --                     Chair of VLSI-Design, Diagnostics and Architecture
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

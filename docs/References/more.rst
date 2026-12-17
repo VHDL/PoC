@@ -7,8 +7,6 @@ More References
 
    ListOfDevices
    ListOfBoards
-   WrapperScriptHookFiles
-   FileFormats/index
    NamingConventions
    KnownIssues
    Licenses/index

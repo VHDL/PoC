@@ -19,7 +19,7 @@ PoC.net.udp.TX
       * |gh-src| :pocsrc:`Sourcecode <net/udp/udp_TX.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/udp/udp_TX_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

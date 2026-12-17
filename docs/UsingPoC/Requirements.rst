@@ -29,7 +29,7 @@ Synthesis tool chains:
   * Altera Quartus Prime |geq| 15.1 or
   * Intel Quartus Prime |geq| 16.1 or
   * Lattice Diamond |geq| 3.6 or
-  * Xilinx Vivado |geq| 2016.3 [#f2]_
+  * Xilinx Vivado |geq| 2016.3 [#f1]_
 Simulation tool chains
   * Aldec Active-HDL (or Student Edition) or
   * Aldec Active-HDL Lattice Edition or
@@ -37,7 +37,7 @@ Simulation tool chains
   * Mentor Graphics ModelSim SE or
   * Mentor Graphics ModelSim Altera Edition or
   * Mentor Graphics QuestaSim or
-  * Xilinx Vivado Simulator |geq| 2016.3 [#f3]_ or
+  * Xilinx Vivado Simulator |geq| 2016.3 [#f2]_ or
   * `GHDL <https://github.com/tgingold/ghdl>`_ |geq| 5.1.1 and `GTKWave <http://gtkwave.sourceforge.net/>`_ |geq| 3.3.70
 
 
@@ -61,7 +61,7 @@ SmartGit
   A Git client to handle complex Git flows in a GUI.
 `Generic Colouriser <http://kassiopeia.juls.savba.sk/~garabik/software/grc.html>`_ (grc) |geq| 1.9
   Colorizes outputs of foreign scripts and programs. GRC is hosted on `GitHub <https://github.com/garabik/grc>`_
-  The latest *.deb installation packages can be downloaded `here <http://kassiopeia.juls.savba.sk/~garabik/software/grc/>`_.
+  The latest ``*.deb`` installation packages can be downloaded `here <http://kassiopeia.juls.savba.sk/~garabik/software/grc/>`_.
 
 
 .. _USING/Require/MacOS:
@@ -139,11 +139,10 @@ SmartGit or SourceTree
 
 .. rubric:: Footnotes
 
-.. [#f1] Xilinx discontinued ISE since Oct. 2013. The last release was 14.7.
-.. [#f2] Due to numerous bugs in the Xilinx Vivado Synthesis (incl. 2016.1), PoC
+.. [#f1] Due to numerous bugs in the Xilinx Vivado Synthesis (incl. 2016.1), PoC
    can offer only a restricted Vivado support. See PoC's ``Vivado`` branch for a
    set of workarounds. The list of issues is documented on the
    :doc:`Known Issues </References/KnownIssues>` page.
-.. [#f3] Due to numerous bugs in the Xilinx Simulator (incl. 2016.1), PoC can
+.. [#f2] Due to numerous bugs in the Xilinx Simulator (incl. 2016.1), PoC can
    offer only a restricted Vivado support. The list of issues is documented on
    the :doc:`Known Issues </References/KnownIssues>` page.

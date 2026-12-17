@@ -19,7 +19,7 @@ PoC.io.uart.FT245
       * |gh-src| :pocsrc:`Sourcecode <io/uart/uart_FT245.vhdl>`
       * |gh-tb| :poctb:`Testbench <io/uart/uart_FT245_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

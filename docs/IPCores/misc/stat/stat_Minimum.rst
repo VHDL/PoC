@@ -19,7 +19,7 @@ PoC.misc.stat.Minimum
       * |gh-src| :pocsrc:`Sourcecode <misc/stat/stat_Minimum.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/stat/stat_Minimum_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

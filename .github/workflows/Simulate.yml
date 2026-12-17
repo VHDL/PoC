@@ -298,7 +298,7 @@ jobs:
         continue-on-error: true
         with:
           name: ${{ needs.Parameters.outputs.pocReportYAML }}
-          working-directory: '${{ needs.Parameters.outputs.tempDirectory }}/RunAllTests'
+          working-directory: '${{ needs.Parameters.outputs.tempDirectory }}/PoC'
           path: |
             *.yml
           retention-days: 1
@@ -308,7 +308,7 @@ jobs:
         continue-on-error: true
         with:
           name: ${{ needs.Parameters.outputs.pocReportXML }}
-          working-directory: '${{ needs.Parameters.outputs.tempDirectory }}/RunAllTests'
+          working-directory: '${{ needs.Parameters.outputs.tempDirectory }}/PoC'
           path: |
             *.xml
           retention-days: 1

@@ -9,5 +9,4 @@ This is the command line option reference for all provided scripts
 .. toctree::
 
    CmdRefs/Wrapper
-   Main Program <CmdRefs/PoC>
    CmdRefs/Compile
