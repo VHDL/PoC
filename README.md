@@ -23,7 +23,8 @@ Table of Content:
     2.2. [Download](#22-download)  
     2.3. [Using PoC in Synthesis Tools (poc.tcl)](#23-using-poc-in-synthesis-tools-poctcl)  
     2.4. [Integration](#24-integration)  
-    2.5. [Updating](#25-updating)
+    2.5. [Updating](#25-updating)  
+    2.6. [Running the Testbench Regression](#26-running-the-testbench-regression)
  3. [Common Notes](#3-common-notes)
  4. [Cite the PoC-Library](#4-cite-the-poc-library)
 
@@ -41,7 +42,7 @@ constants. Additionally, a set of simulation helper packages eases the writing o
 Because PoC hosts a huge amount of IP cores, all cores are grouped into sub-namespaces to build a
 clear hierachy.
 
-PoC is shipped with Tcl scripting: [`tools/poc.tcl`](tools/poc.tcl) adds IP cores including their
+The PoC Library is shipped with Tcl scripting: [`tools/poc.tcl`](tools/poc.tcl) adds IP cores including their
 dependencies to synthesis projects, and [`regression.tcl`](regression.tcl) runs the OSVVM based
 testbenches.
 
@@ -58,7 +59,7 @@ the [Using PoC][201] section at [VHDL.GitHub.io/PoC][202] with much more details
  -  A [supported synthesis tool chain][2111], if you want to synthezise IP cores.
  -  A [supported simulator tool chain][2112], if you want to simulate IP cores.
  -  **Tcl** with **tcllib** (packages `yaml` and `huddle`) for PoC's scripting. Vivado and NVC provide
-    the Tcl shell; GHDL is run from `tclsh`.
+    the Tcl shell; GHDL is run from within `tclsh`.
 
 [2111]: http://VHDL.github.io/PoC/WhatIsPoC/SupportedToolChains.html
 [2112]: http://VHDL.github.io/PoC/WhatIsPoC/SupportedToolChains.html
@@ -105,13 +106,25 @@ all dependencies and constraint files. Each vendor tool is supported by a backen
 
 #### AMD/Xilinx Vivado
 
+```
+<ProjectRoot>
+  lib/
+    PoC/                           = <PoCRoot>
+      tools/
+        Vivado/
+          Vivado_init.tcl.template
+  project/
+    <ProjectName>.xpr
+    Vivado_init.tcl
+```
+
 ##### Automatic loading
 
 Copy the init template into the directory of your Vivado project file (`*.xpr`) and name it
 `Vivado_init.tcl`:
 
 ```bash
-cp lib/PoC/tools/Vivado/Vivado_init.tcl.template <xpr-directory>/Vivado_init.tcl
+cp <PoCRoot>/tools/Vivado/Vivado_init.tcl.template <VivadoRoot>/Vivado_init.tcl
 ```
 
 PoC is then loaded and initialized whenever the project is opened. The template expects PoC in
@@ -135,7 +148,7 @@ poc add PoC.fifo.cc_got ;# add an IP core with all dependencies to the project
 poc help                ;# show all commands
 ```
 
-`poc_Init` creates `project_configuration.vhdl` and `local_configuration.vhdl` in `<project>/src/PoC/`
+`poc_Init` creates `project_configuration.vhdl` and `local_configuration.vhdl` in `<ProjectRoot>/src/PoC/`
 if they are missing. Set `MY_BOARD` and `MY_DEVICE` in `project_configuration.vhdl`.
 
 #### Other Vendor Tools
@@ -227,7 +240,9 @@ git treea
 git merge
 ```
 
-**Running the testbenches:**  
+
+### 2.6 Running the Testbench Regression
+
 The installation can be checked by running PoC's regression from a build directory, e.g. `temp`:
 
 ```bash
@@ -248,7 +263,7 @@ is always the same and based on PoC's sub-namespace tree.
  -  [`lib`](lib) - Embedded or linked external libraries.
  -  [`src`](src) - PoC's source files grouped into sub-folders according to the sub-namespace tree.
  -  [`tb`](tb) - Testbench files.
- -  [`temp`](temp) - Build directory for the regression and simulator outputs.
+ -  [`temp`](temp) - Temporary build directory for simulation, regression and tool outputs.
  -  [`tools`](tools) - Settings/highlighting files and helpers for supported tools.
  -  [`ucf`](ucf) - Pre-configured constraint files (\*.ucf, \*.xdc, \*.sdc) for supported FPGA boards.
 
