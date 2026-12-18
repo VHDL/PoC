@@ -59,7 +59,7 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
    .. rubric:: News
 
-.. attention:: v3.1.0 (in preparation on branch ``plc2/release``)
+.. attention:: v3.1.0
 
    .. rubric:: New
 
@@ -75,6 +75,8 @@ shipped with a Python based infrastructure to offer a command line based fronten
    * The DNA bit width is part of the device description (``THIS_DEVICE.DNA_BITS``).
    * Documentation: block diagrams and pages for the AXI4 components, waveforms, completed glossary, extended
      :ref:`change log <CHANGE:v3.1.0>`.
+
+   See :ref:`CHANGE:v3.1.0` for details.
 
 .. note:: v3.0.0
 
@@ -100,14 +102,20 @@ shipped with a Python based infrastructure to offer a command line based fronten
    * Documentation updates
    * More OSVVM-based testcases
 
+   See :ref:`CHANGE:v2.3.0` for details.
+
 .. admonition:: v2.2.0
 
    * Documentation updates
    * More OSVVM-based testcases
 
+   See :ref:`CHANGE:v2.2.0` for details.
+
 .. admonition:: v2.1.0
 
    * :ref:`IP/axi4lite_GitVersionRegister`
+
+   See :ref:`CHANGE:v2.1.0` for details.
 
 .. admonition:: v2.0.0
 
@@ -115,6 +123,8 @@ shipped with a Python based infrastructure to offer a command line based fronten
    * :ref:`NS/axi4` namespace: 2 packages, 5 entities
    * :ref:`NS/axi4lite` namespace: 2 packages, 3 entities
    * :ref:`NS/axi4stream` namespace: 1 package, 7 entities
+
+   See :ref:`CHANGE:v2.0.0` for details.
 
 
 .. attention::

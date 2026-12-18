@@ -156,12 +156,15 @@ jobs:
       contents: write
       actions:  write
     with:
-      prerelease: true
+      prerelease: ${{ needs.Prepare.outputs.is_prerelease == 'true' }}
+      latest:     ${{ needs.Prepare.outputs.is_prerelease != 'true' }}
       replacements: |
         poc=${{ needs.Prepare.outputs.version }}
       tag: ${{ needs.Prepare.outputs.version }}
       description: |
         # The PoC-Library %poc%
+
+        %%PULLREQUEST+1%%
       inventory-json: "inventory.json"
       inventory-version: ${{ needs.Prepare.outputs.version }}
       assets: |

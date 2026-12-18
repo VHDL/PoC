@@ -1,0 +1,574 @@
+.. _CHANGE/2016:
+
+2016
+####
+
+.. contents:: Content of this page
+   :local:
+
+
+.. _CHANGE:v1.1.1:
+
+New in v1.1.1 (06.12.2016)
+**************************
+
+* VHDL Common Packages
+
+  * Added missing ``return`` statements after ``report ... severity failure`` in the common and simulation packages.
+  * Published ``tristate_driver`` procedures for ``T_IO_TRISTATE`` and the IIC bus.
+  * New package ``PoC.iic`` (``src/io/iic/iic.pkg.vhdl``).
+  * Changed the default of the ``INIT`` parameter of ``ffdre`` (``PoC.components``) to a 1-bit vector.
+
+* VHDL Simulation Packages
+
+  * New VCD file parser ``sim_VCDParser``.
+
+* New Entities
+
+  * :ref:`ocram_sdp_wf <IP/ocram_SimpleDualPort_WriteFirst>` - simple dual-port on-chip RAM with write-first behavior.
+  * :ref:`ocram_tdp_wf <IP/ocram_TrueDualPort_WriteFirst>` - true dual-port on-chip RAM with write-first behavior.
+  * Simulation model for dual-port RAMs :ref:`ocram_tdp_sim <IP/ocram_TrueDualPort_Simulation>`.
+  * :ref:`cache_par2 <IP/cache_Parallel2>` - parallel cache with separate tag unit and data memory.
+  * :ref:`cache_cpu <IP/cache_CPU>` - cache with CPU interface.
+  * :ref:`cache_mem <IP/cache_Memory>` - cache with PoC.Mem interface on the CPU and memory side.
+  * ``ddr3_mem2mig_adapter_Series7`` - adapter between the PoC.Mem interface and the Xilinx MIG IP core
+    for Series-7 devices (with "write-mask" port).
+  * ``ddr2_mem2mig_adapter_Spartan6`` - moved to ``src/mem/ddr2`` (with "write-mask" port).
+
+* Updated Entities
+
+  * Interface of :ref:`cache_tagunit_par <IP/cache_TagUnit_Parallel>` changed slightly.
+  * Fixed :ref:`dstruct_deque <IP/dstruct_DoubleEndedQueue>`.
+  * Related updates in other cache and memory IP cores.
+
+* New Testbenches
+
+  * Testbench for :ref:`ocram_sdp_wf <IP/ocram_SimpleDualPort_WriteFirst>`
+  * Testbench for :ref:`ocram_tdp_wf <IP/ocram_TrueDualPort_WriteFirst>`
+  * Testbench (Cocotb) for :ref:`cache_par2 <IP/cache_Parallel2>`
+  * Testbench for :ref:`cache_cpu <IP/cache_CPU>`
+  * Testbench for :ref:`cache_mem <IP/cache_Memory>`
+  * Testbench for ``sim_VCDParser``
+  * Memory model ``tb/mem/mem_model.vhdl`` for PoC.Mem based testbenches.
+
+* Updated Testbenches
+
+  * Updated testbenches for dual-port RAMs: :ref:`ocram_sdp <IP/ocram_SimpleDualPort>`,
+    :ref:`ocram_esdp <IP/ocram_EnhancedSimpleDualPort>`, :ref:`ocram_tdp <IP/ocram_TrueDualPort>`.
+  * Testbenches for :ref:`sortnet_BitonicSort <IP/sortnet_BitonicSort>`, :ref:`sortnet_OddEvenSort <IP/sortnet_OddEvenSort>`
+    and :ref:`sortnet_OddEvenMergeSort <IP/sortnet_OddEvenMergeSort>` use a common package ``sortnet_tb`` and
+    an OSVVM scoreboard (deactivated until GHDL is fixed).
+  * Fixed ``cache_par_cocotb.py``: allow meta-values while receiving from the output monitor.
+
+* Shipped Tool and Helper Scripts
+
+  * Documented the pre-compile scripts.
+
+* Python Infrastructure
+
+  * Common changes
+
+    * Reworked configuration mechanism; a configuration backup file is written before every ``configure`` run.
+    * ``Ctrl+C`` is caught while configuring PoC.
+    * Renamed the ``PoC`` Python package to ``DataBase`` (``Config``, ``Entity``, ``Solution``, ``TestCase``), so
+      external tools can discover PoC's module in the same path.
+    * Removed the PowerShell Community Extensions (PSCX) dependency; new PowerShell modules ``PoC.psm1`` and
+      ``PowerShell.psm1``.
+    * Fixed version number extraction from Git tags.
+    * Improved messages in top-most exception handlers.
+    * Fixed warnings and smells reported by Landscape.io.
+
+  * Mentor QuestaSim
+
+    * Split ModelSim configuration into ModelSim PE, SE-32 and SE-64; QuestaSim is derived from ModelSim.
+    * Output filtering and coloring in PowerShell for QuestaSim executables.
+    * Runs in GUI mode are marked as "GUI RUN" instead of "SIM ERR".
+
+  * Altera Quartus Synthesis
+
+    * Altera tool chain classes were moved to ``ToolChains/Intel`` (``Quartus``, ``ModelSim``).
+
+* New Dependencies
+
+  * Added UVVM as a Git submodule in ``lib/uvvm`` (MIT license).
+  * Updated Git submodules: Cocotb, VUnit.
+
+* Continuous Integration
+
+  * Added an AppVeyor configuration (``.appveyor.yml``) with first dryrun tests of the Python infrastructure.
+  * Travis-CI: removed the GHDL helper scripts in ``tools/Travis-CI/ghdl``; workaround for old GCC 4.8.4.
+
+* Documentation
+
+  * Major documentation update with a new linking strategy (``:ref:`` instead of ``:doc:``), sidebars with source code
+    links in IP core descriptions, WaveDrom waveforms and railroad diagrams for INI files.
+  * New ``docs/IPCores`` tree (replaces ``docs/PoC``) and new ``docs/ChangeLog`` pages.
+  * Python infrastructure documented automatically (``autoapi``); command line interface documented with
+    ``autoprogram``.
+  * Documented known issues about synthesis of tri-state drivers and bidirectional records.
+  * Improved PDF (LaTeX) layout; requires Sphinx >= 1.4.8 (updated to 1.4.9); new ``.readthedocs.yml``.
+
+.. rubric:: Vivado variant ``v1.1.1-Vivado`` (15.12.2016)
+
+The tag ``v1.1.1-Vivado`` is ``v1.1.1`` merged into the ``Vivado`` branch. It additionally contains the Vivado
+specific workarounds from commit "First release of Vivado specific work arounds": Vivado's implementation of type
+``TIME`` is broken (only 32 bits), so ``PoC.physical`` uses a new subtype ``T_TIME`` (based on ``real``) and
+unsupported unit suffixes like ``GHz``, ``GBd`` and ``GiB`` are disabled. Affected entities: ``io_Debounce``,
+``io_FanControl``, ``io_FrequencyCounter``, ``pmod_KYPD``, ``uart_bclk``, ``misc_FrequencyMeasurement``,
+``arp_Cache``, ``arp_Wrapper``.
+
+
+.. _CHANGE:v1.1.0:
+
+New in v1.1.0 (29.10.2016)
+**************************
+
+* Python Infrastructure
+
+  * Common changes
+
+    * The classes ``Simulator`` and ``Compiler`` now share common methods in base class called ``Shared``.
+    * New compilers ``ISECompiler`` (Xilinx ISE synthesis) and ``XCICompiler`` (Vivado IP core generation)
+    * New tool chain ``Git``: ``poc.sh|ps1 configure`` can set up Git filters and hooks for PoC developers
+    * Reorganized wrapper scripts in ``py/Wrapper`` with environment hooks for Lattice Diamond, Sphinx, Xilinx ISE and
+      Xilinx Vivado
+    * Top-level generics and defines support for Vivado and Diamond synthesis
+    * Fixed code smells reported by Landscape.io
+
+  * ``*.files`` Parser
+
+    * Implemented path expressions: sub-directory expression, concatenate expression
+    * Implemented InterpolateLiteral: access database keys in ``*.files`` files
+    * New Path statement, which defines a path constant calculated from a path expression
+    * Replaced string arguments in statements with path expressions if the desired string was a path
+    * Replaced simple StringToken matches with Identifier expressions
+
+  * GHDL
+
+    * Reduced ``-P<path>`` parameters: Removed doublings
+
+* VHDL Common Packages
+
+  * ``physical`` - new operators for physical types (with new testbench ``physical_tb``)
+  * ``vectors`` - new matrix operators
+  * Applied the new VHDL coding guidelines and whitespace normalization to all sources
+
+* VHDL Simulation Packages
+
+  * Mark a testbench as failed if (registered) processes are active while finalize is called
+
+* New Entities
+
+  * PoC.arith: ``arith_cca`` (with Xilinx implementation ``arith_cca_xilinx``)
+  * PoC.misc.sync: ``sync_Pulse`` (with ``sync_Pulse_Altera`` and ``sync_Pulse_Xilinx``)
+  * PoC.xil: ``xil_ICAP``
+  * PoC.xil.reconfig: ``reconfig_icap_fsm``, ``reconfig_icap_wrapper`` (by Paul Genssler, pull request #21);
+    ``utils`` gained a ``bit_swap`` function
+
+* Updated Entities
+
+  * ``ocram_esdp`` now reuses ``ocram_tdp``; removed ``ocram_esdp_altera``
+  * Updated documentation of all PoC.mem.ocram components; workaround for GHDL
+  * ``bus_Arbiter`` - use correct initial/reset vector length (pull request #18 by Albert Schulz)
+
+* New Testbenches
+
+  * ``ocram_sp_tb``, ``ocram_esdp_tb``, ``ocram_tdp_tb``
+  * ``physical_tb``
+  * New board configurations: ``my_config_AC701``, ``my_config_VC709``, ``my_config_ZC706``, ``my_config_ZedBoard``
+
+* Updated Testbenches
+
+  * ``config_tb`` expects generic settings
+  * Fixed ``sync_Bits.files``
+
+* New Constraints
+
+  * KC705 and VC707: SMA GPIO (``GPIO.SMA.ucf|xdc``)
+
+* Updated Constraints
+
+  * Added and updated constraint files; fixed UCF files for KC705
+  * Started to document board and IP core constraint files
+
+* Shipped Tool and Helper Scripts
+
+  * Updated and new Notepad++ syntax files
+  * Reworked vendor library pre-compile scripts in ``tools/precompile`` for Altera, Lattice, OSVVM and Xilinx ISE/Vivado,
+    now for Bash and PowerShell (``compile-lattice.sh|ps1``, ``compile-xilinx-vivado.sh|ps1``, ``compile-osvvm.ps1``,
+    ``compile-altera.ps1``, shared module ``precompile.psm1``)
+  * Git filters and hooks for developers (``tools/git``): code normalization filter, whitespace pre-commit check,
+    generation of branch-specific ``README.md`` files
+
+* Continuous Integration
+
+  * Travis-CI: pre-compile OSVVM; pinned GHDL versions; test for ``poc.sh``
+
+* Documentation
+
+  * New Sphinx based documentation hosted on ReadTheDocs (``docs/``, ``readthedocs.yml``), including a custom Sphinx
+    extension ``poc``; IP core documentation is extracted from the VHDL source file headers
+  * Former GitHub wiki pages converted to reST; "Known Issues" chapter
+  * New ``CONTRIBUTING.md``; started codifying VHDL coding guidelines
+
+
+.. _CHANGE:v1.0.1:
+
+New in v1.0.1 (01.06.2016)
+**************************
+
+* VHDL Common Packages
+
+  * ``utils`` - new function to generate an alternating bit mask
+
+* Updated Entities
+
+  * ``fifo_ic_assembly`` - use alternating full-bit flips on guards
+
+* Updated Testbenches
+
+  * Fixed ``fifo_ic_assembly_tb``
+
+* New Constraints
+
+  * Xilinx Spartan-3 Starter Kit (``ucf/S3SK``): buttons, LEDs, switches, UART, VGA
+
+* Shipped Tool and Helper Scripts
+
+  * Removed superseded ``tools/precompile/compile-altera.txt`` (missed in the merge of the release branch)
+
+* Python Infrastructure
+
+  * GHDL: fixed default installation directory for Linux
+
+* Continuous Integration
+
+  * Travis-CI badge links to the overview of all branches
+
+* Miscellaneous
+
+  * Removed trailing whitespace in VHDL sources
+
+
+.. _CHANGE:v1.0.0:
+
+New in v1.0.0 (13.05.2016)
+**************************
+
+* Python Infrastructure (Completely Reworked)
+
+  * New Requirements
+
+    * Python 3.5
+    * py-flags
+
+  * New command line interface
+
+    * Synopsis: ``poc.sh|ps1 [common options] <command> <entity> [options]``
+    * Removed task specific wrapper scripts: ``testbench.sh|ps1``, ``netlist.sh|ps1``, ...
+    * Updated ``wrapper.ps1`` and ``wrapper.sh`` files
+
+  * New ini-file database
+
+    * Configuration split into ``py/config.defaults.ini``, ``config.entity.ini`` and ``config.structure.ini`` plus a
+      generated, user-specific ``config.private.ini``; replaces ``py/config.public.ini``, ``tb/configuration.ini`` and
+      ``netlist/configuration.ini``
+    * Added a new config.boards.ini file to list known boards (real and virtual ones)
+
+  * New parser for ``*.files`` files
+
+    * conditional compiling (if-then-elseif-else)
+    * include statement - include other ``*.files`` files
+    * library statement - reference external VHDL libraries
+    * prepared for Cocotb testbenches
+
+  * New parser for ``*.rules`` files
+
+    * Pre- and post-processing rules for netlist generation (copy, replace, delete) of IP cores
+
+  * All Tool Flows
+
+    * Unbuffered outputs from vendor tools (realtime output to stdout from subprocess)
+    * Output filtering from vendor tools
+
+      * verbose message suppression
+      * error and warning message highlighting
+      * abort flow on vendor tool errors
+
+  * All Simulators
+
+    * Run testbenches for different board or device configurations (see ``--board`` and ``--device`` command line options)
+
+  * New Simulators
+
+    * Aldec Active-HDL support (no GUI support)
+
+      * Tested with Active-HDL from Lattice Diamond
+      * Tested with Active-HDL Student Edition
+
+    * Cocotb (with QuestaSim backend on Linux)
+
+  * New Synthesizers
+
+    * Altera Quartus II and Quartus Prime
+
+      * Command: ``quartus``
+
+    * Lattice Synthesis Engine (LSE) from Diamond
+
+      * Command: ``lse``
+
+    * Xilinx Vivado
+
+      * Command: ``vivado``
+
+  * GHDL
+
+    * GHDLSimulator can distinguish different backends (mcode, gcc, llvm)
+    * Pre-compiled library support for GHDL
+    * Switched GHDL sources from the "weekly build" to the official releases on GitHub
+
+  * QuestaSim / ModelSim Altera Edition
+
+    * Pre-compiled library support for QuestaSim / ModelSim
+
+  * Vivado Simulator
+
+    * Tested Vivado Simulator 2016.1 (xSim) with PoC -> still produces errors or false results
+
+* VHDL Common Packages
+
+  * New packages ``fileio`` (VHDL-93 and VHDL-2008 variants) and ``protected`` (VHDL-2008)
+  * Updated ``common``, ``components``, ``config``, ``strings``, ``utils``, ``vectors``
+
+* New Entities
+
+  * PoC.arith: ``arith_carrychain_inc`` (with Xilinx implementation), ``arith_counter_bcd``, ``arith_firstone``,
+    Xilinx implementations ``arith_prefix_and_xilinx`` and ``arith_prefix_or_xilinx``
+  * PoC.cache: ``cache_par``, ``cache_replacement_policy``, ``cache_tagunit_par``, ``cache_tagunit_seq``
+  * PoC.io: ``io_KeyPadScanner``
+  * PoC.io.pmod: ``pmod_KYPD``, ``pmod_SSD``, ``pmod_USBUART``
+  * PoC.misc: ``misc_Delay``
+  * PoC.misc.filter: ``filter_and``, ``filter_or``, ``filter_mean``
+  * PoC.misc.stat: ``stat_Average``, ``stat_Histogram``
+  * PoC.sort: ``sort_lru_cache``, ``sort_lru_list`` (revised implementation, formerly ``sort_LeastRecentlyUsed``)
+  * PoC.sort.sortnet: ``sortnet_MergeSort_Streamed``, ``sortnet_Transform``
+  * PoC.xil.mig: pre-configured Memory Interface Generator (MIG) cores for Atlys (``mig_Atlys_1x128``) and KC705
+    (``mig_KC705_MT8JTF12864HZ_1G6``)
+
+* Removed Entities
+
+  * ``sort_ExpireList``, ``sort_InsertSort``, ``sort_LeastFrequentlyUsed``
+
+* Updated Entities
+
+  * ``arith_div`` - updated divider
+
+* New Testbenches
+
+  * ``arith_firstone_tb``, ``arith_scaler_tb``
+  * ``ddrio_in_tb``, ``ddrio_out_tb``, ``ddrio_inout_tb``, ``io_Debounce_tb``
+  * ``stat_Average_tb``, ``stat_Histogram_tb``
+  * ``sim_ClockGenerator_tb``, ``sim_Waveform_tb``
+  * ``sort_lru_cache_tb``
+  * Cocotb testbenches: ``cache_par_cocotb``, ``sort_lru_cache_cocotb``, ``sort_lru_list_cocotb``
+  * New board configurations: ``my_config_DE0``, ``my_config_DE5``, ``my_config_ECP5Versa``, ``my_config_GENERIC``
+
+* New dependencies
+
+  * Embedded Cocotb in ``<PoCRoot>/lib/cocotb``
+
+* Shipped Tool and Helper Scripts
+
+  * Updated and new Notepad++ syntax files
+  * Pre-compiled vendor library support
+
+    * Added a new ``<PoCRoot>/temp/precompiled`` folder for precompiled vendor libraries
+    * QuestaSim supports Altera QuartusII, Xilinx ISE and Xilinx Vivado libraries
+    * GHDL supports Altera QuartusII, Xilinx ISE and Xilinx Vivado libraries
+    * New scripts in ``tools/precompile``: ``compile-altera.sh``, ``compile-osvvm.sh``, ``compile-xilinx-ise.sh|ps1``
+      (moved from ``tools/Xilinx``)
+
+  * New TCL helper scripts in ``<PoCRoot>/tcl`` (``common/utils.tcl``, ``vivado/utils.tcl``)
+  * XST option file for Spartan-6
+
+* Continuous Integration
+
+  * Travis-CI: run all PoC testbenches with GHDL on Ubuntu (``tools/Travis-CI``), colorized output with ``grc``
+  * Landscape.io integration for Python code quality (``.landscape.yml``)
+
+* Documentation
+
+  * Gitter chat badge in ``README.md``
+  * Updated documentation for PoC.sort; new ``AUTHORS.md``
+
+.. note::
+
+   A variant for Xilinx Vivado (using ``T_TIME`` instead of ``TIME``) was merged into the ``Vivado`` branch on
+   01.06.2016 (commit ``21518d42``), but not tagged separately.
+
+
+.. _CHANGE:v0.21.0:
+
+New in v0.21.0 (17.02.2016)
+***************************
+
+* VHDL Simulation Packages
+
+  * New simulation helper namespace PoC.sim (replaces ``tb/common/simulation.v93|v08.vhdl``):
+    ``sim_types``, ``sim_global``, ``sim_protected`` (VHDL-2008) / ``sim_unprotected`` (VHDL-93), ``sim_random``,
+    ``sim_simulation``, ``sim_waveform``
+
+* New Packages
+
+  * ``dstruct`` - data structures
+
+* Updated Packages
+
+  * ``arith``, ``components``, ``config``, ``physical``, ``strings``, ``utils``, ``io``
+
+* Removed Packages
+
+  * ``fileio``
+
+* New Entities
+
+  * PoC.dstruct - data structures (by Jens Voß)
+
+    * ``dstruct_deque`` - double-ended queue
+    * ``dstruct_stack`` - stack
+
+  * PoC.fifo
+
+    * ``fifo_ic_assembly`` - independent-clock FIFO for (out-of-order) data assembly
+
+* Updated Entities
+
+  * ``arith_div`` - reworked divider
+  * ``stat_Maximum``, ``stat_Minimum``
+  * ``io_GlitchFilter``, ``io_PulseWidthModulation``, ``ocram_sdp``, ``ocrom_dp``, ``gearbox_up_dc``,
+    ``sortnet_Stream_Adapter2``
+
+* New Testbenches
+
+  * ``arith_div_tb``
+  * ``dstruct_deque_tb``, ``dstruct_stack_tb``
+  * ``fifo_ic_assembly_tb``
+  * ``ocram_sdp_tb``
+  * ``sync_Bits_tb`` (replaces ``sync_Flag_tb``)
+  * Added ``*.files`` files for the existing FIFO testbenches
+
+* Updated Testbenches
+
+  * All testbenches were ported to the new PoC.sim simulation packages (updated testbench infrastructure).
+
+* New Constraints
+
+  * ZC706: IIC bus, PMOD port 1, SFP transceiver (XDC)
+
+* Python Infrastructure
+
+  * New simulator class ``AldecSimulator`` for Aldec Active-HDL
+  * Updated ``XSTCompiler``, ``XCOCompiler``, ``GHDLSimulator`` and ``Config.py``
+  * GTKWave save files are cleaned from user data after closing
+
+
+.. _CHANGE:v0.20.0:
+
+New in v0.20.0 (16.01.2016)
+***************************
+
+* Vivado specific work arounds (first release of the ``Vivado`` branch)
+
+  * ``physical`` - new type ``T_TIME`` (based on ``real``) and ``T_TIMEVEC`` to be used by PoC functions instead of
+    the predefined type ``TIME``, whose implementation in Vivado (up to at least 2015.4) is broken; new functions
+    ``to_time``, ``to_freq``, ``tmin``, ``tmax`` for ``T_TIME``
+  * Adjusted users of time calculations: ``io_Debounce``, ``io_FanControl``, ``io_FrequencyCounter``, ``uart_bclk``,
+    ``ocram_sdp``, ``ocrom_dp``, ``misc_FrequencyMeasurement``, ``arp_Cache``, ``arp_Wrapper`` and the
+    ``simulation`` packages
+
+.. note::
+
+   This release could not be mapped reliably to the git history. The only further release activity on 16.01.2016
+   (besides v0.19.0) is commit ``9dc83a34`` "First release of Vivado specific work arounds", which starts the
+   separate ``Vivado`` branch (later tagged as ``v1.x.y-Vivado``). This page assumes v0.20.0 refers to it.
+
+
+.. _CHANGE:v0.19.0:
+
+New in v0.19.0 (16.01.2016)
+***************************
+
+* New Packages
+
+  * ``mem`` - common memory package
+
+* Updated Packages
+
+  * ``config`` - Lattice device support
+  * ``physical`` - fixed issues
+  * ``components``, ``strings``, ``vectors``, ``io``, ``ocrom``
+
+* New Entities
+
+  * PoC.misc.gearbox
+
+    * ``gearbox_down_cc`` - downscaling gearbox, common clock
+    * ``gearbox_up_cc`` - upscaling gearbox, common clock
+
+  * PoC.sort.sortnet
+
+    * ``sortnet_OddEvenMergeSort``
+    * ``sortnet_Stream_Adapter``, ``sortnet_Stream_Adapter2``
+
+* Updated Entities
+
+  * ``PoC.mem.ocram.*`` / ``PoC.mem.ocrom.*`` - improvements to allow faster synthesis in Vivado
+  * ``gearbox_down_dc``, ``gearbox_up_dc``, ``sortnet_BitonicSort``, ``sortnet_OddEvenSort``
+  * ``sync_Reset`` (generic, Altera, Xilinx)
+  * ``arith_prng``, ``stream_Buffer``, ``io_7SegmentMux_BCD``, ``io_7SegmentMux_HEX``, ``io_FanControl``,
+    ``uart_fifo``, ``xil_BSCAN``
+
+* New Testbenches
+
+  * ``gearbox_down_cc_tb``, ``gearbox_up_cc_tb``
+  * ``sortnet_OddEvenMergeSort_tb``
+  * ``sortnet_Stream_Adapter_tb``, ``sortnet_Stream_Adapter2_tb``
+
+* Updated Testbenches
+
+  * ``arith_prng_tb``, ``gearbox_*_dc_tb``, ``sortnet_BitonicSort_tb``, ``sortnet_OddEvenSort_tb``
+
+* New Constraints
+
+  * Cross-clock constraints (XDC) for ``fifo_ic_got``, ``sync_Bits_Xilinx``, ``sync_Command``, ``sync_Reset_Xilinx``
+    and ``sync_Vector``
+  * KC705: IIC bus and SFP transceiver (XDC)
+
+* Updated Constraints
+
+  * SFP transceiver constraints for KC705, VC707 and ZC706 (UCF)
+
+* Python Infrastructure
+
+  * Lattice device support
+  * Preparations for Aldec Active-HDL support (the simulator class \`\`AldecSimulator.py\`\` was committed in v0.21.0)
+  * Updates in all simulator classes (GHDL, ISE Simulator, QuestaSim, Vivado Simulator) and ``XCOCompiler``
+
+* Shipped Tool and Helper Scripts
+
+  * Simulation library compile script for Xilinx ISE (calls ``compxlib``): ``tools/Xilinx/compile-xilinx-ise.sh|ps1``
+
+* New Dependencies
+
+  * Submodule OSVVM: changed ownership and URL of the OSVVM repository; updated VUnit submodule
+
+* Documentation
+
+  * New sections in ``README.md``
+
+.. note::
+
+   v0.19.0 and v0.20.0 carry the same date (16.01.2016). This page covers the history from v0.18.0 up to commit
+   ``adc308e8`` (16.01.2016), including the release commit of 22.12.2015 (Lattice and Active-HDL support), for which
+   no separate version number is known.
