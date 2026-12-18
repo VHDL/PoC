@@ -1,0 +1,14 @@
+.. _CHANGE:v3.1.1:
+
+New in v3.1.1 (19.12.2026)
+================================================================================================================================================================
+
+* Continuous Integration
+
+  * GitHub Actions: the release page of a tag shows the release pull-request's text below its title; it is marked as
+    pre-release only for a pre-release tag. The v3.1.0 page had only its title and was marked as pre-release.
+
+* Documentation
+
+  * The landing page and the :ref:`v3.1.0 <CHANGE:v3.1.0>` change log page announced v3.1.0 as upcoming and listed
+    candidates of the ``plc2/master`` branch; the page has the release date of v3.1.0 now.
