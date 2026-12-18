@@ -19,11 +19,11 @@
 # =============================================================================
 
 analyze ./iic.pkg.vhdl
-analyze ./iic_BusController.vhdl
-analyze ./iic_Controller.vhdl
+disabled ./iic_BusController.vhdl
+disabled ./iic_Controller.vhdl
 # analyze ./iic_Controller_SFF8431.vhdl # Curently not working
 # analyze ./iic_IICSwitch_PCA9548A.vhdl # Curently not working
 # analyze ./iic_IOB_Pad.vhdl            # Curently not working
-analyze ./iic_Passthrough.vhdl
-analyze ./iic_RawDemux.vhdl
-analyze ./iic_RawMux.vhdl
+disabled ./iic_Passthrough.vhdl
+disabled ./iic_RawDemux.vhdl
+disabled ./iic_RawMux.vhdl

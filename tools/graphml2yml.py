@@ -156,20 +156,26 @@ def build_vhdl_entries(nodes: list[str], edges: dict[str, list[str]],
     entry = {"kind": KIND_VHDL, "sources": [{"file": relpath_str}], "dependsOn": [key, ...]}
     Dict insertion order follows the graphml node order (compile order).
     """
-    file_to_key = {f: path_to_key(p) for f, p in file_to_relpath.items()}
+    # Node ids may be bare basenames (sync_Bits.vhdl) or paths relative to
+    # the PoC root (src/sync/sync_Bits.vhdl), depending on the exporting
+    # tool -- accept both. Paths outside src/ (e.g. lib/osvvm/...) don't
+    # match and are skipped.
+    node_to_relpath: dict[str, Path] = dict(file_to_relpath)
+    node_to_relpath.update({p.as_posix(): p for p in file_to_relpath.values()})
+    node_to_key = {n: path_to_key(p) for n, p in node_to_relpath.items()}
 
     entries: dict[str, dict] = {}
     skipped: list[str] = []
 
     for filename in nodes:
-        if filename not in file_to_relpath:
+        if filename not in node_to_relpath:
             skipped.append(filename)
             continue
 
-        relpath  = file_to_relpath[filename]
-        key      = file_to_key[filename]
-        dep_keys = [file_to_key[t] for t in edges.get(filename, [])
-                    if t in file_to_key]
+        relpath  = node_to_relpath[filename]
+        key      = node_to_key[filename]
+        dep_keys = [node_to_key[t] for t in edges.get(filename, [])
+                    if t in node_to_key]
 
         _fail_on_key_collision(entries, key, relpath.as_posix())
         entries[key] = {
