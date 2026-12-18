@@ -19,7 +19,7 @@ PoC.arith.Convert_Binary2BCD
       * |gh-src| :pocsrc:`Sourcecode <arith/arith_Convert_Binary2BCD.vhdl>`
       * |gh-tb| :poctb:`Testbench <arith/arith_Convert_Binary2BCD_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

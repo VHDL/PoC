@@ -35,20 +35,19 @@ use     UNISIM.VCOMPONENTS.ALL;
 
 use     work.config.all;
 use     work.utils.all;
-use     work.config.all;
 use     work.xil.all;
 use     work.components.all;
 
 
 entity xil_DNAPort is
 	generic (
-		SIM_DNA_VALUE : bit_vector := resize("0", get_DNABITS)   -- DNA value for simulation
+		SIM_DNA_VALUE : bit_vector := resize("0", THIS_DEVICE.DNA_BITS)   -- DNA value for simulation
 	);
 	port (
 		Clock   : in  std_logic;
 		Reset   : in  std_logic;
 		Valid   : out std_logic;
-		DataOut : out std_logic_vector(get_DNABITS -1 downto 0)
+		DataOut : out std_logic_vector(THIS_DEVICE.DNA_BITS - 1 downto 0)
 	);
 end entity;
 

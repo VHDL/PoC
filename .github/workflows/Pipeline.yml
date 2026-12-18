@@ -1,4 +1,5 @@
 name: Verify PoC and Generate Documentation
+run-name: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
 on:
   push:
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   Prepare:
-    uses: pyTooling/Actions/.github/workflows/PrepareJob.yml@r7
+    uses: pyTooling/Actions/.github/workflows/PrepareJob.yml@r9
     with:
       main_branch:    'main'
       release_branch: 'main'
@@ -36,7 +37,7 @@ jobs:
       can-fail:       ${{ matrix.can-fail }}
 
   PublishTestResults:
-    uses: pyTooling/Actions/.github/workflows/PublishTestResults.yml@r7
+    uses: pyTooling/Actions/.github/workflows/PublishTestResults.yml@r9
     needs:
       - Simulate
 #    if: success() || failure()
@@ -76,7 +77,7 @@ jobs:
             PoC-Report-XML-*
 
 #  IntermediateCleanUp:
-#    uses: pyTooling/Actions/.github/workflows/CleanupArtifacts.yml@r7
+#    uses: pyTooling/Actions/.github/workflows/CleanupArtifacts.yml@r9
 #    needs:
 #      - PublishCoverageResults
 #      - PublishPytestResults
@@ -86,7 +87,7 @@ jobs:
 #        pyGHDL-Unittest-XML-*
 
   Documentation:
-    uses: pyTooling/Actions/.github/workflows/SphinxDocumentation.yml@r7
+    uses: pyTooling/Actions/.github/workflows/SphinxDocumentation.yml@r9
     needs:
       - PublishTestResults
 #    if: success() || failure()
@@ -111,7 +112,7 @@ jobs:
           printf "Documentation:      '%s'\n" "${{ needs.Documentation.result }}"
 
   PDFDocumentation:
-    uses: pyTooling/Actions/.github/workflows/LaTeXDocumentation.yml@r7
+    uses: pyTooling/Actions/.github/workflows/LaTeXDocumentation.yml@r9
     needs:
       - Documentation
     if: (success() || failure()) && needs.Documentation.result == 'success'
@@ -123,7 +124,7 @@ jobs:
 
 # TODO: only when on master branch
   PublishToGitHubPages:
-    uses: pyTooling/Actions/.github/workflows/PublishToGitHubPages.yml@r7
+    uses: pyTooling/Actions/.github/workflows/PublishToGitHubPages.yml@r9
     needs:
       - Documentation
       - Simulate
@@ -133,7 +134,7 @@ jobs:
 #      coverage: 'PoC-Coverage-HTML'
 
   AutoTag:
-    uses: pyTooling/Actions/.github/workflows/TagReleaseCommit.yml@r7
+    uses: pyTooling/Actions/.github/workflows/TagReleaseCommit.yml@r9
     needs:
       - Prepare
       - PublishToGitHubPages
@@ -146,7 +147,7 @@ jobs:
       auto_tag: ${{ needs.Prepare.outputs.is_release_commit }}
 
   Release:
-    uses: pyTooling/Actions/.github/workflows/PublishReleaseNotes.yml@r7
+    uses: pyTooling/Actions/.github/workflows/PublishReleaseNotes.yml@r9
     needs:
       - Prepare
       - PublishToGitHubPages

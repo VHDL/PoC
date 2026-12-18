@@ -1,4 +1,3 @@
-<!--- DO NOT EDIT! This file is generated from .tpl --->
 # The PoC-Library
 
 [![Sourcecode on GitHub](https://img.shields.io/badge/VHDL-PoC-63bf7f?longCache=true&style=flat-square&longCache=true&logo=GitHub)](https://GitHub.com/VHDL/PoC)
@@ -22,9 +21,10 @@ Table of Content:
  2. [Quick Start Guide](#2-quick-start-guide)  
     2.1. [Requirements and Dependencies](#21-requirements-and-dependencies)  
     2.2. [Download](#22-download)  
-    2.3. [Configuring PoC on a Local System](#23-configuring-poc-on-a-local-system)  
+    2.3. [Using PoC in Synthesis Tools (poc.tcl)](#23-using-poc-in-synthesis-tools-poctcl)  
     2.4. [Integration](#24-integration)  
-    2.5. [Updating](#25-updating)
+    2.5. [Updating](#25-updating)  
+    2.6. [Running the Testbench Regression](#26-running-the-testbench-regression)
  3. [Common Notes](#3-common-notes)
  4. [Cite the PoC-Library](#4-cite-the-poc-library)
 
@@ -42,9 +42,9 @@ constants. Additionally, a set of simulation helper packages eases the writing o
 Because PoC hosts a huge amount of IP cores, all cores are grouped into sub-namespaces to build a
 clear hierachy.
 
-Various simulation and synthesis tool chains are supported to interoperate with PoC. To generalize
-all supported free and commercial vendor tool chains, PoC is shipped with a Python based
-infrastructure to offer a command line based frontend.
+The PoC Library is shipped with Tcl scripting: [`tools/poc.tcl`](tools/poc.tcl) adds IP cores including their
+dependencies to synthesis projects, and [`regression.tcl`](regression.tcl) runs the OSVVM based
+testbenches.
 
 
 ## 2 Quick Start Guide
@@ -55,21 +55,11 @@ the [Using PoC][201] section at [VHDL.GitHub.io/PoC][202] with much more details
 
 ### 2.1 Requirements and Dependencies
 
-The PoC-Library comes with some scripts to ease most of the common tasks, like running testbenches or
-generating IP cores. PoC uses Python 3 as a platform independent scripting environment. All Python
-scripts are wrapped in Bash or PowerShell scripts, to hide some platform specifics of Darwin, Linux or
-Windows. See [Requirements][211] for further details.
-
-[211]: http://VHDL.github.io/PoC/UsingPoC/Requirements.html
-
-
 #### PoC requires:
  -  A [supported synthesis tool chain][2111], if you want to synthezise IP cores.
  -  A [supported simulator tool chain][2112], if you want to simulate IP cores.
- -  The **Python 3** programming language and runtime, if you want to use PoC's infrastructure.
- -  A shell to execute shell scripts:
-    -  **Bash** on Linux and OS X
-    -  **PowerShell** on Windows
+ -  **Tcl** with **tcllib** (packages `yaml` and `huddle`) for PoC's scripting. Vivado and NVC provide
+    the Tcl shell; GHDL is run from within `tclsh`.
 
 [2111]: http://VHDL.github.io/PoC/WhatIsPoC/SupportedToolChains.html
 [2112]: http://VHDL.github.io/PoC/WhatIsPoC/SupportedToolChains.html
@@ -109,17 +99,65 @@ SSH      | `git clone --recursive ssh://git@github.com:VHDL/PoC.git PoC`
 [221]: https://github.com/VHDL/PoC/archive/master.zip
 [222]: http://VHDL.github.io/PoC/UsingPoC/Download.html
 
-### 2.3 Configuring PoC on a Local System
+### 2.3 Using PoC in Synthesis Tools (poc.tcl)
 
-To explore PoC's full potential, it's required to configure some paths and synthesis or simulation tool
-chains. The following commands start a guided configuration process. Please follow the instructions on
-screen. It's possible to relaunch the process at any time, for example to register new tools or to update
-tool versions. See [Configuration][231] for more details.
+PoC's Tcl scripting ([`tools/poc.tcl`](tools/poc.tcl)) adds IP cores to a synthesis project, including
+all dependencies and constraint files. Each vendor tool is supported by a backend in `tools/<Tool>/`.
 
-> [!CAUTION]
-> Outdated, needs refinement
+#### AMD/Xilinx Vivado
 
-[231]: http://VHDL.github.io/PoC/UsingPoC/PoCConfiguration.html
+```
+<ProjectRoot>
+  lib/
+    PoC/                           = <PoCRoot>
+      tools/
+        Vivado/
+          Vivado_init.tcl.template
+  project/
+    <ProjectName>.xpr
+    Vivado_init.tcl
+```
+
+##### Automatic loading
+
+Copy the init template into the directory of your Vivado project file (`*.xpr`) and name it
+`Vivado_init.tcl`:
+
+```bash
+cp <PoCRoot>/tools/Vivado/Vivado_init.tcl.template <VivadoRoot>/Vivado_init.tcl
+```
+
+PoC is then loaded and initialized whenever the project is opened. The template expects PoC in
+`../lib/PoC` relative to the `*.xpr` directory; adjust the `source` path if PoC is located elsewhere.
+
+##### Manual loading
+
+In the Vivado Tcl console, with the project open:
+
+```tcl
+source <PoCRoot>/tools/poc.tcl
+namespace import ::poc::synth::*
+poc_Init
+```
+
+##### Usage
+
+```tcl
+poc list fifo           ;# list IP cores matching a name or namespace
+poc add PoC.fifo.cc_got ;# add an IP core with all dependencies to the project
+poc help                ;# show all commands
+```
+
+`poc_Init` creates `project_configuration.vhdl` and `local_configuration.vhdl` in `<ProjectRoot>/src/PoC/`
+if they are missing. Set `MY_BOARD` and `MY_DEVICE` in `project_configuration.vhdl`.
+
+#### Other Vendor Tools
+
+> [!NOTE]
+> Backends for other vendor tools (e.g. Altera Quartus, Lattice Radiant/Diamond, Microchip Libero) are
+> under construction. We are looking for contributors to help develop them; see
+> [`tools/Vivado/poc_vivado.tcl`](tools/Vivado/poc_vivado.tcl) for a reference backend. Please get in
+> touch via [GitHub](https://github.com/VHDL/PoC/issues).
 
 ### 2.4 Integration
 
@@ -187,14 +225,6 @@ stored in the `PoCRoot\src\common` directory. PoC also provides a VHDL context i
 can be used to reference all packages at once.
 
 
-#### d) Compiling Shipped IP Cores
-
-Some IP Cores are shipped as pre-configured vendor IP Cores. If such IP cores shall be used in a HDL
-project, it's recommended to use PoC to create, compile and if needed patch these IP cores. See
-[Synthesis][2461] for more details.
-
-[2461]: http://VHDL.github.io/PoC/UsingPoC/Synthesis.html
-
 
 ### 2.5 Updating
 
@@ -210,14 +240,16 @@ git treea
 git merge
 ```
 
-**See also:**
- -  [**Running one or more testbenches**][251]  
-    The installation can be checked by running one or more of PoC's testbenches.
- -  [**Running one or more netlist generation flows**][252]  
-    The installation can also be checked by running one or more of PoC's synthesis flows.
 
-[251]: http://VHDL.github.io/PoC/UsingPoC/Simulation.html
-[252]: http://VHDL.github.io/PoC/UsingPoC/Synthesis.html 
+### 2.6 Running the Testbench Regression
+
+The installation can be checked by running PoC's regression from a build directory, e.g. `temp`:
+
+```bash
+cd <PoCRoot>/temp
+nvc --do ../regression.tcl     # NVC
+tclsh ../regression.tcl        # GHDL
+```
 
 
 ## 3. Common Notes
@@ -231,7 +263,7 @@ is always the same and based on PoC's sub-namespace tree.
  -  [`lib`](lib) - Embedded or linked external libraries.
  -  [`src`](src) - PoC's source files grouped into sub-folders according to the sub-namespace tree.
  -  [`tb`](tb) - Testbench files.
- -  [`temp`](temp) - Automatically created temporary directors for various tools used by PoC's Python scripts.
+ -  [`temp`](temp) - Temporary build directory for simulation, regression and tool outputs.
  -  [`tools`](tools) - Settings/highlighting files and helpers for supported tools.
  -  [`ucf`](ucf) - Pre-configured constraint files (\*.ucf, \*.xdc, \*.sdc) for supported FPGA boards.
 

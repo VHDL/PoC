@@ -63,7 +63,7 @@ Configuration
 | Parameter          | Description                                         |
 +====================+=====================================================+
 | REPLACEMENT_POLICY | Replacement policy of embedded cache. For supported |
-|                    | values see PoC.cache_replacement_policy.            |
+|                    | values see PoC.cache_ReplacementPolicy.             |
 +--------------------+-----------------------------------------------------+
 | CACHE_LINES        | Number of cache lines.                              |
 +--------------------+-----------------------------------------------------+

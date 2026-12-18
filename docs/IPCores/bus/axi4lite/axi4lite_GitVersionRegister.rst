@@ -316,7 +316,7 @@ Linux Kernel Driver
 Related Files
 *************
 
-Current implementations gives these *.csv and converted *.h files:
+Current implementations gives these ``*.csv`` and converted ``*.h`` files:
 
 * Version_Register.csv
 * Version_Register.h

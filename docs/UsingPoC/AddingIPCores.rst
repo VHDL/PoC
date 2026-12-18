@@ -9,15 +9,15 @@ Manually Addind IP Cores
 Adding IP Cores to Altera Quartus
 =================================
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 Adding IP Cores to Lattice Diamond
 ==================================
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 Adding IP Cores to Xilinx Vivado
 ================================
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 

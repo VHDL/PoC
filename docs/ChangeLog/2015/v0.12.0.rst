@@ -1,4 +1,65 @@
-.. :CHANGE:v0.12.0:
+.. _CHANGE:v0.12.0:
 
 New in v0.12.0 (25.08.2015)
 ================================================================================================================================================================
+
+* New Packages
+
+  * ``uart``
+  * ``sync``
+
+* Updated Packages
+
+  * ``config`` - integrated the former ``board`` package; reworked board information structure, now including a UART
+    description
+  * ``strings`` - reworked; reduced inter-package dependencies; Quartus II workaround for segmentation faults caused by
+    NUL-filled strings
+  * ``physical`` - string to baud conversion; fixed real to string formatting
+  * ``io`` - removed ``TYPICAL_BAUDRATE``
+  * ``utils``, ``vectors``, ``stream``, ``xil``
+
+* Removed Packages
+
+  * ``board`` (merged into ``config``)
+
+* New Entities
+
+  * PoC.io.uart - UART modules
+
+    * ``uart_bclk``, ``uart_rx``, ``uart_tx``, ``uart_fifo`` (with synchronizers)
+
+  * PoC.misc.sync - vendor specific synchronizers
+
+    * ``sync_Bits`` (replaces ``sync_Flag``) with ``sync_Bits_Altera`` and ``sync_Bits_Xilinx`` (formerly ``xil_SyncBits``)
+    * ``sync_Reset_Altera`` and ``sync_Reset_Xilinx`` (formerly ``xil_SyncReset``)
+    * Altera specific 2-FF synchronizers with inline SDC annotations
+
+* Updated Entities
+
+  * ``io_FanControl`` - support for Stratix IV boards
+  * ``io_Debounce``
+  * ``fifo_cc_got``, ``fifo_ic_got``
+  * ``ocram_*`` and ``ocrom_*`` modules
+  * ``sync_Command``, ``sync_Reset``, ``sync_Strobe``, ``sync_Vector``
+  * ``stream_FrameGenerator``, ``xil_ChipScopeICON``
+
+* New Testbenches
+
+  * ``uart_rx_tb``
+  * ``lut_Sine_tb``
+
+* Updated Testbenches
+
+  * Removed ``PoC.board`` from all ``*.files`` files and adjusted the compile order
+  * Updated shipped ``my_config_<board>.vhdl`` files
+
+* New Constraints
+
+  * Terasic DE4 (Stratix IV) SDC files: IIC EEPROM, SMBus, system clock, fan control, buttons, switches, LEDs,
+    7-segment display, UART
+
+* Updated Constraints
+
+  * Moved ``xil_SyncBits.ucf`` and ``xil_SyncReset.ucf`` to ``ucf/misc/sync/sync_Bits_Xilinx.ucf`` and
+    ``sync_Reset_Xilinx.ucf``
+  * Fixed Atlys UCF files

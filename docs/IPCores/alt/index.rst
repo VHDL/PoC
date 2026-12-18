@@ -3,4 +3,4 @@
 PoC.alt
 ========
 
-.. TODO:: This namespace is reserved for Altera specific entities.
+.. todo:: This namespace is reserved for Altera specific entities.

@@ -19,7 +19,7 @@ PoC.io.FrequencyCounter
       * |gh-src| :pocsrc:`Sourcecode <io/io_FrequencyCounter.vhdl>`
       * |gh-tb| :poctb:`Testbench <io/io_FrequencyCounter_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

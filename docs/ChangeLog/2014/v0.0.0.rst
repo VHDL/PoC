@@ -3,4 +3,10 @@
 New in v0.0.0 (16.12.2014)
 ================================================================================================================================================================
 
-* Initial commit
+* Initial commit of the PoC repository on GitHub (by Thomas B. Preußer)
+
+  * License: Apache License 2.0 (``LICENSE``)
+  * ``README.md`` with a short description copied from the DokuWiki: *PoC - "Pile of Cores" provides implementations
+    for often required hardware functions such as FIFOs, RAM wrapper, and ALUs.*
+
+* No VHDL sources yet; the first set of IP cores was published in :ref:`CHANGE:v0.1.0`.

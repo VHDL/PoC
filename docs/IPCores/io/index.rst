@@ -12,7 +12,6 @@ as well as low-speed bus protocol controllers.
  * :doc:`PoC.io.iic <iic/index>` - I²C bus controllers
  * :doc:`PoC.io.jtag <jtag/index>` - JTAG implementations
  * :doc:`PoC.io.lcd <lcd/index>` - LC-Display bus controllers
- * :doc:`PoC.io.mdio <mdio/index>` - Management Data I/O (MDIO) controllers for Ethernet PHYs
  * :doc:`PoC.io.ow <ow/index>` - OneWire / iButton bus controllers
  * :doc:`PoC.io.ps2 <ps2/index>` - Periphery bus of the Personal System/2 (PS/2)
  * :doc:`PoC.io.uart <uart/index>` - Universal Asynchronous Receiver Transmitter (UART) controllers
@@ -41,7 +40,6 @@ The package :doc:`PoC.io <io.pkg>` holds all enum, function and component declar
    iic <iic/index>
    jtag <jtag/index>
    lcd <lcd/index>
-   mdio <mdio/index>
    ow <ow/index>
    pio <pio/index>
    pmod <pmod/index>

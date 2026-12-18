@@ -8,6 +8,11 @@ These are communication entities....
 .. toctree::
    :hidden:
 
+   remote <remote/index>
+
+.. toctree::
+   :hidden:
+
    Package <comm.pkg>
 
 .. toctree::

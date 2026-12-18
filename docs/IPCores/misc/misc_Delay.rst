@@ -19,7 +19,7 @@ PoC.misc.Delay
       * |gh-src| :pocsrc:`Sourcecode <misc/misc_Delay.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/misc_Delay_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

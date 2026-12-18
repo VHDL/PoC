@@ -1,0 +1,81 @@
+.. _CHANGE:v1.3.0:
+
+New in v1.3.0 (07.04.2025)
+================================================================================================================================================================
+
+First release after the fork to the `VHDL namespace at GitHub <https://github.com/VHDL/PoC>`__ (Open-Source VHDL Group).
+The changes of the former ``Vivado`` branch (incl. the 2025 work by PLC2) were ported to the ``master`` branch, the
+Python based infrastructure (pyIPCMI) and many third-party dependencies were removed and the build and regression
+flow is now based on OSVVM scripts.
+
+* VHDL Common Packages
+
+  * All PoC sources now use ``library work`` (``work.utils``, ``work.config``, ...) instead of ``library PoC``.
+  * Vivado workarounds were merged into the main line: ``PoC.physical`` uses subtype ``T_TIME`` (based on ``real``)
+    instead of ``TIME`` for its computations.
+  * ``PoC.utils``: ``ite`` overloaded for ``signed``; new arithmetic operators on ``T_INTVEC``, ``T_NATVEC``,
+    ``T_POSVEC`` and ``T_REALVEC``; new ``remove_zero`` functions.
+  * ``PoC.config``: new boards Digilent Arty, Arty S7 and Arty Z7; new Ethernet PHY descriptions (TI DP83848J,
+    Realtek RTL8211E-VL, Marvell 88E1111 SGMII via MDIO or IIC); new function ``normalizePath``.
+  * New package ``PoC.axi4`` (``src/bus/axi4/axi4.pkg.vhdl``) with AXI4-Lite definitions.
+  * License headers updated to "The PoC-Library Authors"; common code cleanup (alignment, whitespace).
+
+* Updated Entities
+
+  * :ref:`sync_Bits <IP/sync_Bits>`: fixed single-bit synchronizer interface (Xilinx variant); new generics
+    ``FALSE_PATH`` and ``REGISTER_OUTPUT`` (output register disabled by default) in the generic, Altera and Xilinx
+    implementations; other synchronizers in :ref:`NS/sync` got matching updates (e.g. fixed ``sync_Pulse``).
+  * Updated :ref:`PKG/stream` package and :ref:`stream_FrameGenerator <IP/stream_FrameGenerator>`.
+  * :ref:`arith_prng <IP/arith_PRNG>`: reworked interface (``Clock``, ``Reset``, ``InitialValue``, ``Got``, ...);
+    ``BITS`` has no default anymore.
+
+* New Testbenches
+
+  * OSVVM based testbench for :ref:`arith_prng <IP/arith_PRNG>` (``tb/arith/prng``: ``TestHarness``,
+    ``TestController``, ``Simple`` test case).
+  * Board configurations ``my_config_Arty`` and ``my_config_ArtyS7`` for testbenches.
+
+* New Constraints
+
+  * Digilent Arty: Ethernet PHY (MII), buttons, switches, PMOD ports JA-JD (``ucf/Arty``).
+  * Digilent Arty S7: I²C, buttons, switches, PMOD ports JA-JD (``ucf/ArtyS7``).
+  * Digilent Arty Z7: I²C, SPI, system clock, Ethernet PHY (RGMII), buttons, (RGB) LEDs, switches, PMOD ports JA/JB,
+    USB-UART (``ucf/ArtyZ7``).
+
+* Updated Constraints
+
+  * Arty, Arty S7: system clock, buttons and (RGB) LED constraints; Nexys4 DDR Ethernet PHY (RMII).
+  * ``ucf/misc/sync/sync_Bits_Xilinx.xdc``, ``ucf/misc/sync/sync_Vector.xdc``.
+
+* Shipped Tool and Helper Scripts
+
+  * New OSVVM ``*.pro`` build scripts for all namespaces (``src/PoC.pro``, ``src/*/*.pro``) and test suites
+    (``tb/RunAllTests.pro``); new top-level ``regression.tcl``.
+  * Removed pre-compile scripts for UVVM and Xilinx ISE (``compile-uvvm.*``, ``compile-xilinx-ise.*``).
+
+* Python Infrastructure
+
+  * Removed the pyIPCMI submodule (``lib/pyIPCMI``) and all references to it.
+
+* Dependencies
+
+  * Added OSVVM library submodules: ``OSVVM-Common``, ``OSVVM-AXI4``, ``OSVVM-UART``, ``OSVVM-Scripts``
+    (``lib/OsvvmLibraries.pro``).
+  * Removed third-party submodules and license files: Cocotb, UVVM, VUnit.
+
+* Continuous Integration
+
+  * New GitHub Actions pipeline (``.github/workflows/Pipeline.yml``): build OSVVM and PoC with GHDL, run the PoC
+    simulations, build and publish the Sphinx documentation.
+  * Removed configurations for AppVeyor, Landscape.io, ReadTheDocs and Travis-CI (incl. ``tools/AppVeyor``,
+    ``tools/Travis-CI``).
+  * Added issue and pull-request templates for GitHub.
+  * Added a license scan report and status (FOSSA).
+
+* Documentation
+
+  * Updated URLs to ``github.com/VHDL/PoC``; updated README (generated ``README.tpl`` removed) and landing page.
+  * Updated Sphinx configuration, makefile and ``make.bat``; new CSS overrides, icons and favicon; ReadTheDocs theme
+    submodule removed; fixed cross-references and shields.
+  * New documentation license page; removed licenses of removed third-party libraries.
+  * Renamed the ``pyIPCMI`` documentation section to ``PyInfrastructure``.

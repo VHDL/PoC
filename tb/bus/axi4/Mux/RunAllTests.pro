@@ -29,4 +29,4 @@ analyze axi4_Mux_TestHarness.vhdl
 # Test cases
 RunTest TC_SimpleReadWrite.vhdl [generic TRANSACTIONS 1]
 RunTest TC_SimpleReadWrite_multiID.vhdl
-RunTest TC_SimpleReadWrite_multiID_randDelay.vhdl
+SkipTest TC_SimpleReadWrite_multiID_randDelay.vhdl "Disabled because OSVVM-AXI-Subordinate can not reliably test IDs"

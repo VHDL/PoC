@@ -19,7 +19,7 @@ PoC.bus.stream.Mirror
       * |gh-src| :pocsrc:`Sourcecode <bus/stream/stream_Mirror.vhdl>`
       * |gh-tb| :poctb:`Testbench <bus/stream/stream_Mirror_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

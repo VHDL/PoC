@@ -19,7 +19,7 @@ PoC.net.ipv6.RX
       * |gh-src| :pocsrc:`Sourcecode <net/ipv6/ipv6_RX.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/ipv6/ipv6_RX_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

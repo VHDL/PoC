@@ -19,7 +19,7 @@ PoC.misc.StrobeLimiter
       * |gh-src| :pocsrc:`Sourcecode <misc/misc_StrobeLimiter.vhdl>`
       * |gh-tb| :poctb:`Testbench <misc/misc_StrobeLimiter_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

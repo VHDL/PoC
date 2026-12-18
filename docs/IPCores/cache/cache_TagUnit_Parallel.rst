@@ -28,7 +28,7 @@ Configuration
 | Parameter          | Description                                        |
 +====================+====================================================+
 | REPLACEMENT_POLICY | Replacement policy. For supported policies see     |
-|                    | PoC.cache_replacement_policy.                      |
+|                    | PoC.cache_ReplacementPolicy.                       |
 +--------------------+----------------------------------------------------+
 | CACHE_LINES        | Number of cache lines.                             |
 +--------------------+----------------------------------------------------+

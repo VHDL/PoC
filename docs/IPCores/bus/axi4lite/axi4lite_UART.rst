@@ -7,7 +7,7 @@ axi4lite_UART
 
 Based on :ref:`IP/axi4lite_Register`, :ref:`IP/uart_FIFO`
 
-.. todo::
+.. todo:: Needs documentation.
 
 .. _IP/axi4lite_UART/goals:
 
@@ -107,7 +107,7 @@ Generics
 .. _IP/axi4lite_UART/gen/PARITY_ERROR_HANDLING:
 
 :generic:`PARITY_ERROR_HANDLING`
---------------------------
+--------------------------------
 
 :Name:          :generic:`PARITY_ERROR_HANDLING`
 :Type:          :type:`T_UART_PARITY_ERROR_HANDLING`
@@ -118,7 +118,7 @@ Generics
 .. _IP/axi4lite_UART/gen/PARITY_ERROR_IDENTIFIER:
 
 :generic:`PARITY_ERROR_IDENTIFIER`
---------------------------------
+----------------------------------
 
 :Name:          :generic:`PARITY_ERROR_IDENTIFIER`
 :Type:          :type:`std_logic_vector(7 downto 0)`
@@ -129,7 +129,7 @@ Generics
 .. _IP/axi4lite_UART/gen/ADD_INPUT_SYNCHRONIZERS:
 
 :generic:`ADD_INPUT_SYNCHRONIZERS`
---------------------------------
+----------------------------------
 
 :Name:          :generic:`ADD_INPUT_SYNCHRONIZERS`
 :Type:          :type:`boolean`

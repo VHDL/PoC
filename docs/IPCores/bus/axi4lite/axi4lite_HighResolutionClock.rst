@@ -5,9 +5,9 @@
 axi4lite_HighResolutionClock
 ############################
 
-Based on :ref:`IP/axi4lite_Register`, :ref:`IP/clock_highresolution`
+Based on :ref:`IP/axi4lite_Register`, ``PoC.misc.clock.HighResolution``
 
-.. todo::
+.. todo:: Needs documentation.
 
 .. _IP/axi4lite_HighResolutionClock/goals:
 
@@ -93,7 +93,7 @@ Generics
 .. _IP/axi4lite_HighResolutionClock/gen/REGISTER_NANOSECONDS:
 
 :generic:`REGISTER_NANOSECONDS`
---------------------------
+-------------------------------
 
 :Name:          :generic:`REGISTER_NANOSECONDS`
 :Type:          :type:`natural`

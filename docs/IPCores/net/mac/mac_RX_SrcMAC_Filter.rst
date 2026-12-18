@@ -19,7 +19,7 @@ PoC.net.mac.RX_SrcMAC_Filter
       * |gh-src| :pocsrc:`Sourcecode <net/mac/mac_RX_SrcMAC_Filter.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/mac/mac_RX_SrcMAC_Filter_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

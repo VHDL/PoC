@@ -19,7 +19,7 @@ PoC.net.arp.UniCast_Responder
       * |gh-src| :pocsrc:`Sourcecode <net/arp/arp_UniCast_Responder.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/arp/arp_UniCast_Responder_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

@@ -1,3 +1,24 @@
+-- =============================================================================
+-- Authors:
+--   Stefan Unrein
+--
+-- License:
+-- =============================================================================
+-- Copyright 2026      The PoC-Library Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--    http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+-- =============================================================================
+
 architecture receive_burst of axi4lite_UART_tc is
 	subtype UARTDataType is std_logic_vector(7 downto 0);
 	alias   UARTSequenceType is T_SLVV_8;
@@ -30,8 +51,8 @@ architecture receive_burst of axi4lite_UART_tc is
 		4 => (17, 16,  TRUE,  TRUE)
 	);
 
-	function toTransmitLengths(sequences : SequencesType) return T_POSVEC is
-		variable lengths : T_POSVEC(sequences'range);
+	function toTransmitLengths(sequences : SequencesType) return positive_vector is
+		variable lengths : positive_vector(sequences'range);
 	begin
 		for i in sequences'range loop
 			lengths(i) := sequences(i).TransmitLength;
@@ -39,8 +60,8 @@ architecture receive_burst of axi4lite_UART_tc is
 		return lengths;
 	end function;
 
-	function toReadoutLengths(sequences : SequencesType) return T_POSVEC is
-		variable lengths : T_POSVEC(sequences'range);
+	function toReadoutLengths(sequences : SequencesType) return positive_vector is
+		variable lengths : positive_vector(sequences'range);
 	begin
 		for i in sequences'range loop
 			lengths(i) := sequences(i).ReadoutLength;
@@ -48,8 +69,8 @@ architecture receive_burst of axi4lite_UART_tc is
 		return lengths;
 	end function;
 
-	constant TransmitLengths : T_POSVEC := toTransmitLengths(Sequences);
-	constant ReadoutLengths  : T_POSVEC := toReadoutLengths(Sequences);
+	constant TransmitLengths : positive_vector := toTransmitLengths(Sequences);
+	constant ReadoutLengths  : positive_vector := toReadoutLengths(Sequences);
 
 	signal   TestDone        : integer_barrier := 1;
 	signal   ReadByteTrigger : natural := 0;

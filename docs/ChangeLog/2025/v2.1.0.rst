@@ -1,0 +1,66 @@
+.. _CHANGE:v2.1.0:
+
+New in v2.1.0 (13.10.2025)
+================================================================================================================================================================
+
+* VHDL Common Packages
+
+  * New package ``mem_GitVersionRegister`` (``src/mem/mem_GitVersionRegister.pkg.vhdl``) with record types and
+    constants for the Git version register; record element sizes are derived from init constants.
+  * ``PoC.math``: support for a fraction of one in type ``T_FRACTIONAL``.
+  * Removed the obsolete packages ``fileio.v93``/``fileio.v08``.
+
+* VHDL Simulation Packages
+
+  * Removed the old simulation helper packages of ``PoC.sim`` (``sim_types``, ``sim_global``, ``sim_protected``,
+    ``sim_unprotected``, ``sim_simulation``, ``sim_random``, ``sim_waveform``; VHDL-93 and VHDL-2008 variants).
+    They were deleted together with the ``*.files`` files; new testbenches are based on OSVVM. Only
+    ``sim_VCDParser`` remains.
+
+* New Entities
+
+  * :ref:`AXI4Lite_GitVersionRegister <IP/axi4lite_GitVersionRegister>` - AXI4-Lite register file exposing Git
+    version information of the build (with Vivado pre-synthesis script ``tools/git/preSynth_GitVersionRegister_Vivado.tcl``).
+  * ``xil_DNAPort`` - Xilinx DNA port wrapper.
+  * ``list_expire`` (``src/list``).
+  * Sources that were documented but missing: :ref:`misc_Sequencer <IP/misc_Sequencer>`,
+    :ref:`misc_StrobeGenerator <IP/misc_StrobeGenerator>`, :ref:`misc_StrobeLimiter <IP/misc_StrobeLimiter>`,
+    ``misc_StrobeStretcher``, :ref:`mac_TX_Type_Prepender <IP/mac_TX_Type_Prepender>`.
+
+* Updated Entities
+
+  * :ref:`comm_crc <IP/comm_CRC>`: new generic ``CHUNK_BITS`` and chunk-enable input ``cen``.
+  * :ref:`fifo_shift <IP/fifo_Shift>`: new fill-level output.
+  * :ref:`fifo_ic_got <IP/fifo_ic_got>`: pointers are synchronized with :ref:`sync_Bits <IP/sync_Bits>`.
+  * ``PoC.components``: the down-counter checks whether the initial value fits.
+  * :ref:`bus_Arbiter <IP/bus_Arbiter>`: disabled the unimplemented lottery (``"LOT"``) strategy.
+  * :ref:`arith_scaler <IP/arith_Scaler>`: signals initialized with ``'0'`` for better simulation.
+  * :ref:`comm_scramble <IP/comm_Scramble>`: default return value to avoid a simulator warning.
+  * Fixed problems identified by Sigasi Visual HDL.
+  * Updated AXI4 / AXI4-Lite / AXI4-Stream IP cores (code cleanup, license headers).
+
+* Removed Entities
+
+  * Xilinx ISE related files: ``xil_ChipScopeICON`` (and ``*.xco`` files), MIG configurations
+    (``mig_Atlys_1x128``, ``mig_KC705_MT8JTF12864HZ_1G6``), ``ddr2_mem2mig_adapter_Spartan6``,
+    ``ddr3_mem2mig_adapter_Series7``.
+  * ``net_FrameLoopback`` (broken).
+
+* Updated Testbenches
+
+  * :ref:`AXI4Lite_Register <IP/axi4lite_Register>`: new test cases ``ReadWrite`` and ``initial`` with a common
+    test package (replaces ``TC_RandomReadWrite``).
+
+* Shipped Tool and Helper Scripts
+
+  * Removed all ``*.files`` files (``src``, ``tb``, ``lib``): OSVVM ``*.pro`` files are used from now on.
+    New ``*.pro`` files for ``PoC.io.iic``, ``PoC.misc.stat``, ``PoC.net.*``, ``PoC.sort.sortnet``, ``PoC.sim``
+    and ``PoC.xil``; all ``*.pro`` files include every VHDL file; removed duplicates.
+  * Cleaned up build and simulation scripting (``regression.tcl``).
+  * ``my_config`` template: examples use ``GENERIC``.
+
+* Continuous Integration
+
+  * New simulation workflow (``.github/workflows/Simulate.yml``): simulate with NVC, GHDL (LLVM) and GHDL (mcode);
+    OSVVM report integrated into the pipeline.
+  * Automatic tagging of release jobs; documentation is always built (LaTeX may fail).

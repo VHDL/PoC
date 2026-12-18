@@ -1,63 +1,36 @@
 .. _CHANGE:v1.0.1:
 
+New in v1.0.1 (01.06.2016)
+================================================================================================================================================================
 
+* VHDL Common Packages
 
-New in 1.x (upcomming)
-=======================
+  * ``utils`` - new function to generate an alternating bit mask
 
-Already documented changes are available on the ``release`` branch at GitHub.
+* Updated Entities
 
-* Python Infrastructure
+  * ``fifo_ic_assembly`` - use alternating full-bit flips on guards
 
-  * Common changes
+* Updated Testbenches
 
-    * The classes ``Simulator`` and ``Compiler`` now share common methods in base class called ``Shared``.
-
-  * ``*.files`` Parser
-
-    * Implemented path expressions: sub-directory expression, concatenate expression
-    * Implemented InterpolateLiteral: access database keys in ``*.files`` files
-    * New Path statement, which defines a path constant calculated from a path expression
-    * Replaced string arguments in statements with path expressions if the desired string was a path
-    * Replaced simple StringToken matches with Identifier expressions
-
-  * All Simulators
-
-    *
-
-  * All Compilers
-
-    *
-
-  * GHDL
-
-    * Reduced ``-P<path>`` parameters: Removed doublings
-
-* Documentation
-
-  *
-
-* VHDL common packages
-
-  *
-
-* VHDL Simulation helpers
-
-  * Mark a testbench as failed if (registered) processes are active while finilize is called
-
-* New Entities
-
-  *
-
-* New Testbenches
-
-  *
+  * Fixed ``fifo_ic_assembly_tb``
 
 * New Constraints
 
-  *
+  * Xilinx Spartan-3 Starter Kit (``ucf/S3SK``): buttons, LEDs, switches, UART, VGA
 
 * Shipped Tool and Helper Scripts
 
-  * Updated and new Notepad++ syntax files
+  * Removed superseded ``tools/precompile/compile-altera.txt`` (missed in the merge of the release branch)
 
+* Python Infrastructure
+
+  * GHDL: fixed default installation directory for Linux
+
+* Continuous Integration
+
+  * Travis-CI badge links to the overview of all branches
+
+* Miscellaneous
+
+  * Removed trailing whitespace in VHDL sources

@@ -19,7 +19,7 @@ PoC.net.ipv6.Wrapper
       * |gh-src| :pocsrc:`Sourcecode <net/ipv6/ipv6_Wrapper.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/ipv6/ipv6_Wrapper_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

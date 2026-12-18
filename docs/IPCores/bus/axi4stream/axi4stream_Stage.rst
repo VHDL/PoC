@@ -1,0 +1,32 @@
+.. _IP/axi4stream_Stage:
+
+PoC.bus.axi4stream.Stage
+########################
+
+.. only:: html
+
+   .. |gh-src| image:: /_static/logos/GitHub-Mark-32px.png
+               :scale: 40
+               :target: https://github.com/VHDL/PoC/blob/main/src/bus/axi4stream/axi4stream_Stage.vhdl
+               :alt: Source Code on GitHub
+
+   .. sidebar:: GitHub Links
+
+      * |gh-src| :pocsrc:`Sourcecode <bus/axi4stream/axi4stream_Stage.vhdl>`
+
+A generic AXI4-Stream Stage (Two-Stage FIFO).
+
+.. todo:: No documentation available.
+
+.. rubric:: Entity Declaration:
+
+.. literalinclude:: ../../../../src/bus/axi4stream/axi4stream_Stage.vhdl
+   :language: vhdl
+   :tab-width: 2
+   :linenos:
+   :start-at: entity axi4stream_Stage is
+   :end-at: end entity;
+
+.. only:: latex
+
+   Source file: :pocsrc:`bus/axi4stream/axi4stream_Stage.vhdl <bus/axi4stream/axi4stream_Stage.vhdl>`

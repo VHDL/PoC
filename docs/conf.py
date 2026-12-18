@@ -216,9 +216,10 @@ extensions = [
 	"sphinx_copybutton",
 	"sphinx_autodoc_typehints",
 	"autoapi.sphinx",
-	"sphinx_reports",
+# pyTooling
+	"pyTooling.Sphinx",
 	# "pyEDAA.OSVVM.Sphinx",
-#	"wavedrom",
+	"sphinxcontrib.wavedrom",
 # User defined extensions
 # 	'DocumentMember',
 # 	'poc'
@@ -303,12 +304,20 @@ todo_link_only = True
 
 
 # ==============================================================================
+# sphinxcontrib.wavedrom
+# ==============================================================================
+# Render waveforms for non-HTML builders (e.g. LaTeX) with the Python implementation 'wavedrom' instead of
+# 'npx wavedrom-cli', which isn't available in the CI image.
+render_using_wavedrompy = True
+
+# ==============================================================================
 # sphinx-reports
 # ==============================================================================
-report_unittest_testsuites = {
+pyTooling_Unittest_Testsuites  = {
 	"src": {
 		"name":        f"{project}",
 		"xml_report":  "../report/unit/unittest.xml",
+		"pages":       "unittests",
 	}
 }
 

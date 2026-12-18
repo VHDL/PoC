@@ -12,7 +12,7 @@ Here is a brief list of advantages:
   the device vendor without switching the IP core.
 
 
-.. TODO::
+.. todo::
 
    Use a well tested set of packages to ease the use of VHDL
 

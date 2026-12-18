@@ -19,7 +19,7 @@ PoC.sort.sortnet.Transform
       * |gh-src| :pocsrc:`Sourcecode <sort/sortnet/sortnet_Transform.vhdl>`
       * |gh-tb| :poctb:`Testbench <sort/sortnet/sortnet_Transform_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

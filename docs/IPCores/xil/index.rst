@@ -23,7 +23,6 @@ This namespace is for Xilinx specific modules.
 .. toctree::
    :hidden:
 
-   mig <mig/index>
    reconfig <reconfig/index>
 
 .. toctree::
@@ -40,4 +39,3 @@ This namespace is for Xilinx specific modules.
    xil_ICAP <xil_ICAP>
    xil_Reconfigurator <xil_Reconfigurator>
    xil_SystemMonitor <xil_SystemMonitor>
-   xil_SystemMonitor_Virtex6 <xil_SystemMonitor>

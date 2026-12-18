@@ -27,7 +27,7 @@ synchronous to clock ``clk``. The output ``val`` is the current counter
 state. Groups of 4 bit represent one BCD digit. The lowest significant digit
 is specified by ``val(3 downto 0)``.
 
-.. TODO::
+.. todo::
 
    * implement a ``dec`` input for decrementing
    * implement a ``load`` input to load a value

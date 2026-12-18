@@ -1,4 +1,41 @@
-.. :CHANGE:v0.15.0:
+.. _CHANGE:v0.15.0:
 
 New in v0.15.0 (13.11.2015)
 ================================================================================================================================================================
+
+* New Entities
+
+  * PoC.mem.sdram - SDRAM controllers (by Martin Zabel)
+
+    * ``sdram_ctrl_fsm`` - generic SDRAM controller FSM
+    * ``sdram_ctrl_de0`` and ``sdram_ctrl_phy_de0`` - controller and PHY for the Terasic DE0 board
+    * ``sdram_ctrl_s3esk`` and ``sdram_ctrl_phy_s3esk`` - controller and PHY for the Spartan-3E Starter Kit
+
+  * PoC.arith
+
+    * ``arith_inc_ovcy_xilinx`` - Xilinx specific incrementer used by ``arith_same``
+
+* Updated Entities
+
+  * ``arith_same`` - officially released
+  * Fixed ``PoC.io.ddrio.*`` modules
+  * ``io_FanControl`` - changed board name matching due to changes in ``config``
+  * ``uart_fifo`` - fixed after changes in PoC.fifo
+
+* Updated Packages
+
+  * ``config`` - ModelSim/QuestaSim workaround to circumvent segmentation faults
+  * ``arith``, ``ddrio``
+
+* Updated Testbenches
+
+  * ``config_tb``, ``uart_rx_tb``
+
+* Python Infrastructure
+
+  * Updated ``QuestaSimulator``
+
+* Documentation
+
+  * README files for PoC.io.ddrio and PoC.mem.sdram
+  * Renamed ``AUTHORS`` to ``AUTHORS.md``; completed contacts

@@ -28,8 +28,8 @@
 -- =============================================================================
 
 library IEEE;
-use     IEEE.std_logic_1164.all;
-use     IEEE.numeric_std.all;
+use     IEEE.STD_LOGIC_1164.all;
+use     IEEE.NUMERIC_STD.all;
 
 use     work.utils.all;
 use     work.vectors.all;
@@ -580,15 +580,15 @@ package net is
 		Ingress : T_NET_UDP_PORT;           -- incoming port number
 		Egress  : T_NET_UDP_PORT;           -- outgoing port number
 	end record;
-	type    T_NET_UDP_PORTRANGE is record
-		Lower      : T_NET_UDP_PORT;        -- incoming port number
-		Upper      : T_NET_UDP_PORT;        -- outgoing port number
+	type		T_NET_UDP_PORTRANGE is record
+		Lower			: T_NET_UDP_PORT;				-- incoming port number
+		Upper			: T_NET_UDP_PORT;				-- outgoing port number
 	end record;
 
 	type T_NET_UDP_PORTPAIR_VECTOR is array(natural range <>) of T_NET_UDP_PORTPAIR;
 
-	type    T_NET_UDP_PORTRANGE_V         is array(natural range <>) of T_NET_UDP_PORTRANGE;
-	type    T_NET_UDP_PORTRANGE_M          is array(natural range <>, natural range <>) of T_NET_UDP_PORTRANGE;
+	type		T_NET_UDP_PORTRANGE_V         is array(natural range <>) of T_NET_UDP_PORTRANGE;
+	type		T_NET_UDP_PORTRANGE_M					is array(natural range <>, natural range <>) of T_NET_UDP_PORTRANGE;
 
 
 	function get_NET_UDP_Ingress_Ports (Portpair : T_NET_UDP_PORTPAIR_VECTOR) return T_NET_UDP_PORT_VECTOR;
@@ -740,7 +740,7 @@ package net is
 	-- ==========================================================================================================================================================
 	-- MAC Control, Pause Frames, Ethernet Flow Control
 	-- ==========================================================================================================================================================
---  C_NET_MAC_ETHERNETTYPE_MACCONTROL --Ethernet type
+--	C_NET_MAC_ETHERNETTYPE_MACCONTROL --Ethernet type
 	constant C_NET_MAC_MAC_CONTROL                    : T_NET_MAC_ADDRESS  ;
 	constant C_NET_MAC_MAC_CONTROL_OPCODE_PAUSE_FRAME : T_SLV_16               := 16x"1";
 	constant C_NET_MAC_PAUSE_FRAME                    : std_logic_vector(16 * 8 -1 downto 0) ;
@@ -758,7 +758,7 @@ package net is
 		Open_Interface      : T_Open_Interface;           -- Describe if Interface should open a new underlying Port
 	end record;
 
-	type    T_Interface_Description    is array(natural range <>) of T_Interface_Description_i;
+	type		T_Interface_Description    is array(natural range <>) of T_Interface_Description_i;
 
 end package;
 
@@ -1106,14 +1106,14 @@ package body net is
 		for i in str'reverse_range loop
 		--      report "  char=" & input(i) severity NOTE;
 			if (to_digit(input(i), 'd') /= -1) then
-			Segments(SegmentPointer)(CharPointer) := input(i);
-		--        report "    copy to seg=" & INTEGER'image(SegmentPointer) & "  pos=" & INTEGER'image(CharPointer) severity NOTE;
-			CharPointer                           := CharPointer - 1;
+				Segments(SegmentPointer)(CharPointer) := input(i);
+			--        report "    copy to seg=" & INTEGER'image(SegmentPointer) & "  pos=" & INTEGER'image(CharPointer) severity NOTE;
+				CharPointer                           := CharPointer - 1;
 			elsif (input(i) = '.') then
-			SegmentPointer := SegmentPointer + 1;
-			CharPointer    := 3;
+				SegmentPointer := SegmentPointer + 1;
+				CharPointer    := 3;
 			else
-			report "ERROR - unknown char" severity error;
+				report "ERROR - unknown char" severity error;
 			end if;
 		end loop;
 
@@ -1233,29 +1233,29 @@ package body net is
 		for i in str'reverse_range loop
 		--      report "  char=" & input(i) severity NOTE;
 			if (to_digit(input(i), 'h') /= -1) then
-			Segments(SegmentPointer)(CharPointer) := input(i);
-		--        report "    copy to seg=" & INTEGER'image(SegmentPointer) & "  pos=" & INTEGER'image(CharPointer) severity NOTE;
-			CharPointer                           := CharPointer - 1;
-			DelimiterPointer                      := 0;
+				Segments(SegmentPointer)(CharPointer) := input(i);
+			--        report "    copy to seg=" & INTEGER'image(SegmentPointer) & "  pos=" & INTEGER'image(CharPointer) severity NOTE;
+				CharPointer                           := CharPointer - 1;
+				DelimiterPointer                      := 0;
 			elsif (input(i) = ':') then
-			if (DelimiterPointer = 0) then
-				SegmentPointer   := SegmentPointer + 1;
-				CharPointer      := 4;
-				DelimiterPointer := i;
-			else
-				-- count remaining segments-delimiters
-				for j in i - 1 downto input'low loop
-				if (input(j) = ':') then
-					RemainingDelimiters := RemainingDelimiters + 1;
+				if (DelimiterPointer = 0) then
+					SegmentPointer   := SegmentPointer + 1;
+					CharPointer      := 4;
+					DelimiterPointer := i;
+				else
+					-- count remaining segments-delimiters
+					for j in i - 1 downto input'low loop
+						if (input(j) = ':') then
+							RemainingDelimiters := RemainingDelimiters + 1;
+						end if;
+					end loop;
+			--          report "    lookahead rem-del=" & INTEGER'image(RemainingDelimiters) severity NOTE;
+					SegmentPointer   := 7 - RemainingDelimiters;
+					CharPointer      := 4;
+					DelimiterPointer := 0;
 				end if;
-				end loop;
-		--          report "    lookahead rem-del=" & INTEGER'image(RemainingDelimiters) severity NOTE;
-				SegmentPointer   := 7 - RemainingDelimiters;
-				CharPointer      := 4;
-				DelimiterPointer := 0;
-			end if;
 			else
-			report "    ERROR - unknown char" severity error;
+				report "    ERROR - unknown char" severity error;
 			end if;
 		end loop;
 
@@ -1283,8 +1283,8 @@ package body net is
 	begin
 		for i in str'reverse_range loop
 			if (str(i) = '/') then
-			Pos := i;
-			exit;
+				Pos := i;
+				exit;
 			end if;
 		end loop;
 
@@ -1339,19 +1339,19 @@ package body net is
 		--      report "  I=" & INTEGER'image(i) & "  char=" & temp(i) & "  CP=" & INTEGER'image(CharPointer) & "  copy=" & to_string(copy) severity NOTE;
 
 			if (copy = false) then
-			if ((temp(i) = '0') and (temp(i + 1) /= ':')) then
-				null;
+				if ((temp(i) = '0') and (temp(i + 1) /= ':')) then
+					null;
+				else
+					temp(CharPointer) := temp(i);
+					CharPointer       := CharPointer + 1;
+					copy              := true;
+				end if;
 			else
+				if (temp(i) = ':') then
+					copy := false;
+				end if;
 				temp(CharPointer) := temp(i);
 				CharPointer       := CharPointer + 1;
-				copy              := true;
-			end if;
-			else
-			if (temp(i) = ':') then
-				copy := false;
-			end if;
-			temp(CharPointer) := temp(i);
-			CharPointer       := CharPointer + 1;
 			end if;
 		end loop;
 
@@ -1407,20 +1407,20 @@ package body net is
 		swap(C_NET_MAC_MAC_CONTROL_OPCODE_PAUSE_FRAME, 8) & swap(to_slv(C_NET_MAC_ETHERNETTYPE_MACCONTROL), 8) & 48x"0" & swap(to_slv(C_NET_MAC_MAC_CONTROL), 8);
 
 	constant C_TEST_NET_MAC_CONFIGURATION : T_NET_MAC_CONFIGURATION_VECTOR := (
-	0                    => (  -----eth0--------------------------------------------------
-		--MAC Address = AA:BB:CC:DD:EE:FF
-		Interface          => (Address => (x"AA", x"BB", x"CC", x"DD", x"EE", x"FF"),
-					Mask => C_NET_MAC_MASK_DEFAULT),
-		SourceFilter       => (
-		0                => (Address => (x"50", x"E5", x"49", x"52", x"F1", x"C8"),
-				Mask       => C_NET_MAC_MASK_EMPTY),
-		others           => (Address => C_NET_MAC_ADDRESS_EMPTY,
-					 Mask  => C_NET_MAC_MASK_EMPTY)),
-		TypeSwitch         => (
-		--0 =>          C_NET_MAC_ETHERNETTYPE_LOOPBACK,
-		--1 =>          C_NET_MAC_ETHERNETTYPE_ARP,
-		0                => C_NET_MAC_ETHERNETTYPE_IPV4,
-		others           => C_NET_MAC_ETHERNETTYPE_EMPTY)
+		0 => (  -----eth0--------------------------------------------------
+			--MAC Address = AA:BB:CC:DD:EE:FF
+			Interface          => (Address => (x"AA", x"BB", x"CC", x"DD", x"EE", x"FF"),
+						Mask => C_NET_MAC_MASK_DEFAULT),
+			SourceFilter       => (
+			0                => (Address => (x"50", x"E5", x"49", x"52", x"F1", x"C8"),
+					Mask       => C_NET_MAC_MASK_EMPTY),
+			others           => (Address => C_NET_MAC_ADDRESS_EMPTY,
+						Mask  => C_NET_MAC_MASK_EMPTY)),
+			TypeSwitch         => (
+			--0 =>          C_NET_MAC_ETHERNETTYPE_LOOPBACK,
+			--1 =>          C_NET_MAC_ETHERNETTYPE_ARP,
+			0                => C_NET_MAC_ETHERNETTYPE_IPV4,
+			others           => C_NET_MAC_ETHERNETTYPE_EMPTY)
 		)
 	);
 

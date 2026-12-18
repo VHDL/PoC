@@ -19,7 +19,7 @@ PoC.net.arp.Wrapper
       * |gh-src| :pocsrc:`Sourcecode <net/arp/arp_Wrapper.vhdl>`
       * |gh-tb| :poctb:`Testbench <net/arp/arp_Wrapper_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 

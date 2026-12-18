@@ -19,7 +19,7 @@ PoC.arith.Counter_Gray
       * |gh-src| :pocsrc:`Sourcecode <arith/arith_Counter_Gray.vhdl>`
       * |gh-tb| :poctb:`Testbench <arith/arith_Counter_Gray_tb.vhdl>`
 
-.. TODO:: No documentation available.
+.. todo:: No documentation available.
 
 
 
