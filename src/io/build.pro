@@ -34,7 +34,7 @@ analyze ./io_FanControl.vhdl
 include ./ddrio
 disabled ./spi/spi.pro
 include ./uart
-include ./iic/iic.pro
+include ./iic
 disabled ./fan/fan.pro
 
 include ./pmod
