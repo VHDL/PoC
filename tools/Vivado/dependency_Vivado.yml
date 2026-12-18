@@ -6,20 +6,20 @@ dependencies:
     sources:
       - file: src/common/utils.vhdl
 
+  PoC.common.strings:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/common/strings.vhdl
+    dependsOn:
+      - PoC.common.utils
+
   PoC.common.config:
     kind: VHDLSourceFile
     sources:
       - file: src/common/config.vhdl
     dependsOn:
       - PoC.common.utils
-
-  PoC.common.strings:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/common/strings.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
+      - PoC.common.strings
 
   PoC.common.protected.v08:
     kind: VHDLSourceFile
@@ -177,18 +177,6 @@ dependencies:
       - PoC.sync.Bits
       - PoC.sync.Command.xdc
 
-  PoC.sync.Resets:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/sync/sync_Resets.vhdl
-    dependsOn:
-      - PoC.sync.pkg
-      - PoC.common.utils
-      - PoC.common.components
-      - PoC.sync.Reset
-      - PoC.sync.Bits
-      - PoC.misc.ClockBuffer
-
   PoC.arith.pkg:
     kind: VHDLSourceFile
     sources:
@@ -228,14 +216,6 @@ dependencies:
     kind: VHDLSourceFile
     sources:
       - file: src/arith/xilinx/arith_Prefix_Or_Xilinx.vhdl
-
-  PoC.arith.accumulator:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/arith/arith_accumulator.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
 
   PoC.arith.Adder_Wide:
     kind: VHDLSourceFile
@@ -294,6 +274,14 @@ dependencies:
     sources:
       - file: src/arith/arith_Divider.vhdl
     dependsOn:
+      - PoC.common.utils
+
+  PoC.arith.FirstOne:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/arith/arith_FirstOne.vhdl
+    dependsOn:
+      - PoC.common.config
       - PoC.common.utils
 
   PoC.arith.Prefix_And:
@@ -358,21 +346,48 @@ dependencies:
     dependsOn:
       - PoC.common.utils
       - PoC.sync.Bits
+      - PoC.arith.TRNG.xdc
 
-  PoC.misc.ConditionCounter:
+  PoC.bus.axi4.Common.pkg:
     kind: VHDLSourceFile
     sources:
-      - file: src/misc/misc_ConditionCounter.vhdl
-    dependsOn:
-      - PoC.common.utils
+      - file: src/bus/axi4/axi4_Common.pkg.vhdl
 
-  PoC.misc.Data_Swapper:
+  PoC.bus.axi4.Full.pkg:
     kind: VHDLSourceFile
     sources:
-      - file: src/misc/misc_Data_Swapper.vhdl
+      - file: src/bus/axi4/axi4_Full.pkg.vhdl
     dependsOn:
       - PoC.common.utils
+      - PoC.common.strings
+      - PoC.bus.axi4.Common.pkg
+
+  PoC.bus.axi4stream.pkg:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/bus/axi4stream/axi4stream.pkg.vhdl
+
+  PoC.bus.axi4lite.pkg:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/bus/axi4lite/axi4lite.pkg.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.strings
       - PoC.common.vectors
+      - PoC.bus.axi4.Common.pkg
+
+  PoC.bus.axi4.pkg:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/bus/axi4/axi4.pkg.vhdl
+    dependsOn:
+      - PoC.common.utils
+      - PoC.bus.axi4.Common.pkg
+      - PoC.bus.axi4stream.pkg
+      - PoC.bus.axi4lite.pkg
+      - PoC.bus.axi4.Full.pkg
 
   PoC.misc.Delay:
     kind: VHDLSourceFile
@@ -484,20 +499,6 @@ dependencies:
     dependsOn:
       - PoC.common.utils
 
-  PoC.misc.filter.PatternFinder:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/misc/filter/filter_PatternFinder.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-
-  PoC.misc.stat.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/misc/stat/stat.pkg.vhdl
-
   PoC.misc.stat.Average:
     kind: VHDLSourceFile
     sources:
@@ -516,15 +517,6 @@ dependencies:
       - PoC.common.utils
       - PoC.common.vectors
 
-  PoC.misc.stat.Histogram_man_boundary:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/misc/stat/stat_Histogram_man_boundary.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.misc.stat.Histogram
-
   PoC.misc.stat.Maximum:
     kind: VHDLSourceFile
     sources:
@@ -541,24 +533,6 @@ dependencies:
       - PoC.common.utils
       - PoC.common.vectors
 
-  PoC.misc.stat.MinMaxCounter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/misc/stat/stat_MinMaxCounter.vhdl
-    dependsOn:
-      - PoC.misc.stat.pkg
-
-  PoC.misc.gearbox.Down_cc:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/misc/gearbox/gearbox_Down_cc.vhdl
-    dependsOn:
-      - PoC.common.math
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-      - PoC.bus.axi4stream.pkg
-
   PoC.misc.gearbox.Down_dc:
     kind: VHDLSourceFile
     sources:
@@ -567,17 +541,6 @@ dependencies:
       - PoC.common.utils
       - PoC.common.components
 
-  PoC.misc.gearbox.Up_cc:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/misc/gearbox/gearbox_Up_cc.vhdl
-    dependsOn:
-      - PoC.common.math
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-      - PoC.bus.axi4stream.pkg
-
   PoC.misc.gearbox.Up_dc:
     kind: VHDLSourceFile
     sources:
@@ -585,47 +548,6 @@ dependencies:
     dependsOn:
       - PoC.common.utils
       - PoC.common.components
-
-  PoC.bus.axi4.Common.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Common.pkg.vhdl
-
-  PoC.bus.axi4.Full.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Full.pkg.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.strings
-      - PoC.bus.axi4.Common.pkg
-
-  PoC.bus.axi4stream.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream.pkg.vhdl
-
-  PoC.bus.axi4lite.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite.pkg.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.common.strings
-      - PoC.common.vectors
-      - PoC.bus.axi4.Common.pkg
-
-  PoC.bus.axi4.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4.pkg.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4.Common.pkg
-      - PoC.bus.axi4stream.pkg
-      - PoC.bus.axi4lite.pkg
-      - PoC.bus.axi4.Full.pkg
 
   PoC.mem.pkg:
     kind: VHDLSourceFile
@@ -825,21 +747,10 @@ dependencies:
     dependsOn:
       - PoC.common.utils
 
-  PoC.fifo.StageFar:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/fifo/fifo_StageFar.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.fifo.Shift
-
   PoC.fifo.Stage:
     kind: VHDLSourceFile
     sources:
       - file: src/fifo/fifo_Stage.vhdl
-    dependsOn:
-      - PoC.fifo.StageFar
 
   PoC.fifo.ic_got:
     kind: VHDLSourceFile
@@ -871,6 +782,8 @@ dependencies:
       - PoC.mem.pkg
       - PoC.mem.ocram.pkg
       - PoC.fifo.Shift
+      - PoC.arith.CarryChain_inc
+      - PoC.mem.ocram.SimpleDualPort_Optimized
 
   PoC.fifo.cc_got_tempgot:
     kind: VHDLSourceFile
@@ -881,6 +794,7 @@ dependencies:
       - PoC.mem.pkg
       - PoC.common.utils
       - PoC.mem.ocram.pkg
+      - PoC.arith.CarryChain_inc
       - PoC.mem.ocram.SimpleDualPort_Optimized
 
   PoC.fifo.cc_got_tempput:
@@ -892,130 +806,8 @@ dependencies:
       - PoC.common.utils
       - PoC.mem.pkg
       - PoC.mem.ocram.pkg
+      - PoC.arith.CarryChain_inc
       - PoC.mem.ocram.SimpleDualPort_Optimized
-
-  PoC.xil.ClockBuffer:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_ClockBuffer.vhdl
-
-  PoC.xil.Trans_config:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_Trans_config.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.physical
-
-  PoC.xil.DNAPort:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_DNAPort.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.xil.pkg
-      - PoC.common.components
-
-  PoC.xil.ICAP:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_ICAP.vhdl
-    dependsOn:
-      - PoC.common.config
-
-  PoC.xil.BSCAN:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_BSCAN.vhdl
-    dependsOn:
-      - PoC.common.config
-
-  PoC.xil.Reconfigurator:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_Reconfigurator.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.xil.pkg
-
-  PoC.xil.SystemMonitor:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/xil_SystemMonitor.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.strings
-      - PoC.xil.pkg
-
-  PoC.xil.reconfig.ICAP_FSM:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/reconfig/reconfig_ICAP_FSM.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-
-  PoC.xil.reconfig.ICAP_Wrapper:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/reconfig/reconfig_ICAP_Wrapper.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.fifo.ic_got
-      - PoC.xil.reconfig.ICAP_FSM
-      - PoC.xil.ICAP
-      - PoC.sync.Strobe
-      - PoC.sync.Bits
-      - PoC.sync.Vector
-
-  PoC.xil.clknet.ClockNetwork_KC705:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/xil/clknet/clknet_ClockNetwork_KC705.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.physical
-      - PoC.common.components
-      - PoC.io.pkg
-      - PoC.sync.Bits_Xilinx
-
-  PoC.dstruct.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/dstruct/dstruct.pkg.vhdl
-
-  PoC.dstruct.DoubleEndedQueue:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/dstruct/dstruct_DoubleEndedQueue.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.mem.ocram.pkg
-      - PoC.mem.ocram.TrueDualPort_WriteFirst
-
-  PoC.dstruct.OutOfOrderBuffer:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/dstruct/dstruct_OutOfOrderBuffer.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.mem.ocram.pkg
-
-  PoC.dstruct.Stack:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/dstruct/dstruct_Stack.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.mem.ocram.pkg
-      - PoC.mem.ocram.SinglePort
 
   PoC.io.pkg:
     kind: VHDLSourceFile
@@ -1024,6 +816,15 @@ dependencies:
     dependsOn:
       - PoC.common.utils
       - PoC.common.physical
+
+  PoC.io.iic.pkg:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/io/iic/iic.pkg.vhdl
+    dependsOn:
+      - PoC.common.utils
+      - PoC.common.physical
+      - PoC.io.pkg
 
   PoC.io.Debounce:
     kind: VHDLSourceFile
@@ -1168,39 +969,6 @@ dependencies:
     sources:
       - file: src/io/ddrio/ddrio_Out_Xilinx.vhdl
 
-  PoC.io.spi.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/spi/spi.pkg.vhdl
-
-  PoC.io.spi.Slave:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/spi/spi_Slave.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.common.components
-      - PoC.io.pkg
-      - PoC.io.spi.pkg
-
-  PoC.io.spi.Master:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/spi/spi_Master.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.common.components
-      - PoC.io.pkg
-      - PoC.io.spi.pkg
-      - PoC.io.TimingCounter
-      - PoC.io.spi.Slave
-
   PoC.io.uart.pkg:
     kind: VHDLSourceFile
     sources:
@@ -1258,80 +1026,6 @@ dependencies:
     dependsOn:
       - PoC.common.utils
 
-  PoC.io.iic.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/iic/iic.pkg.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.physical
-      - PoC.io.pkg
-
-  PoC.io.iic.BusController:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/iic/iic_BusController.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.physical
-      - PoC.common.components
-      - PoC.io.pkg
-      - PoC.io.iic.pkg
-      - PoC.io.TimingCounter
-      - PoC.io.GlitchFilter
-
-  PoC.io.iic.Controller:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/iic/iic_Controller.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.common.components
-      - PoC.io.pkg
-      - PoC.io.iic.pkg
-      - PoC.io.iic.BusController
-
-  PoC.io.iic.Passthrough:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/iic/iic_Passthrough.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.physical
-      - PoC.common.vectors
-      - PoC.io.pkg
-      - PoC.io.iic.pkg
-
-  PoC.io.iic.RawDemux:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/iic/iic_RawDemux.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.io.iic.pkg
-
-  PoC.io.iic.RawMux:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/iic/iic_RawMux.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.io.iic.pkg
-
-  PoC.io.fan.TachoCalculator:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/io/fan/fan_TachoCalculator.vhdl
-    dependsOn:
-      - PoC.common.physical
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.io.Debounce
-      - PoC.arith.Divider
-
   PoC.io.pmod.pkg:
     kind: VHDLSourceFile
     sources:
@@ -1368,15 +1062,109 @@ dependencies:
       - PoC.io.uart.pkg
       - PoC.io.uart.FIFO
 
-  PoC.io.jtag.pkg:
+  PoC.dstruct.pkg:
     kind: VHDLSourceFile
     sources:
-      - file: src/io/jtag/jtag.pkg.vhdl
+      - file: src/dstruct/dstruct.pkg.vhdl
 
-  PoC.io.led.pkg:
+  PoC.dstruct.DoubleEndedQueue:
     kind: VHDLSourceFile
     sources:
-      - file: src/io/led/led.pkg.vhdl
+      - file: src/dstruct/dstruct_DoubleEndedQueue.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.mem.ocram.pkg
+      - PoC.mem.ocram.TrueDualPort_WriteFirst
+
+  PoC.dstruct.OutOfOrderBuffer:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/dstruct/dstruct_OutOfOrderBuffer.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.mem.ocram.pkg
+
+  PoC.dstruct.Stack:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/dstruct/dstruct_Stack.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.mem.ocram.pkg
+      - PoC.mem.ocram.SinglePort
+
+  PoC.xil.ClockBuffer:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/xil_ClockBuffer.vhdl
+
+  PoC.xil.DNAPort:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/xil_DNAPort.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.xil.pkg
+      - PoC.common.components
+
+  PoC.xil.ICAP:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/xil_ICAP.vhdl
+    dependsOn:
+      - PoC.common.config
+
+  PoC.xil.BSCAN:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/xil_BSCAN.vhdl
+    dependsOn:
+      - PoC.common.config
+
+  PoC.xil.Reconfigurator:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/xil_Reconfigurator.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.common.physical
+      - PoC.xil.pkg
+
+  PoC.xil.SystemMonitor:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/xil_SystemMonitor.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.strings
+      - PoC.xil.pkg
+
+  PoC.xil.reconfig.ICAP_FSM:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/reconfig/reconfig_ICAP_FSM.vhdl
+    dependsOn:
+      - PoC.common.utils
+      - PoC.common.vectors
+
+  PoC.xil.reconfig.ICAP_Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/xil/reconfig/reconfig_ICAP_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.utils
+      - PoC.fifo.ic_got
+      - PoC.xil.reconfig.ICAP_FSM
+      - PoC.xil.ICAP
+      - PoC.sync.Strobe
+      - PoC.sync.Bits
+      - PoC.sync.Vector
 
   PoC.bus.Arbiter:
     kind: VHDLSourceFile
@@ -1399,8 +1187,8 @@ dependencies:
     sources:
       - file: src/bus/stream/stream_DeMux.vhdl
     dependsOn:
+      - PoC.common.config
       - PoC.common.utils
-      - PoC.bus.stream.pkg
       - PoC.common.vectors
 
   PoC.bus.stream.Mux:
@@ -1408,18 +1196,9 @@ dependencies:
     sources:
       - file: src/bus/stream/stream_Mux.vhdl
     dependsOn:
-      - PoC.common.utils
-      - PoC.bus.stream.pkg
-      - PoC.common.vectors
-
-  PoC.bus.stream.Delay:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Delay.vhdl
-    dependsOn:
+      - PoC.common.config
       - PoC.common.utils
       - PoC.common.vectors
-      - PoC.bus.stream.pkg
 
   PoC.bus.axi4stream.FIFO:
     kind: VHDLSourceFile
@@ -1433,6 +1212,7 @@ dependencies:
       - PoC.bus.axi4.pkg
       - PoC.bus.axi4stream.pkg
       - PoC.fifo.cc_got
+      - PoC.fifo.Stage
 
   PoC.bus.axi4stream.FIFO_CDC:
     kind: VHDLSourceFile
@@ -1524,131 +1304,25 @@ dependencies:
       - PoC.common.utils
       - PoC.bus.axi4stream.pkg
 
-  PoC.bus.axi4stream.DataExtractor:
+  PoC.misc.gearbox.Down_cc:
     kind: VHDLSourceFile
     sources:
-      - file: src/bus/axi4stream/axi4stream_DataExtractor.vhdl
+      - file: src/misc/gearbox/gearbox_Down_cc.vhdl
     dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4stream.pkg
-      - PoC.common.vectors
-
-  PoC.bus.axi4stream.PatternFinder:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_PatternFinder.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.components
-      - PoC.bus.axi4stream.pkg
-      - PoC.common.vectors
-      - PoC.misc.filter.PatternFinder
-
-  PoC.bus.axi4stream.FieldReplacer:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_FieldReplacer.vhdl
-    dependsOn:
-      - PoC.bus.axi4stream.pkg
+      - PoC.common.math
       - PoC.common.utils
       - PoC.common.vectors
       - PoC.common.components
 
-  PoC.bus.axi4stream.PRBSGenerator:
+  PoC.misc.gearbox.Up_cc:
     kind: VHDLSourceFile
     sources:
-      - file: src/bus/axi4stream/axi4stream_PRBSGenerator.vhdl
+      - file: src/misc/gearbox/gearbox_Up_cc.vhdl
     dependsOn:
-      - PoC.bus.axi4stream.pkg
-      - PoC.arith.PRNG
-
-  PoC.bus.axi4stream.Buffer_no_backpressure:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_Buffer_no_backpressure.vhdl
-    dependsOn:
+      - PoC.common.math
       - PoC.common.utils
       - PoC.common.vectors
       - PoC.common.components
-      - PoC.bus.axi4.pkg
-      - PoC.bus.axi4stream.pkg
-      - PoC.mem.pkg
-      - PoC.fifo.cc_got_tempput
-
-  PoC.bus.axi4stream.Splitter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_Splitter.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.components
-      - PoC.bus.axi4stream.pkg
-
-  PoC.bus.axi4stream.Realign:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_Realign.vhdl
-    dependsOn:
-      - PoC.mem.pkg
-      - PoC.bus.axi4.pkg
-      - PoC.common.utils
-      - PoC.bus.stream.pkg
-      - PoC.common.vectors
-      - PoC.bus.axi4stream.pkg
-
-  PoC.bus.axi4stream.Gearbox:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_Gearbox.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-      - PoC.bus.axi4.pkg
-      - PoC.bus.axi4stream.pkg
-      - PoC.misc.gearbox.Down_cc
-      - PoC.misc.gearbox.Up_cc
-
-  PoC.bus.axi4.Address_Data_Aligner:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Address_Data_Aligner.vhdl
-    dependsOn:
-      - PoC.bus.axi4.Full.pkg
-      - PoC.common.utils
-      - PoC.common.components
-      - PoC.common.vectors
-
-  PoC.bus.axi4.Address_Translate:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Address_Translate.vhdl
-    dependsOn:
-      - PoC.bus.axi4.Full.pkg
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-      - PoC.io.TimingCounter
-
-  PoC.bus.axi4.Address_Translate_n_Filter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Address_Translate_n_Filter.vhdl
-    dependsOn:
-      - PoC.bus.axi4.Full.pkg
-      - PoC.common.utils
-      - PoC.common.vectors
-
-  PoC.bus.axi4.Data_Swapper:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Data_Swapper.vhdl
-    dependsOn:
-      - PoC.bus.axi4.Full.pkg
-      - PoC.common.utils
-      - PoC.common.components
-      - PoC.common.vectors
-      - PoC.misc.Data_Swapper
 
   PoC.bus.axi4.FIFO:
     kind: VHDLSourceFile
@@ -1661,6 +1335,7 @@ dependencies:
       - PoC.bus.axi4.Full.pkg
       - PoC.bus.axi4.Common.pkg
       - PoC.fifo.cc_got
+      - PoC.fifo.Stage
 
   PoC.bus.axi4.FIFO_CDC:
     kind: VHDLSourceFile
@@ -1685,6 +1360,10 @@ dependencies:
       - PoC.bus.axi4.Full.pkg
       - PoC.bus.axi4stream.pkg
       - PoC.bus.axi4.FIFO
+      - PoC.bus.axi4stream.Mux
+      - PoC.fifo.Shift
+      - PoC.dstruct.OutOfOrderBuffer
+      - PoC.bus.axi4stream.DeMux
 
   PoC.bus.axi4.Mux:
     kind: VHDLSourceFile
@@ -1697,18 +1376,9 @@ dependencies:
       - PoC.bus.axi4.Full.pkg
       - PoC.bus.axi4stream.pkg
       - PoC.bus.axi4.FIFO
-
-  PoC.bus.axi4.Packet_FIFO:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4/axi4_Packet_FIFO.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-      - PoC.bus.axi4.Full.pkg
-      - PoC.bus.axi4.Common.pkg
-      - PoC.fifo.cc_got_tempput
+      - PoC.dstruct.OutOfOrderBuffer
+      - PoC.bus.Arbiter
+      - PoC.bus.axi4stream.Mux
 
   PoC.bus.axi4.Sink:
     kind: VHDLSourceFile
@@ -1756,58 +1426,18 @@ dependencies:
       - PoC.bus.axi4.pkg
       - PoC.bus.axi4.Full.pkg
 
-  PoC.bus.axi4lite.AddressMask:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_AddressMask.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4lite.pkg
-
-  PoC.bus.axi4lite.AddressTruncate:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_AddressTruncate.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4lite.pkg
-
-  PoC.bus.axi4lite.Writer:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_Writer.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4lite.pkg
-
-  PoC.bus.axi4lite.Reader:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_Reader.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4lite.pkg
-
   PoC.bus.axi4lite.DeMux:
     kind: VHDLSourceFile
     sources:
       - file: src/bus/axi4lite/axi4lite_DeMux.vhdl
     dependsOn:
+      - PoC.bus.axi4.Full.pkg
       - PoC.common.utils
       - PoC.common.vectors
       - PoC.common.components
       - PoC.bus.axi4.pkg
-      - PoC.bus.axi4.Full.pkg
       - PoC.bus.axi4lite.pkg
       - PoC.bus.axi4.DeMux
-
-  PoC.bus.axi4lite.ErrorFilter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_ErrorFilter.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.axi4lite.pkg
 
   PoC.bus.axi4lite.FIFO:
     kind: VHDLSourceFile
@@ -1820,6 +1450,7 @@ dependencies:
       - PoC.bus.axi4lite.pkg
       - PoC.bus.axi4.Common.pkg
       - PoC.fifo.cc_got
+      - PoC.fifo.Stage
 
   PoC.bus.axi4lite.FIFO_CDC:
     kind: VHDLSourceFile
@@ -1842,18 +1473,6 @@ dependencies:
       - PoC.common.vectors
       - PoC.common.strings
       - PoC.bus.axi4lite.pkg
-
-  PoC.bus.axi4lite.Register_split:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_Register_split.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.strings
-      - PoC.common.vectors
-      - PoC.bus.axi4lite.pkg
-      - PoC.bus.axi4lite.DeMux
-      - PoC.bus.axi4lite.Register
 
   PoC.bus.axi4lite.Termination_Manager:
     kind: VHDLSourceFile
@@ -1916,16 +1535,6 @@ dependencies:
       - PoC.bus.axi4lite.Register
       - PoC.xil.DNAPort
 
-  PoC.bus.axi4lite.SimpleInterface:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4lite/axi4lite_SimpleInterface.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.strings
-      - PoC.bus.axi4lite.pkg
-
   PoC.bus.axi4lite.UART:
     kind: VHDLSourceFile
     sources:
@@ -1951,38 +1560,6 @@ dependencies:
       - PoC.fifo.cc_got
       - PoC.fifo.cc_got_tempgot
 
-  PoC.bus.stream.FIFO_tempput:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_FIFO_tempput.vhdl
-    dependsOn:
-      - PoC.common.config
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.components
-      - PoC.bus.stream.pkg
-      - PoC.fifo.cc_got_tempput
-
-  PoC.bus.stream.fast_cutter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_fast_cutter.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.bus.stream.pkg
-
-  PoC.bus.stream.fast_to_stream_adapter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_fast_to_stream_adapter.vhdl
-    dependsOn:
-      - PoC.common.vectors
-      - PoC.common.utils
-      - PoC.bus.stream.pkg
-      - PoC.misc.gearbox.Down_cc
-
   PoC.bus.stream.FrameGenerator:
     kind: VHDLSourceFile
     sources:
@@ -1992,36 +1569,6 @@ dependencies:
       - PoC.common.vectors
       - PoC.bus.stream.pkg
       - PoC.arith.PRNG
-
-  PoC.bus.stream.Frame_checker:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Frame_checker.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.bus.stream.pkg
-      - PoC.arith.PRNG
-
-  PoC.bus.stream.Stage:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Stage.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.bus.stream.pkg
-      - PoC.fifo.Stage
-
-  PoC.bus.stream.Stage_vector:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Stage_vector.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.bus.stream.pkg
-      - PoC.bus.stream.Stage
 
   PoC.bus.stream.Mirror:
     kind: VHDLSourceFile
@@ -2033,26 +1580,6 @@ dependencies:
       - PoC.common.vectors
       - PoC.fifo.Stage
 
-  PoC.bus.stream.PacketGenerator:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_PacketGenerator.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.bus.stream.pkg
-
-  PoC.bus.stream.Padder:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Padder.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.stream.pkg
-      - PoC.common.config
-      - PoC.common.vectors
-      - PoC.common.components
-
   PoC.bus.stream.Source:
     kind: VHDLSourceFile
     sources:
@@ -2062,84 +1589,6 @@ dependencies:
       - PoC.common.vectors
       - PoC.common.strings
       - PoC.bus.stream.pkg
-
-  PoC.bus.stream.Statistics:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Statistics.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.stream.pkg
-      - PoC.common.vectors
-      - PoC.common.physical
-
-  PoC.bus.stream.to_stream_fast_adapter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_to_stream_fast_adapter.vhdl
-    dependsOn:
-      - PoC.common.vectors
-      - PoC.bus.stream.pkg
-      - PoC.common.utils
-      - PoC.misc.gearbox.Up_cc
-
-  PoC.bus.stream.utils.pkg:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_utils.pkg.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.strings
-
-  PoC.bus.stream.Presplitter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Presplitter.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.bus.stream.pkg
-      - PoC.common.vectors
-
-  PoC.bus.stream.Prepender:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/stream_Prepender.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.bus.stream.pkg
-      - PoC.bus.stream.utils.pkg
-      - PoC.bus.stream.Stage
-
-  PoC.bus.stream.generic_fast_appender:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/generic_fast_appender.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-
-  PoC.bus.stream.generic_fast_post_splitter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/generic_fast_post_splitter.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-
-  PoC.bus.stream.generic_fast_pre_splitter:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/stream/generic_fast_pre_splitter.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.common.physical
-      - PoC.fifo.Stage
 
   PoC.bus.stream.To_AXI4Stream:
     kind: VHDLSourceFile
@@ -2163,19 +1612,6 @@ dependencies:
       - PoC.bus.stream.pkg
       - PoC.bus.axi4stream.pkg
       - PoC.common.vectors
-
-  PoC.bus.axi4stream.Delay:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/bus/axi4stream/axi4stream_Delay.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-      - PoC.bus.stream.pkg
-      - PoC.bus.axi4stream.pkg
-      - PoC.bus.axi4stream.To_Stream
-      - PoC.bus.stream.Delay
-      - PoC.bus.stream.To_AXI4Stream
 
   PoC.bus.drp.pkg:
     kind: VHDLSourceFile
@@ -2214,18 +1650,17 @@ dependencies:
     dependsOn:
       - PoC.common.utils
 
-  PoC.comm.crc_parallel:
-    kind: VHDLSourceFile
-    sources:
-      - file: src/comm/comm_crc_parallel.vhdl
-    dependsOn:
-      - PoC.common.utils
-      - PoC.common.vectors
-
   PoC.comm.Scramble:
     kind: VHDLSourceFile
     sources:
       - file: src/comm/comm_Scramble.vhdl
+
+  PoC.comm.remote.TerminalControl:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/comm/remote/remote_TerminalControl.vhdl
+    dependsOn:
+      - PoC.common.utils
 
   PoC.sort.LeastRecentlyUsed_Cache:
     kind: VHDLSourceFile
@@ -2334,6 +1769,8 @@ dependencies:
       - PoC.sort.sortnet.OddEvenSort
       - PoC.sort.sortnet.OddEvenMergeSort
       - PoC.sort.sortnet.BitonicSort
+      - PoC.sort.sortnet.Transform
+      - PoC.sort.sortnet.MergeSort_Streamed
 
   PoC.cache.pkg:
     kind: VHDLSourceFile
@@ -2414,6 +1851,374 @@ dependencies:
       - PoC.common.utils
       - PoC.fifo.cc_got
 
+  PoC.net.pkg:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/net.pkg.vhdl
+    dependsOn:
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.common.strings
+      - PoC.io.pkg
+
+  PoC.net.FrameChecksum:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/net_FrameChecksum.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.fifo.cc_got
+      - PoC.fifo.cc_got_tempgot
+
+  PoC.net.arp.IPPool:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_IPPool.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.cache.pkg
+      - PoC.net.pkg
+      - PoC.cache.TagUnit_Sequential
+
+  PoC.net.arp.BroadCast_Receiver:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_BroadCast_Receiver.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.arp.BroadCast_Requester:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_BroadCast_Requester.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.arp.Cache:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_Cache.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.common.physical
+      - PoC.cache.pkg
+      - PoC.net.pkg
+      - PoC.cache.TagUnit_Sequential
+      - PoC.list.Expire
+
+  PoC.net.arp.UniCast_Receiver:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_UniCast_Receiver.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.arp.UniCast_Responder:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_UniCast_Responder.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.arp.Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/arp/arp_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.common.physical
+      - PoC.cache.pkg
+      - PoC.net.pkg
+      - PoC.misc.Sequencer
+      - PoC.net.arp.BroadCast_Receiver
+      - PoC.net.arp.IPPool
+      - PoC.net.arp.UniCast_Responder
+      - PoC.net.arp.UniCast_Receiver
+      - PoC.net.arp.Cache
+      - PoC.net.arp.BroadCast_Requester
+      - PoC.bus.stream.Mux
+
+  PoC.net.icmpv4.RX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/icmpv4/icmpv4_RX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.fifo.cc_got_tempgot
+
+  PoC.net.icmpv4.TX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/icmpv4/icmpv4_TX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.misc.Sequencer
+
+  PoC.net.icmpv4.Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/icmpv4/icmpv4_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.net.icmpv4.TX
+      - PoC.net.icmpv4.RX
+
+  PoC.net.ipv4.FrameLoopback:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv4/ipv4_FrameLoopback.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.FIFO
+
+  PoC.net.ipv4.RX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv4/ipv4_RX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.ipv4.TX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv4/ipv4_TX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.ipv4.Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv4/ipv4_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.Mux
+      - PoC.net.ipv4.TX
+      - PoC.net.ipv4.RX
+      - PoC.bus.stream.DeMux
+      - PoC.bus.stream.FIFO
+
+  PoC.net.ipv6.FrameLoopback:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv6/ipv6_FrameLoopback.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.FIFO
+
+  PoC.net.ipv6.RX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv6/ipv6_RX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.ipv6.TX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv6/ipv6_TX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.ipv6.Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/ipv6/ipv6_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.Mux
+      - PoC.net.ipv6.TX
+      - PoC.net.ipv6.RX
+      - PoC.bus.stream.DeMux
+      - PoC.bus.stream.FIFO
+
+  PoC.net.mac.TX_Type_Prepender:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_TX_Type_Prepender.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.Mux
+
+  PoC.net.mac.FrameLoopback:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_FrameLoopback.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.FIFO
+
+  PoC.net.mac.RX_DestMAC_Switch:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_RX_DestMAC_Switch.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.mac.RX_SrcMAC_Filter:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_RX_SrcMAC_Filter.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.mac.RX_Type_Switch:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_RX_Type_Switch.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.mac.TX_DestMAC_Prepender:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_TX_DestMAC_Prepender.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.mac.TX_SrcMAC_Prepender:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_TX_SrcMAC_Prepender.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.Mux
+
+  PoC.net.mac.Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/mac/mac_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.net.mac.RX_DestMAC_Switch
+      - PoC.net.mac.TX_SrcMAC_Prepender
+      - PoC.net.mac.TX_DestMAC_Prepender
+      - PoC.net.mac.RX_SrcMAC_Filter
+      - PoC.net.mac.RX_Type_Switch
+      - PoC.net.mac.TX_Type_Prepender
+
+  PoC.net.udp.FrameLoopback:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/udp/udp_FrameLoopback.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.FIFO
+
+  PoC.net.udp.RX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/udp/udp_RX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.udp.TX:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/udp/udp_TX.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+
+  PoC.net.udp.Wrapper:
+    kind: VHDLSourceFile
+    sources:
+      - file: src/net/udp/udp_Wrapper.vhdl
+    dependsOn:
+      - PoC.common.config
+      - PoC.common.utils
+      - PoC.common.vectors
+      - PoC.net.pkg
+      - PoC.bus.stream.Mux
+      - PoC.net.FrameChecksum
+      - PoC.net.udp.TX
+      - PoC.net.udp.RX
+      - PoC.bus.stream.DeMux
+
   PoC.sim.VCDParser:
     kind: VHDLSourceFile
     sources:
@@ -2421,6 +2226,13 @@ dependencies:
     dependsOn:
       - PoC.common.utils
       - PoC.common.strings
+
+  PoC.arith.TRNG.xdc:
+    kind: XDCConstraintFile
+    sources:
+      - file: ucf/arith/arith_TRNG.xdc
+        attributes:
+          SCOPED_TO_REF: arith_TRNG
 
   PoC.fifo.ic_got.xdc:
     kind: XDCConstraintFile
