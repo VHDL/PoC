@@ -246,7 +246,7 @@ git merge
 The installation can be checked by running PoC's regression from a build directory, e.g. `temp`:
 
 ```bash
-cd PoCRoot/temp
+cd <PoCRoot>/temp
 nvc --do ../regression.tcl     # NVC
 tclsh ../regression.tcl        # GHDL
 ```
