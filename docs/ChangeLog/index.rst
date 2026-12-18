@@ -5,10 +5,10 @@ Change Log
 
 .. toctree::
 
-   2026/index
-   2025/index
-   2018/index
-   2017/index
-   2016/index
-   2015/index
-   2014/index
+   2026
+   2025
+   2018
+   2017
+   2016
+   2015
+   2014
