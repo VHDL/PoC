@@ -1,9 +1,9 @@
 .. _CHANGE:v3.1.0:
 
-New in v3.1.0 (upcoming)
+New in v3.1.0 (18.12.2026)
 ================================================================================================================================================================
 
-Changes already merged into the ``plc2/release`` branch since :ref:`v3.0.0 <CHANGE:v3.0.0>`.
+Changes since :ref:`v3.0.0 <CHANGE:v3.0.0>`.
 
 * VHDL Common Packages
 
@@ -51,7 +51,10 @@ Changes already merged into the ``plc2/release`` branch since :ref:`v3.0.0 <CHAN
   * New Vivado scripting in ``tools/Vivado``: ``poc_vivado.tcl``, ``Vivado_init.tcl.template``, dependency
     descriptions (``dependency_Vivado.yml``, ``dependency.overrides.yml``), ``postWriteBitstream_ExportXSA.tcl``;
     updated ``preSynth_GitVersionRegister_Vivado.tcl``.
-  * New ``tools/graphml2yml.py`` converter.
+  * New ``tools/graphml2yml.py`` converter; it accepts GraphML node IDs as bare file names or as paths relative to
+    the PoC root.
+  * ``dependency_Vivado.yml`` is generated from the current compile order; every entry names a file of the
+    repository.
   * Simulator exit uses ``$tcl_interactive``.
 
 * Continuous Integration
@@ -72,39 +75,3 @@ Changes already merged into the ``plc2/release`` branch since :ref:`v3.0.0 <CHAN
   * ``sphinx_reports`` replaced by ``pyTooling.Sphinx``; updated Python requirements.
   * Fixes based on GitHub issue `#49 <https://github.com/VHDL/PoC/issues/49>`__.
   * This change log was extended with pages for v1.1.1 to v3.1.0 and the previously empty pages for v0.6.0 to v0.21.0.
-
-Unreleased on ``plc2/master``
------------------------------
-
-The following features exist on the development branch ``plc2/master``, but are not yet part of ``plc2/release``
-(file comparison of both branch heads as of 17.12.2026). They are candidates for a future release.
-
-* New AXI4 IP cores: ``axi4_Address_Data_Aligner``, ``axi4_Address_Translate``, ``axi4_Address_Translate_n_Filter``,
-  ``axi4_Data_Swapper``, ``axi4_ErrorFilter``, ``axi4_Packet_FIFO``.
-* New AXI4-Lite IP cores: ``axi4lite_AddressMask``, ``axi4lite_AddressTruncate``, ``axi4lite_Configurator``,
-  ``axi4lite_ErrorFilter``, ``axi4lite_Interrupt_Controller``, ``axi4lite_Reader``, ``axi4lite_Writer``,
-  ``axi4lite_Register_split``, ``axi4lite_SimpleInterface``.
-* New AXI4-Stream IP cores: ``axi4stream_Buffer_no_backpressure``, ``axi4stream_Crossbar``,
-  ``axi4stream_DataExtractor``, ``axi4stream_Delay``, ``axi4stream_FieldReplacer``, ``axi4stream_Frame_Buffer``,
-  ``axi4stream_Gearbox``, ``axi4stream_PRBSGenerator``, ``axi4stream_PatternFinder``, ``axi4stream_Realign``,
-  ``axi4stream_Splitter``.
-* New PoC.Stream IP cores: ``stream_Delay``, ``stream_FIFO_tempput``, ``stream_Frame_checker``,
-  ``stream_PacketGenerator``, ``stream_Padder``, ``stream_Prepender``, ``stream_Presplitter``, ``stream_Stage``,
-  ``stream_Stage_vector``, ``stream_Statistics``, "fast" stream cutter/appender/splitters and adapters, package
-  ``stream_utils``.
-* Ethernet: ``eth_GEMAC_GMII``, ``eth_GEMAC_RX``, ``eth_GEMAC_TX``, ``eth_PHYController``,
-  ``eth_PHYController_Marvell_88E1111``, ``eth_Wrapper``, Xilinx RS layers (GMII/RGMII/SGMII for Series-7 and
-  UltraScale+), ``eth_Wrapper_Series7``; ``mdio_Controller``, ``mdio_IIC_Adapter`` (``src/net/mdio``);
-  ``stack_UDPv4``; ``net_FrameLoopback``; updates to the ARP, ICMPv4, IPv4, IPv6, MAC and UDP IP cores.
-* I/O: IIC controllers (``iic_BusController``, ``iic_Controller``, ``iic_Controller_SFF8431``,
-  ``iic_IICSwitch_PCA9548A``, ``iic_IOB_Pad``, ``iic_Passthrough``, ``iic_RawMux``, ``iic_RawDemux``), SPI
-  (``spi`` package, ``spi_Master``, ``spi_Slave``), ``fan_TachoCalculator``, packages ``jtag`` and ``led``.
-* Miscellaneous: ``arith_accumulator``, ``comm_crc_parallel``, ``fifo_StageFar``, ``fifo_cc_got_commit``,
-  ``fifo_cc_got_tempput_pipelined``, ``filter_PatternFinder``, ``misc_ConditionCounter``, ``misc_Data_Swapper``,
-  ``stat`` package with ``stat_Histogram_auto_boundary``, ``stat_Histogram_man_boundary``, ``stat_MinMaxCounter``,
-  ``sync_Resets``, ``clknet_ClockNetwork_KC705``, ``xil_Trans_config``.
-* New testbenches: AXI4-Lite interrupt controller and simple interface, AXI4-Stream ``Delay``, ``Realign`` and
-  ``Splitter``, PoC.Stream prepender/presplitter, fan tacho calculator, SPI slave, gearbox (``*_cc``) and
-  statistics (``Average``, ``Maximum``, ``Minimum``).
-* New constraints: Digilent Arty A7 (``ucf/ArtyA7``), KC705 Ethernet PHY (GMII, RGMII, SGMII), HiTech Global
-  HTG-Z920 (incl. FMC PCIe and 2x QSFP28 cards).

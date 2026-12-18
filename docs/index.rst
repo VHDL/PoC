@@ -59,7 +59,7 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
    .. rubric:: News
 
-.. attention:: v3.1.0 (in preparation on branch ``plc2/release``)
+.. note:: v3.1.0
 
    .. rubric:: New
 
@@ -75,6 +75,8 @@ shipped with a Python based infrastructure to offer a command line based fronten
    * The DNA bit width is part of the device description (``THIS_DEVICE.DNA_BITS``).
    * Documentation: block diagrams and pages for the AXI4 components, waveforms, completed glossary, extended
      :ref:`change log <CHANGE:v3.1.0>`.
+
+   See :ref:`CHANGE:v3.1.0` for details.
 
 .. note:: v3.0.0
 
