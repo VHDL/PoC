@@ -59,7 +59,7 @@ shipped with a Python based infrastructure to offer a command line based fronten
 
    .. rubric:: News
 
-.. note:: v3.1.0
+.. attention:: v3.1.0
 
    .. rubric:: New
 
