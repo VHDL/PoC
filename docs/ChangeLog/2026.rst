@@ -1,0 +1,380 @@
+.. _CHANGE/2026:
+
+2026
+####
+
+.. contents:: Content of this page
+   :local:
+
+
+.. _CHANGE:v3.1.1:
+
+New in v3.1.1 (19.12.2026)
+**************************
+
+* Continuous Integration
+
+  * GitHub Actions: the release page of a tag shows the release pull-request's text below its title; it is marked as
+    pre-release only for a pre-release tag. The v3.1.0 page had only its title and was marked as pre-release.
+
+* Documentation
+
+  * The landing page and the :ref:`v3.1.0 <CHANGE:v3.1.0>` change log page announced v3.1.0 as upcoming and listed
+    candidates of the ``plc2/master`` branch; the page has the release date of v3.1.0 now.
+
+
+.. _CHANGE:v3.1.0:
+
+New in v3.1.0 (18.12.2026)
+**************************
+
+Changes since :ref:`v3.0.0 <CHANGE:v3.0.0>`.
+
+* VHDL Common Packages
+
+  * ``PoC.config``: the DNA bit width moved from ``PoC.xil`` (``get_DNABITS``) to the device description
+    (``DNA_BITS``, ``THIS_DEVICE.DNA_BITS``) with support for more device families; uses ``normalizePath`` from
+    ``PoC.strings`` instead of an internal copy.
+  * ``PoC.xil``: new helper functions for UltraScale+ system monitors (``SYSMONE4``).
+  * Updated ``PoC.strings``, ``PoC.physical``, ``PoC.vectors``, ``PoC.arith``, ``PoC.net``, and the
+    :ref:`PKG/stream` and :ref:`PKG/axi4stream` packages.
+
+* New Entities
+
+  * ``axi4stream_To_Stream`` and ``stream_To_AXI4Stream`` - adapters between AXI4-Stream and the (deprecated)
+    PoC.Stream protocol.
+  * ``misc_ClockBuffer`` and ``xil_ClockBuffer`` - clock buffer with clock enable (generic and Xilinx specific).
+
+* Updated Entities
+
+  * :ref:`xil_SystemMonitor <IP/xil_SystemMonitor>`: cleaned up; supports Series-7, UltraScale and UltraScale+
+    devices; configurable temperature thresholds and alarm modes; new ``ADC_Data`` output.
+  * ``xil_DNAPort``: uses ``THIS_DEVICE.DNA_BITS``.
+  * ``axi4_DeMux``: removed a latch; address bits are truncated after masking.
+  * :ref:`gearbox_Down_dc <IP/gearbox_Down_dc>`, :ref:`gearbox_Up_dc <IP/gearbox_Up_dc>`: fixed naming.
+  * :ref:`stream_DeMux <IP/stream_DeMux>`, :ref:`fifo_ic_got <IP/fifo_ic_got>`, :ref:`sync_Bits <IP/sync_Bits>`,
+    ``sim_VCDParser``: minor fixes.
+
+* New Testbenches
+
+  * OSVVM based testbenches (``RunAllTests.pro`` per testbench) for the common packages ``config``, ``physical`` and
+    ``strings`` (``tb/common/*-pkg``), for :ref:`dstruct_DoubleEndedQueue <IP/dstruct_DoubleEndedQueue>`,
+    :ref:`dstruct_Stack <IP/dstruct_Stack>`, :ref:`fifo_cc_got <IP/fifo_cc_got>`,
+    :ref:`fifo_cc_got_tempput <IP/fifo_cc_got_tempput>`, :ref:`fifo_ic_assembly <IP/fifo_ic_assembly>`,
+    :ref:`fifo_ic_got <IP/fifo_ic_got>`, ``misc_StrobeStretcher`` and :ref:`misc_bit_lz <IP/misc_bit_lz>`.
+
+* Removed Testbenches
+
+  * Old-style testbenches replaced by the ones above (``config_tb``, ``physical_tb``, ``strings_tb``,
+    ``dstruct_*_tb``, ``fifo_*_tb``, ``misc_bit_lz_tb``).
+  * :ref:`axi4lite_Register <IP/axi4lite_Register>`: removed test case ``TC_RandomReadWrite``.
+
+* Shipped Tool and Helper Scripts
+
+  * ``tools/poc.tcl``: ``poc.tcl`` and ``poc_core.tcl`` merged into a single entry point for synthesis and simulation;
+    checks whether local/project configuration files are really present on disk.
+  * New Vivado scripting in ``tools/Vivado``: ``poc_vivado.tcl``, ``Vivado_init.tcl.template``, dependency
+    descriptions (``dependency_Vivado.yml``, ``dependency.overrides.yml``), ``postWriteBitstream_ExportXSA.tcl``;
+    updated ``preSynth_GitVersionRegister_Vivado.tcl``.
+  * New ``tools/graphml2yml.py`` converter; it accepts GraphML node IDs as bare file names or as paths relative to
+    the PoC root.
+  * ``dependency_Vivado.yml`` is generated from the current compile order; every entry names a file of the
+    repository.
+  * Simulator exit uses ``$tcl_interactive``.
+
+* Continuous Integration
+
+  * GitLab-CI: updated pipeline and pages job; MiKTeX job uses LuaLaTeX (``exec-LaTeX.sh --lualatex``); cairo and
+    libxcb installed for the Sphinx jobs.
+
+* Documentation
+
+  * Block diagrams for the new AXI4 components (``axi4.drawio``); new pages for the ``axi4`` and ``axi4stream``
+    packages, :ref:`axi4stream_DeMux <IP/axi4stream_DeMux>`, :ref:`axi4stream_Mux <IP/axi4stream_Mux>`,
+    :ref:`axi4stream_Stage <IP/axi4stream_Stage>`, :ref:`axi4stream_FIFO_TempGot <IP/axi4stream_FIFO_TempGot>`,
+    :ref:`axi4stream_FIFO_TempPut <IP/axi4stream_FIFO_TempPut>` and the ``dstruct`` package.
+  * Waveforms rendered with ``sphinxcontrib.wavedrom`` / wavedrompy; ``code-block`` directives instead of literal
+    blocks; fixed toctrees, broken references and includes; documentation pages renamed to the v3.0.0 entity names.
+  * Removed pages of the old ``PoC.py`` tooling (command reference, file formats, database, hook files) and of the
+    removed ``PoC.sim`` packages.
+  * ``sphinx_reports`` replaced by ``pyTooling.Sphinx``; updated Python requirements.
+  * Fixes based on GitHub issue `#49 <https://github.com/VHDL/PoC/issues/49>`__.
+  * This change log was extended with pages for v1.1.1 to v3.1.0 and the previously empty pages for v0.6.0 to v0.21.0.
+
+
+.. _CHANGE:v3.0.0:
+
+New in v3.0.0 (29.06.2026)
+**************************
+
+This major release renames most IP cores and files to a uniform naming scheme (``<namespace>_<Name>`` in PascalCase,
+e.g. ``arith_addw`` → ``arith_Adder_Wide``), restructures the AXI4 directories and adds AXI4 and AXI4-Lite
+multiplexers and demultiplexers. User code instantiating renamed entities must be updated.
+
+* VHDL Common Packages
+
+  * The configuration templates were renamed: ``my_config.vhdl.template`` (package ``my_config``) →
+    ``project_configuration.vhdl.template`` (package ``project_configuration``) and ``my_project.vhdl.template``
+    (package ``my_project``) → ``local_configuration.vhdl.template`` (package ``local_configuration``).
+  * AXI4 packages renamed and moved: ``AXI4_Common`` → ``axi4_Common``, ``AXI4_Full`` → ``axi4_Full``,
+    ``AXI4_OSVVM`` → ``axi4_OSVVM``, ``AXI4Lite`` → ``axi4lite`` (``src/bus/axi4lite``), ``AXI4Lite_OSVVM`` →
+    ``axi4lite_OSVVM``, ``AXI4Stream`` → ``axi4stream`` (``src/bus/axi4stream``).
+  * Removed package ``PoC.debug``.
+
+* New Entities
+
+  * :ref:`NS/axi4` namespace: ``axi4_Mux``, ``axi4_DeMux``, ``axi4_Sink``.
+  * :ref:`NS/axi4lite` namespace: ``axi4lite_DeMux``.
+  * :ref:`NS/axi4stream` namespace: ``axi4stream_Pause``, ``axi4stream_Termination_Receiver``,
+    ``axi4stream_Termination_Transmitter``.
+  * ``dstruct_OutOfOrderBuffer`` - out-of-order buffer.
+
+* Updated Entities
+
+  * Renamed AXI4 entities and moved them to ``src/bus/axi4``, ``src/bus/axi4lite`` and ``src/bus/axi4stream``:
+
+    * ``AXI4_to_AXI4Lite`` → :ref:`axi4_AXI4Lite_Converter <IP/axi4_AXI4Lite_Converter>`
+    * ``AXI4_FIFO`` / ``AXI4_FIFO_cdc`` → :ref:`axi4_FIFO <IP/axi4_FIFO>` / :ref:`axi4_FIFO_CDC <IP/axi4_FIFO_CDC>`
+    * ``AXI4_Termination_Manager`` / ``AXI4_Termination_Subordinate`` → ``axi4_Termination_Manager`` /
+      ``axi4_Termination_Subordinate``
+    * ``AXI4Lite_*`` → ``axi4lite_*`` (:ref:`axi4lite_FIFO <IP/axi4lite_FIFO>`,
+      :ref:`axi4lite_FIFO_CDC <IP/axi4lite_FIFO_CDC>`, :ref:`axi4lite_GitVersionRegister <IP/axi4lite_GitVersionRegister>`,
+      :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>`,
+      :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>`, :ref:`axi4lite_Register <IP/axi4lite_Register>`,
+      ``axi4lite_Termination_Manager``, ``axi4lite_Termination_Subordinate``, :ref:`axi4lite_UART <IP/axi4lite_UART>`)
+    * ``AXI4Stream_*`` → ``axi4stream_*`` (:ref:`axi4stream_DeMux <IP/axi4stream_DeMux>`,
+      :ref:`axi4stream_FIFO <IP/axi4stream_FIFO>`, :ref:`axi4stream_FIFO_CDC <IP/axi4stream_FIFO_CDC>`,
+      :ref:`axi4stream_FIFO_TempGot <IP/axi4stream_FIFO_TempGot>`,
+      :ref:`axi4stream_FIFO_TempPut <IP/axi4stream_FIFO_TempPut>`, :ref:`axi4stream_Mux <IP/axi4stream_Mux>`,
+      :ref:`axi4stream_Stage <IP/axi4stream_Stage>`)
+    * ``DRP_AXI4Lite_Bridge`` → ``drp_AXI4Lite_Bridge``
+
+  * Renamed entities in other namespaces:
+
+    * ``arith_addw`` → :ref:`IP/arith_Adder_Wide`, ``arith_carrychain_inc`` → :ref:`IP/arith_CarryChain_inc`,
+      ``arith_convert_bin2bcd`` → :ref:`IP/arith_Convert_Binary2BCD`, ``arith_counter_bcd`` → :ref:`IP/arith_Counter_BCD`,
+      ``arith_counter_free`` → :ref:`IP/arith_Counter_Free`, ``arith_counter_gray`` → :ref:`IP/arith_Counter_Gray`,
+      ``arith_counter_ring`` → :ref:`IP/arith_Counter_Ring`, ``arith_div`` → :ref:`IP/arith_Divider`,
+      ``arith_firstone`` → :ref:`IP/arith_FirstOne`, ``arith_prng`` → :ref:`IP/arith_PRNG`,
+      ``arith_prefix_and`` → :ref:`IP/arith_Prefix_And`, ``arith_prefix_or`` → :ref:`IP/arith_Prefix_Or`,
+      ``arith_same`` → :ref:`IP/arith_Same`, ``arith_scaler`` → :ref:`IP/arith_Scaler`,
+      ``arith_shifter_barrel`` → :ref:`IP/arith_Shifter_Barrel`, ``arith_sqrt`` → :ref:`IP/arith_SquareRoot`,
+      ``arith_trng`` → ``arith_TRNG`` (and the Xilinx specific ``*_xilinx`` → ``*_Xilinx`` variants)
+    * ``cache_cpu`` → :ref:`IP/cache_CPU`, ``cache_mem`` → :ref:`IP/cache_Memory`, ``cache_par`` → :ref:`IP/cache_Parallel`,
+      ``cache_par2`` → :ref:`IP/cache_Parallel2`, ``cache_replacement_policy`` → :ref:`IP/cache_ReplacementPolicy`,
+      ``cache_tagunit_par`` → :ref:`IP/cache_TagUnit_Parallel`, ``cache_tagunit_seq`` → :ref:`IP/cache_TagUnit_Sequential`
+    * ``comm_crc`` → :ref:`IP/comm_CRC`, ``comm_scramble`` → :ref:`IP/comm_Scramble`,
+      ``remote_terminal_control`` → :ref:`IP/remote_TerminalControl`
+    * ``dstruct_deque`` → :ref:`IP/dstruct_DoubleEndedQueue`, ``dstruct_stack`` → :ref:`IP/dstruct_Stack`
+    * ``fifo_shift`` → :ref:`IP/fifo_Shift`, ``fifo_stage`` → :ref:`IP/fifo_Stage`
+    * ``ddrio_in`` / ``ddrio_inout`` / ``ddrio_out`` → :ref:`IP/ddrio_In` / :ref:`IP/ddrio_InOut` / :ref:`IP/ddrio_Out`
+      (incl. ``_Altera`` and ``_Xilinx`` variants)
+    * ``uart_bclk`` → :ref:`IP/uart_BitClock`, ``uart_fifo`` → :ref:`IP/uart_FIFO`, ``uart_ft245`` → :ref:`IP/uart_FT245`,
+      ``uart_rx`` → :ref:`IP/uart_RX`, ``uart_tx`` → :ref:`IP/uart_TX`
+    * ``list_expire`` → ``list_Expire``
+    * ``ocram_sp`` → :ref:`IP/ocram_SinglePort`, ``ocram_sdp`` → :ref:`IP/ocram_SimpleDualPort`,
+      ``ocram_sdp_optimized`` → ``ocram_SimpleDualPort_Optimized``, ``ocram_sdp_wf`` → :ref:`IP/ocram_SimpleDualPort_WriteFirst`,
+      ``ocram_esdp`` → :ref:`IP/ocram_EnhancedSimpleDualPort`, ``ocram_tdp`` → :ref:`IP/ocram_TrueDualPort`,
+      ``ocram_tdp_wf`` → :ref:`IP/ocram_TrueDualPort_WriteFirst`, ``ocram_tdp_sim`` → :ref:`IP/ocram_TrueDualPort_Simulation`,
+      ``ocrom_sp`` → :ref:`IP/ocrom_SinglePort`, ``ocrom_dp`` → :ref:`IP/ocrom_DualPort`
+    * ``filter_and`` / ``filter_or`` / ``filter_mean`` → :ref:`IP/filter_And` / :ref:`IP/filter_Or` / :ref:`IP/filter_Mean`
+    * ``gearbox_down_cc`` / ``gearbox_down_dc`` / ``gearbox_up_cc`` / ``gearbox_up_dc`` → :ref:`IP/gearbox_Down_cc` /
+      :ref:`IP/gearbox_Down_dc` / :ref:`IP/gearbox_Up_cc` / :ref:`IP/gearbox_Up_dc`
+    * ``sort_lru_cache`` → :ref:`IP/sort_LeastRecentlyUsed_Cache`, ``sort_lru_list`` → :ref:`IP/sort_LeastRecentlyUsed_List`
+    * ``reconfig_icap_fsm`` → :ref:`IP/reconfig_ICAP_FSM`, ``reconfig_icap_wrapper`` → :ref:`IP/reconfig_ICAP_Wrapper`
+
+  * Code cleanup: whitespace fixes (trailing whitespace, removed EMACS/vim/Kate setting lines), fixed findings and
+    warnings reported by Sigasi, removed inner generate labels, VHDL-2008 compliant RAM signals, unified
+    ``FILL_STATE``/``FULL_STATE``/``FSTATE`` naming.
+
+* New Testbenches
+
+  * OSVVM based testbenches for ``axi4_Mux`` and ``axi4_DeMux`` (simple read/write, delays, multiple IDs, random
+    delays), ``axi4lite_DeMux``, :ref:`axi4stream_Mux <IP/axi4stream_Mux>`, :ref:`axi4stream_DeMux <IP/axi4stream_DeMux>`,
+    :ref:`axi4stream_FIFO <IP/axi4stream_FIFO>` and :ref:`axi4stream_FIFO_CDC <IP/axi4stream_FIFO_CDC>` (randomized),
+    ``dstruct_OutOfOrderBuffer`` and ``utils.log2ceil`` (``tb/common/utils-pkg``).
+  * :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>`: new test case ``TC_InitMemory``.
+
+* Updated Testbenches
+
+  * Testbenches renamed and moved according to the new entity names (e.g. ``tb/arith/Adder_Wide``,
+    ``tb/bus/axi4lite/Register``, ``tb/bus/axi4lite/UART``, ``tb/bus/axi4lite/HighResolutionClock``).
+  * Board configurations for testbenches renamed from ``my_config_<Board>`` to ``project_configuration_<Board>``;
+    configurations for outdated boards (Atlys, DE0, DE4, DE5, ML505, ML506, ML605, S2GXAV, S3ESK500,
+    S3SK1000, XUPV5) removed.
+  * Removed ``sim_ClockGenerator_tb`` and ``sim_Waveform_tb``.
+  * The local configuration file is written automatically on the initial regression run.
+
+* Updated Constraints
+
+  * ``arith_trng.xdc`` → ``arith_TRNG.xdc``; updated ``fifo_ic_got`` constraints for the new generate statements.
+
+* Shipped Tool and Helper Scripts
+
+  * OSVVM build scripts renamed from ``<namespace>.pro`` to ``build.pro`` in every directory; new top-level
+    ``PoC.pro``; ``tools/OSVVM/poc.tcl`` moved to ``tools/poc.tcl``.
+  * Vivado scripts moved to ``tools/Vivado``: ``preSynth_GitVersionRegister_Vivado.tcl`` and new
+    ``postWriteBitstream_ExportXSA.tcl.template``.
+  * Removed the old Python infrastructure: ``py/``, ``.pyIPCMI``, ``poc.sh``, ``poc.ps1``, ``sim/`` and ``tcl/``
+    directories.
+  * Removed Git helper scripts in ``tools/git`` (hooks, filters, ``build_md.py``) and the old ``tools/GitLab-CI``
+    scripts.
+  * Replaced all VLSI-EDA URLs with ``github.com/VHDL/PoC``.
+
+* Continuous Integration
+
+  * Improved GitLab-CI and GitHub Actions pipelines; bumped GitHub Action dependencies.
+  * ``axi4lite_OCRAM_Adapter`` testbench disabled for GHDL (LLVM backend cannot handle external names).
+
+* Documentation
+
+  * Documentation pages renamed according to the new entity names.
+  * Fixed the LuaLaTeX documentation flow (updated Unicode font).
+
+.. note::
+
+   Items announced for v3.0.0 on the landing page that are not contained in this release: renaming branch ``master``
+   to ``main`` (not visible in the repository) and the reworked memory layout plus Linux driver for the Git version
+   register.
+
+
+.. _CHANGE:v2.3.0:
+
+New in v2.3.0 (14.05.2026)
+**************************
+
+* VHDL Common Packages
+
+  * New package ``PoC.drp`` (``src/bus/drp/drp.pkg.vhdl``) for the Xilinx Dynamic Reconfiguration Port (DRP).
+  * New package ``PoC.clock`` (``src/misc/clock/clock.pkg.vhdl``).
+  * ``PoC.uart``: new types ``T_UART_PARITY_MODE`` and ``T_UART_PARITY_ERROR_HANDLING``.
+  * ``mem_GitVersionRegister``: function to read a memory file directly into a record constant.
+
+* New Entities
+
+  * New AXI4-Lite devices:
+
+    * :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>` - AXI4-Lite to on-chip RAM (block RAM) adapter.
+    * ``DRP_AXI4Lite_Bridge`` - AXI4-Lite to Xilinx DRP bridge.
+    * :ref:`axi4lite_UART <IP/axi4lite_UART>` - UART with AXI4-Lite register interface (parity, flow control, FIFOs).
+    * :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>` - high resolution clock (date/time with
+      nanoseconds) with AXI4-Lite interface.
+
+  * Clock IP cores in ``src/misc/clock``: ``clock_Counter``, ``clock_HighResolution``, ``clock_Timer``.
+
+* Updated Entities
+
+  * :ref:`AXI4Lite_GitVersionRegister <IP/axi4lite_GitVersionRegister>`: new output port with the register content
+    as records.
+  * :ref:`uart_rx <IP/uart_RX>`, :ref:`uart_tx <IP/uart_TX>`, :ref:`uart_fifo <IP/uart_FIFO>`: parity support
+    (``PARITY``, ``PARITY_ERROR_HANDLING``, ``PARITY_ERROR_IDENTIFIER``, ``parity_error`` output) and flow control.
+  * :ref:`io_PulseWidthModulation <IP/io_PulseWidthModulation>`: ``PWMIn`` is now ``unsigned``; fixed counter
+    overflow conditions.
+  * :ref:`io_FanControl <IP/io_FanControl>`, :ref:`lut_Sine <IP/lut_Sine>`,
+    :ref:`fifo_cc_got_tempput <IP/fifo_cc_got_tempput>`, :ref:`AXI4_to_AXI4Lite <IP/axi4_AXI4Lite_Converter>`,
+    ``arith_trng``: fixes and cleanups.
+  * Use ``to_string`` from PoC explicitly to fix GHDL simulations.
+
+* New Testbenches
+
+  * OSVVM based testbenches for :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>` (simple and asynchronous
+    read/write), :ref:`axi4lite_UART <IP/axi4lite_UART>` (receive, receive burst, receive with parity, transmit
+    burst, software flow control), :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>`
+    (correction, load times) and ``clock_HighResolution``.
+
+* Updated Testbenches
+
+  * :ref:`AXI4Lite_Register <IP/axi4lite_Register>`: renamed test case to ``AXI4Lite_Register_Initial``.
+
+* Shipped Tool and Helper Scripts
+
+  * New OSVVM helper script ``tools/OSVVM/poc.tcl``; updated ``regression.tcl`` and ``*.pro`` files (fixed file
+    naming, new ``spi.pro``).
+  * Added a Sigasi project definition (``.sigasi/project.sigasi``); added missing sources to the TerosHDL project
+    file.
+  * Removed the ``xst`` directory (Xilinx ISE XST option and filter files, MIG rules).
+
+* Continuous Integration
+
+  * Reworked ``Simulate.yml``; workflow dispatch allowed.
+  * GitLab-CI: stageless pipeline, merged JUnit reports, Sphinx and MiKTeX (PDF) jobs, GitLab pages for NVC results.
+
+* Documentation
+
+  * New pages for :ref:`axi4lite_HighResolutionClock <IP/axi4lite_HighResolutionClock>`,
+    :ref:`axi4lite_OCRAM_Adapter <IP/axi4lite_OCRAM_Adapter>` and :ref:`axi4lite_UART <IP/axi4lite_UART>`.
+  * Fixed documentation generation; removed the ``PoC.sim`` README.
+
+
+.. _CHANGE:v2.2.0:
+
+New in v2.2.0 (16.02.2026)
+**************************
+
+Documentation updates and more OSVVM-based testcases.
+
+* Updated Entities
+
+  * The ``PoC.bus.stream`` namespace (:ref:`NS/stream`) is marked as deprecated; use the AXI4-Stream IP cores in
+    :ref:`NS/axi4stream` instead.
+  * ``AXI4_Termination_Subordinate``, ``AXI4Lite_Termination_Subordinate``,
+    :ref:`AXI4_to_AXI4Lite <IP/axi4_AXI4Lite_Converter>`: removed NVC 1.15 workarounds for ``others`` on
+    unconstrained record ports.
+
+* New Testbenches
+
+  * OSVVM based testbenches (test harness, test controller and ``Simple`` test case, some with ``Exhaustive`` test
+    cases) for the :ref:`NS/arith` namespace:
+
+    * :ref:`arith_addw <IP/arith_Adder_Wide>`
+    * :ref:`arith_carrychain_inc <IP/arith_CarryChain_inc>`
+    * ``arith_cca``
+    * :ref:`arith_convert_bin2bcd <IP/arith_Convert_Binary2BCD>`
+    * :ref:`arith_counter_bcd <IP/arith_Counter_BCD>`
+    * :ref:`arith_counter_free <IP/arith_Counter_Free>`
+    * :ref:`arith_counter_gray <IP/arith_Counter_Gray>`
+    * :ref:`arith_counter_ring <IP/arith_Counter_Ring>`
+    * :ref:`arith_div <IP/arith_Divider>`
+    * :ref:`arith_firstone <IP/arith_FirstOne>`
+    * :ref:`arith_prefix_and <IP/arith_Prefix_And>` (incl. exhaustive test)
+    * :ref:`arith_prefix_or <IP/arith_Prefix_Or>` (incl. exhaustive test)
+    * :ref:`arith_same <IP/arith_Same>`
+    * :ref:`arith_scaler <IP/arith_Scaler>`
+    * :ref:`arith_shifter_barrel <IP/arith_Shifter_Barrel>`
+    * :ref:`arith_sqrt <IP/arith_SquareRoot>`
+    * ``arith_trng``
+
+  * OSVVM based testbenches for the :ref:`NS/sync` namespace: :ref:`sync_Bits <IP/sync_Bits>`,
+    :ref:`sync_Command <IP/sync_Command>`, :ref:`sync_Reset <IP/sync_Reset>`, :ref:`sync_Strobe <IP/sync_Strobe>`,
+    :ref:`sync_Vector <IP/sync_Vector>`.
+
+* Removed Testbenches
+
+  * Old-style testbenches replaced by the OSVVM testbenches above: ``arith_addw_tb``, ``arith_convert_bin2bcd_tb``,
+    ``arith_counter_bcd_tb``, ``arith_div_tb``, ``arith_firstone_tb``, ``arith_prefix_and_tb``,
+    ``arith_prefix_or_tb``, ``arith_prng_tb`` (incl. ISim variant), ``arith_scaler_tb``, ``sync_Bits_tb``,
+    ``sync_Command_tb``, ``sync_Reset_tb``, ``sync_Strobe_tb``, ``sync_Vector_tb``.
+
+* Shipped Tool and Helper Scripts
+
+  * Removed the ``netlist`` directory (was used by Xilinx ISE).
+  * Ignore Sigasi generated files.
+
+* Continuous Integration
+
+  * Updated ``actions/checkout`` to v6; improved the simulation workflow.
+
+* Documentation
+
+  * New documentation pages for the AXI4 IP cores: :ref:`AXI4_FIFO <IP/axi4_FIFO>`,
+    :ref:`AXI4_FIFO_cdc <IP/axi4_FIFO_CDC>`, :ref:`AXI4_to_AXI4Lite <IP/axi4_AXI4Lite_Converter>`,
+    :ref:`AXI4Lite_FIFO <IP/axi4lite_FIFO>`, :ref:`AXI4Lite_FIFO_cdc <IP/axi4lite_FIFO_CDC>`,
+    :ref:`AXI4Stream_FIFO <IP/axi4stream_FIFO>`, :ref:`AXI4Stream_FIFO_cdc <IP/axi4stream_FIFO_CDC>`, the AXI4-Lite
+    package (:ref:`PKG/axi4lite`) and the OSVVM helper packages.
+  * :ref:`axi4lite_Register <IP/axi4lite_Register>` documentation translated from Markdown to reST, with an improved
+    index and cross-references; same documentation style applied to
+    :ref:`axi4lite_GitVersionRegister <IP/axi4lite_GitVersionRegister>`.
+  * Documentation pages of :ref:`NS/sync` moved according to the new namespace.
+  * Removed Xilinx ISE related documentation (constraint pages for DE0, DE0nano, DE4, S3ESK, S3SK, Atlys, ML505,
+    ML506, XUPV5, ML605; ``xil_ChipScopeICON``, MIG and mem2mig adapter pages).
+  * New glossary, documentation license page, restructured navigation bar, fixed shields and updated landing page.
