@@ -7,12 +7,11 @@ The namespace `PoC` offers common packages.
  -  [`PoC.config`][config] - implements PoC's configuration mechanism.
  -  [`PoC.components`][components] - implements synthesizable functions
     that map to common gates and flip-flops.
- -  [`PoC.debug`][debug]
- -  [`PoC.fileio`][fileio]
  -  [`PoC.math`][math] - implements special mathematical functions.
  -  [`PoC.physical`][physical] - implements new physical types like frequency
     `FREQ`, baudrate and memory. Various type conversion functions are
     provided, too. 
+ -  [`PoC.ProtectedTypes`][protected] - implements protected types for shared variables (VHDL-2008).
  -  [`PoC.strings`][strings] - implements string operations on strings of fixed size.
  -  [`PoC.utils`][utils] - implements common helper functions
  -  [`PoC.vectors`][vectors] - declares multi-dimensional vector types and
@@ -23,8 +22,6 @@ The namespace `PoC` offers common packages.
 ```VHDL
 
 use work.config.all;
-use work.debug.all;
-use work.fileio.all;       -- If supported by the vendor tool
 use work.math.all;
 use work.physical.all;
 use work.strings.all;
@@ -46,10 +43,9 @@ use work.vectors.all;
 
  [config]:			config.vhdl
  [components]:	components.vhdl
- [debug]:				debug.vhdl
- [fileio]:			fileio.vhdl
  [math]:				math.vhdl
  [physical]:		physical.vhdl
+ [protected]:		protected.v08.vhdl
  [strings]:			strings.vhdl
  [utils]:				utils.vhdl
  [vectors]:			vectors.vhdl

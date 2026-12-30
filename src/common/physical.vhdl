@@ -59,8 +59,8 @@ use     work.strings.all;
 
 package physical is
 
-	-- At least up to version 2015.4, Vivados implementation of the type TIME is
-	-- broken. The internal representation has only 32 instead of 64-bit. And
+	-- From version 2012.4 up to version 2025.1, Vivado's implementation of the type
+	-- TIME is broken. The internal representation has only 32 instead of 64-bit. And
 	-- Vivado maps 1 us to 1 fs, 1 ms to 1 ps and so on (factor 10e9).
 	-- Thus, define a new type based to be used for PoC functions.
 	subtype T_TIME is real range real'low to real'high;
