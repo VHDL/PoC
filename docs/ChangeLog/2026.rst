@@ -7,6 +7,25 @@
    :local:
 
 
+.. _CHANGE:v3.1.2:
+
+New in v3.1.2 (unreleased)
+**************************
+
+* VHDL Common Packages
+
+  * ``PoC.utils``, ``PoC.vectors``, ``PoC.config``: comments are written as reStructuredText, where the documentation
+    shows them. The hints for ``T_SLM`` are above the type.
+
+* Documentation
+
+  * The pages of the common packages show their types, constants and subprograms: :ref:`PKG/components`,
+    :ref:`PKG/config`, :ref:`PKG/math`, :ref:`PKG/physical`, :ref:`PKG/ProtectedTypes`, :ref:`PKG/strings`,
+    :ref:`PKG/utils` and :ref:`PKG/vectors`. They are read from the VHDL sources by VHDLDomain. The page of the context
+    :ref:`PoC.common <PKG/common>` draws the packages' dependencies.
+  * The page of the package ``fileio``, which was removed in v2.1.0, is removed.
+
+
 .. _CHANGE:v3.1.1:
 
 New in v3.1.1 (19.12.2026)

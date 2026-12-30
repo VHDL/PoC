@@ -616,7 +616,7 @@ package config is
 	function DEVICE_INFO(DeviceString : string := C_DEVICE_STRING_EMPTY)        return T_DEVICE_INFO;
 
 	-- Convert T_DEVICE to string representation as required by "altera_mf" library
-	-- ===========================================================================
+	-- =============================================================================
 	function getAlteraDeviceName (device : T_DEVICE) return string;
 
 	-- force FSM to predefined encoding in debug mode

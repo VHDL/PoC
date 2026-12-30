@@ -14,7 +14,10 @@ autoapi >= 2.0.1
 sphinx_design ~= 0.8.0
 sphinx-copybutton >= 0.5.2
 sphinx_autodoc_typehints ~= 3.17
-pyTooling.Sphinx[reports] ~= 1.2
+pyTooling.Sphinx[reports] ~= 1.4
+VHDLDomain ~= 0.4.0
+# Frontend reading the VHDL packages (wheels for Linux and Windows only; a nightly build until a release)
+pyGHDL ~= 6.1.0.202612280000.dev0 ; sys_platform == "linux" or sys_platform == "win32"
 #pyedaa.osvvm ~= 0.8
 
 sphinxcontrib-wavedrom ~= 3.0

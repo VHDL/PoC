@@ -38,7 +38,6 @@ use     work.strings.all;
 
 
 package vectors is
-	-- ==========================================================================
 	-- Type declarations
 	-- ==========================================================================
 	-- STD_LOGIC_VECTORs
@@ -142,20 +141,21 @@ package vectors is
 	subtype T_SLSV_512          is T_SLSV(open)(511 downto 0);
 
 	-- STD_LOGIC_MATRIXs
+	--
+	-- ATTENTION:
+	--   You MUST initialize your matrix signal with 'Z' to get correct simulation results (iSIM, vSIM, ghdl/gtkwave).
+	--
+	--   Example: ``signal myMatrix : T_SLM(3 downto 0, 7 downto 0) := (others => (others => 'Z'));``
+	--
+	-- USAGE NOTES:
+	--   * dimension 1 => rows, e.g. words
+	--   * dimension 2 => columns, e.g. bits/bytes in a word
 	type    T_SLM               is array(natural range <>, natural range <>) of std_logic;
 
 	-- STD_LOGIC_3D_MATRIXs
 	type    T_SLM_8             is array(natural range <>, natural range <>) of T_SLV_8;
 	type    T_SLM_32            is array(natural range <>, natural range <>) of T_SLV_32;
-	-- ATTENTION:
-	-- 1. you MUST initialize your matrix signal with 'Z' to get correct simulation results (iSIM, vSIM, ghdl/gtkwave)
-	--    Example: signal myMatrix  : T_SLM(3 downto 0, 7 downto 0)      := (others => (others => 'Z'));
-	--
-	-- USAGE NOTES:
-	--  dimension 1 => rows       - e.g. Words
-	--  dimension 2 => columns    - e.g. Bits/Bytes in a word
 
-	-- ==========================================================================
 	-- Function declarations
 	-- ==========================================================================
 	-- slicing boundary calculations
