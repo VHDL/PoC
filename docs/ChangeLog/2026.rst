@@ -7,22 +7,40 @@
    :local:
 
 
-.. _CHANGE:v3.1.2:
+.. _CHANGE:v3.2.0:
 
-New in v3.1.2 (unreleased)
+New in v3.2.0 (unreleased)
 **************************
+
+* Continuous Integration
+
+  * GitHub Actions: the package index is updated before ``tcllib`` is installed. With an outdated index, the
+    installation failed.
 
 * VHDL Common Packages
 
-  * ``PoC.utils``, ``PoC.vectors``, ``PoC.config``: comments are written as reStructuredText, where the documentation
-    shows them. The hints for ``T_SLM`` are above the type.
+  * Comments are written as reStructuredText, where the documentation shows them:
+
+    * ``PoC.config``
+    * ``PoC.physical``: the versions of Vivado with a broken type ``time`` are corrected.
+    * ``PoC.utils``
+    * ``PoC.vectors``: the hints how to use a matrix are above its type ``T_SLM``.
 
 * Documentation
 
-  * The pages of the common packages show their types, constants and subprograms: :ref:`PKG/components`,
-    :ref:`PKG/config`, :ref:`PKG/math`, :ref:`PKG/physical`, :ref:`PKG/ProtectedTypes`, :ref:`PKG/strings`,
-    :ref:`PKG/utils` and :ref:`PKG/vectors`. They are read from the VHDL sources by VHDLDomain. The page of the context
-    :ref:`PoC.common <PKG/common>` draws the packages' dependencies.
+  * The pages of the common packages show their types, constants and subprograms, read from the VHDL sources by
+    VHDLDomain:
+
+    * :ref:`PKG/components`
+    * :ref:`PKG/config`, with the two configuration packages of a project
+    * :ref:`PKG/math`
+    * :ref:`PKG/physical` (new page)
+    * :ref:`PKG/ProtectedTypes` (new page)
+    * :ref:`PKG/strings`
+    * :ref:`PKG/utils`
+    * :ref:`PKG/vectors`
+
+  * The page of the context :ref:`PoC.common <PKG/common>` draws the packages' dependencies.
   * The page of the package ``fileio``, which was removed in v2.1.0, is removed.
 
 

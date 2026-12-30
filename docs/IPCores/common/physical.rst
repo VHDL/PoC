@@ -32,7 +32,7 @@ Name      Meaning
 
 .. attention::
 
-   Vivado's type ``time`` was broken up to version 2015.4, so this package computes with the type
+   Vivado's type ``time`` was broken from 2012.4 up to version 2025.1, so this package computes with the type
    :vhdl:type:`T_TIME`, a real number of seconds.
 
 .. vhdl:current-library:: PoC

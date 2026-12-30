@@ -356,9 +356,17 @@ vhdl_designs = {
 		"directory": "../src/common",
 		"libraries": {
 			"PoC": [
-				"project_configuration.vhdl.template", "local_configuration.vhdl.template",
-				"utils.vhdl", "strings.vhdl", "config.vhdl", "protected.v08.vhdl", "math.vhdl", "vectors.vhdl", "physical.vhdl",
-				"components.vhdl", "common.vhdl"
+				"project_configuration.vhdl.template",
+				"local_configuration.vhdl.template",
+				"utils.vhdl",
+				"strings.vhdl",
+				"config.vhdl",
+				"protected.v08.vhdl",
+				"math.vhdl",
+				"vectors.vhdl",
+				"physical.vhdl",
+				"components.vhdl",
+				"common.vhdl",
 			],
 		},
 	},
