@@ -45,7 +45,8 @@ package utils is
 	-- Type declarations
 	-- ==========================================================================
 
-	--+ Vectors of primitive standard types +++++++++++++++++++++++++++++++++++++
+	-- Vectors of primitive standard types
+	-- --------------------------------------------------------------------------
 	type natural_vector  is array(natural range <>) of natural;
 	type positive_vector  is array(natural range <>) of positive;
 
@@ -72,13 +73,15 @@ package utils is
 	function remove_zero(vec : natural_vector) return natural_vector;
 	function remove_zero(vec : positive_vector) return natural_vector;
 
-	--+ Integer subranges sometimes useful for speeding up simulation ++++++++++
+	-- Integer subranges sometimes useful for speeding up simulation
+	-- --------------------------------------------------------------------------
 	subtype T_INT_8   is integer range -128 to 127;
 	subtype T_INT_16  is integer range -32768 to 32767;
 	subtype T_UINT_8  is integer range 0 to 255;
 	subtype T_UINT_16 is integer range 0 to 65535;
 
-	--+ Enums ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Enums
+	-- --------------------------------------------------------------------------
 	-- Intellectual Property (IP) type
 	type T_IPSTYLE is (IPSTYLE_UNKNOWN, IPSTYLE_HARD, IPSTYLE_SOFT);
 
@@ -129,11 +132,13 @@ package utils is
 	-- Function declarations
 	-- ==========================================================================
 
-	--+ Division ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Division
+	-- --------------------------------------------------------------------------
 	-- Calculates: ceil(a / b)
 	function div_ceil(a : natural; b : positive) return natural;
 
-	--+ Power +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Power
+	-- --------------------------------------------------------------------------
 	-- is input a power of 2?
 	function is_pow2(int : natural) return boolean;
 	-- round to next power of 2
@@ -141,7 +146,8 @@ package utils is
 	-- round to previous power of 2
 	function floor_pow2(int : natural) return natural;
 
-	--+ Logarithm ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Logarithm
+	-- --------------------------------------------------------------------------
 	-- Calculates: ceil(ld(arg))
 	function log2ceil(arg : positive) return natural;
 	-- Calculates: max(1, ceil(ld(arg)))
@@ -151,7 +157,8 @@ package utils is
 	-- Calculates: max(1, ceil(lg(arg)))
 	function log10ceilnz(arg : natural) return positive;
 
-	--+ if-then-else (ite) +++++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- if-then-else (ite)
+	-- --------------------------------------------------------------------------
 	function ite(cond : boolean; value1 : boolean; value2 : boolean) return boolean;
 	function ite(cond : boolean; value1 : integer; value2 : integer) return integer;
 	function ite(cond : boolean; value1 : real; value2 : real) return real;
@@ -167,8 +174,9 @@ package utils is
 	function inc_if(cond : boolean; value : integer; increment : integer := 1) return integer;
 	function dec_if(cond : boolean; value : integer; decrement : integer := 1) return integer;
 
-	--+ Max / Min / Sum ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	-- FIXME: replace *min, *max functions by VHDL-2008 minimum and maximum functions
+	-- Max / Min / Sum
+	-- --------------------------------------------------------------------------
+	-- FIXME: replace ``*min``, ``*max`` functions by VHDL-2008 minimum and maximum functions
 	function imin(arg1 : integer; arg2 : integer) return integer; -- Calculates: min(arg1, arg2) for integers
 	alias rmin is IEEE.math_real.realmin[real, real return real];
 
@@ -190,13 +198,15 @@ package utils is
 	function isum(vec : integer_vector) return integer;  -- Calculates: sum(vec) of integer vector
 	function rsum(vec : real_vector) return real;    -- Calculates: sum(vec) of real vector
 
-	--+ Find index in array +++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Find index in array
+	-- --------------------------------------------------------------------------
 	function indexof(vec : integer_vector;  comp : integer;  falseNum : integer := -1) return integer;
 	function indexof(vec : natural_vector;  comp : natural;  falseNum : integer := -1) return integer;
 	function indexof(vec : positive_vector;  comp : positive; falseNum : integer := -1) return integer;
 	function indexof(vec : real_vector; comp : real;     falseNum : integer := -1; epsilon : real := 1.0E-6) return integer;
 
-	--+ Conversions ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Conversions
+	-- --------------------------------------------------------------------------
 
 	-- to integer: to_int
 	function to_int(bool : boolean; zero : integer := 0; one : integer := 1) return integer;
@@ -225,7 +235,8 @@ package utils is
 	-- is_*
 	function is_sl(c : character) return boolean;
 
-	--+ Basic Vector Utilities +++++++++++++++++++++++++++++++++++++++++++++++++
+	-- Basic Vector Utilities
+	-- --------------------------------------------------------------------------
 
 	-- Aggregate functions
 	function slv_or  (vec : std_logic_vector) return std_logic;

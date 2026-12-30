@@ -126,7 +126,9 @@ jobs:
 
       - name: 🔧 Install tcllib (GHDL)
         if: inputs.simulator == 'ghdl'
-        run: sudo apt-get install -y --no-install-recommends tcllib
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tcllib
 
       - name: Setup GHDL - ${{ inputs.ghdl-backend }}
         uses: ghdl/setup-ghdl@v1
@@ -229,7 +231,9 @@ jobs:
 
       - name: 🔧 Install tcllib (GHDL)
         if: inputs.simulator == 'ghdl'
-        run: sudo apt-get install -y --no-install-recommends tcllib
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tcllib
 
       - name: Setup GHDL - ${{ inputs.ghdl-backend }}
         uses: ghdl/setup-ghdl@v1
@@ -349,7 +353,9 @@ jobs:
 
       - name: 🔧 Install tcllib (GHDL)
         if: inputs.simulator == 'ghdl'
-        run: sudo apt-get install -y --no-install-recommends tcllib
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tcllib
 
       - name: Setup GHDL - ${{ inputs.ghdl-backend }}
         uses: ghdl/setup-ghdl@v1

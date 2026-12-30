@@ -220,6 +220,7 @@ extensions = [
 	"pyTooling.Sphinx",
 	# "pyEDAA.OSVVM.Sphinx",
 	"sphinxcontrib.wavedrom",
+	"VHDLDomain",
 # User defined extensions
 # 	'DocumentMember',
 # 	'poc'
@@ -344,6 +345,33 @@ osvvm_build_summaries = {
 		"yaml_report": "../report/unit/osvvmreport.yml",
 	}
 }
+
+# ==============================================================================
+# VHDLDomain
+# ==============================================================================
+# The packages of src/common, in the order of src/build.pro and src/common/build.pro. The configuration packages are
+# read from their templates, as a user creates them.
+vhdl_designs = {
+	"PoC": {
+		"directory": "../src/common",
+		"libraries": {
+			"PoC": [
+				"project_configuration.vhdl.template",
+				"local_configuration.vhdl.template",
+				"utils.vhdl",
+				"strings.vhdl",
+				"config.vhdl",
+				"protected.v08.vhdl",
+				"math.vhdl",
+				"vectors.vhdl",
+				"physical.vhdl",
+				"components.vhdl",
+				"common.vhdl",
+			],
+		},
+	},
+}
+
 
 # ==============================================================================
 # Sphinx_Design

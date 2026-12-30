@@ -222,11 +222,12 @@ following `biblatex <https://www.ctan.org/pkg/biblatex>`_ entry to cite us:
    :caption: Packages
    :hidden:
 
+   PoC.common <IPCores/common/context>
    PoC.components <IPCores/common/components>
-   PoC.context <IPCores/common/context>
    PoC.config <IPCores/common/config>
-   PoC.fileio <IPCores/common/fileio>
    PoC.math <IPCores/common/math>
+   PoC.physical <IPCores/common/physical>
+   PoC.ProtectedTypes <IPCores/common/protected>
    PoC.strings <IPCores/common/strings>
    PoC.utils <IPCores/common/utils>
    PoC.vectors <IPCores/common/vectors>
