@@ -37,7 +37,7 @@ New in v3.2.0 (unreleased)
     * :ref:`PKG/physical` (new page)
     * :ref:`PKG/ProtectedTypes` (new page)
     * :ref:`PKG/strings`
-    * :ref:`PKG/utils`
+    * :ref:`PKG/utils`: each declaration is documented.
     * :ref:`PKG/vectors`
 
   * The page of the context :ref:`PoC.common <PKG/common>` draws the packages' dependencies.

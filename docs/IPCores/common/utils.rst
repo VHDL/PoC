@@ -14,10 +14,6 @@
 PoC.utils Package
 =================
 
-Common helper functions, which every other package of PoC uses: enumerations like :vhdl:type:`T_POLARITY`, vectors of
-integers, conditional expressions (``ite``), minimum, maximum and sum of vectors, logarithms, conversions between types,
-operations on vectors of bits, and conversions between binary, Gray and one-hot code.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 
