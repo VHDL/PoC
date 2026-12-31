@@ -14,10 +14,6 @@
 PoC.strings Package
 ===================
 
-Operations on strings of fixed size: tests and conversions of characters, formatting of values as text, reading
-numbers from text, as well as comparing, searching, trimming and cutting of strings. In synthesis, a string has a
-fixed length, so an unused character is ``NUL``.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 

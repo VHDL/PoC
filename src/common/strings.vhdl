@@ -4,12 +4,6 @@
 --                  Patrick Lehmann
 --                  Stefan Unrein
 --
--- Package:         String related functions and types
---
--- Description:
--- -------------------------------------
---    For detailed documentation see below.
---
 -- License:
 -- =============================================================================
 -- Copyright 2025-2026 The PoC-Library Authors
@@ -37,121 +31,395 @@ use     IEEE.math_real.all;
 use     work.utils.all;
 
 
+-- Operations on strings of a fixed size: tests and conversions of characters, formatting of values as text, reading
+-- numbers from text, as well as comparing, searching, trimming and cutting strings.
+--
+-- * Characters: tests like :vhdl:func:`chr_isDigit`, and conversions like :vhdl:func:`chr_toLower`.
+-- * Values as text: ``to_string`` for several types, :vhdl:func:`str_format` for real numbers, and the functions
+--   ``raw_format_*``, which have no options.
+-- * Numbers from text: :vhdl:func:`to_natural` and :vhdl:func:`to_digit`, and one function per base.
+-- * Characters as bytes: :vhdl:type:`T_RAWSTRING`, e.g. to store a text in a register or memory.
+-- * Strings: comparing (:vhdl:func:`str_match`), searching (:vhdl:func:`str_pos(string, string, natural)`), replacing
+--   (:vhdl:func:`str_replace`), trimming (:vhdl:func:`str_trim`) and aligning (:vhdl:func:`str_ralign`).
+--
+-- In synthesis, a string has a fixed length, so the unused characters at its end are ``NUL``. Some functions, e.g.
+-- :vhdl:func:`str_length`, :vhdl:func:`str_match` and :vhdl:func:`str_trim`, handle the first ``NUL`` as the end of the
+-- string.
+--
+-- .. attention::
+--
+--    The functions are written for strings with an ascending range. A position is an index in the range of the string,
+--    and a returned part of a string keeps its indices. So the result of e.g. :vhdl:func:`str_ltrim` doesn't always
+--    start at index ``1``; :vhdl:func:`str_normalize` changes that.
 package strings is
-	-- Type declarations
-	-- ===========================================================================
-	subtype T_RAWCHAR        is std_logic_vector(7 downto 0);
-	type    T_RAWSTRING      is array (natural range <>) of T_RAWCHAR;
+	-- A character as a byte: its position in the type ``character`` (ISO 8859-1).
+	subtype T_RAWCHAR is std_logic_vector(7 downto 0);
+	-- A string as a vector of bytes.
+	type T_RAWSTRING is array (natural range <>) of T_RAWCHAR;
 
-	-- testing area:
-	-- ===========================================================================
-	function to_IPStyle(str : string)      return T_IPSTYLE;
+	-- The IP style with the name ``str``, e.g. ``IPSTYLE_SOFT`` for ``"soft"`` or ``"IPSTYLE_SOFT"``.
+	--
+	-- Upper and lower case are the same. An unknown name is reported with severity ``failure``.
+	function to_IPStyle(str : string) return T_IPSTYLE;
 
-	-- to_char
-	function to_char(Value : std_logic)   return character;
+	-- The character of a logic value, e.g. ``'1'`` or ``'U'``.
+	function to_char(Value : std_logic) return character;
+	-- The character of a byte. The reverse function is :vhdl:func:`to_RawChar`.
 	function to_char(rawchar : T_RAWCHAR) return character;
 
-	function to_HexChar(Value : natural)  return character;
+	-- The hexadecimal digit of ``Value`` in upper case: ``'0'`` to ``'9'`` or ``'A'`` to ``'F'``.
+	--
+	-- .. attention::
+	--
+	--    A value larger than ``15`` aborts the simulation with an index error.
+	function to_HexChar(Value : natural) return character;
+	-- The hexadecimal digit of ``Value``, as the function above. The limit is the same.
 	function to_HexChar(Value : unsigned) return character;
 
-	-- chr_is* function
-	function chr_isDigit(chr : character)          return boolean;
-	function chr_isLowerHexDigit(chr : character)  return boolean;
-	function chr_isUpperHexDigit(chr : character)  return boolean;
-	function chr_isHexDigit(chr : character)       return boolean;
-	function chr_isLower(chr : character)          return boolean;
-	function chr_isLowerAlpha(chr : character)     return boolean;
-	function chr_isUpper(chr : character)          return boolean;
-	function chr_isUpperAlpha(chr : character)     return boolean;
-	function chr_isAlpha(chr : character)          return boolean;
+	-- True, if ``chr`` is a decimal digit: ``'0'`` to ``'9'``.
+	function chr_isDigit(chr : character) return boolean;
+	-- True, if ``chr`` is a letter from ``'a'`` to ``'f'``. It's false for ``'0'`` to ``'9'``.
+	function chr_isLowerHexDigit(chr : character) return boolean;
+	-- True, if ``chr`` is a letter from ``'A'`` to ``'F'``. It's false for ``'0'`` to ``'9'``.
+	function chr_isUpperHexDigit(chr : character) return boolean;
+	-- True, if ``chr`` is a hexadecimal digit: ``'0'`` to ``'9'``, ``'a'`` to ``'f'`` or ``'A'`` to ``'F'``.
+	function chr_isHexDigit(chr : character) return boolean;
+	-- True, if ``chr`` is a lower case letter. The same as :vhdl:func:`chr_isLowerAlpha`.
+	function chr_isLower(chr : character) return boolean;
+	-- True, if ``chr`` is a lower case letter: ``'a'`` to ``'z'``.
+	function chr_isLowerAlpha(chr : character) return boolean;
+	-- True, if ``chr`` is an upper case letter. The same as :vhdl:func:`chr_isUpperAlpha`.
+	function chr_isUpper(chr : character) return boolean;
+	-- True, if ``chr`` is an upper case letter: ``'A'`` to ``'Z'``.
+	function chr_isUpperAlpha(chr : character) return boolean;
+	-- True, if ``chr`` is a letter: ``'a'`` to ``'z'`` or ``'A'`` to ``'Z'``.
+	function chr_isAlpha(chr : character) return boolean;
 
-	-- raw_format_* functions
-	function raw_format_bool_bin(Value : boolean)       return string;
-	function raw_format_bool_chr(Value : boolean)       return string;
-	function raw_format_bool_str(Value : boolean)       return string;
+	-- A boolean value as ``"1"`` or ``"0"``.
+	function raw_format_bool_bin(Value : boolean) return string;
+	-- A boolean value as ``"T"`` or ``"F"``.
+	function raw_format_bool_chr(Value : boolean) return string;
+	-- A boolean value as ``"TRUE"`` or ``"FALSE"``.
+	function raw_format_bool_str(Value : boolean) return string;
+
+	-- A vector as a binary number: one character per bit, the leftmost bit first.
+	--
+	-- Values like ``'U'`` or ``'X'`` are kept.
 	function raw_format_slv_bin(slv : std_logic_vector) return string;
+	-- A vector as an octal number with leading zeros: one digit per 3 bits.
+	--
+	-- .. attention::
+	--
+	--    The length of the vector must be a multiple of 3. Else the simulation aborts, as the lengths of two vectors
+	--    don't match.
 	function raw_format_slv_oct(slv : std_logic_vector) return string;
+	-- A vector of any length as an unsigned decimal number without leading zeros.
+	--
+	-- Each bit which isn't ``'1'`` counts as ``0``.
+	--
+	-- .. attention::
+	--
+	--    If the value is ``0``, the simulation aborts with an index error.
 	function raw_format_slv_dec(slv : std_logic_vector) return string;
+	-- A vector as a hexadecimal number in upper case with leading zeros: one digit per 4 bits.
+	--
+	-- A digit with a bit like ``'U'`` or ``'X'`` is ``0``, and a warning is reported.
+	--
+	-- .. attention::
+	--
+	--    A vector with an ascending range must have a length, which is a multiple of 4. Else the missing bits are added
+	--    at the wrong side: ``"101010"`` with the range ``0 to 5`` returns ``"A8"``, not ``"2A"``.
 	function raw_format_slv_hex(slv : std_logic_vector) return string;
-	function raw_format_nat_bin(Value : natural)        return string;
-	function raw_format_nat_oct(Value : natural)        return string;
-	function raw_format_nat_dec(Value : natural)        return string;
-	function raw_format_nat_hex(Value : natural)        return string;
 
-	-- str_format_* functions
-	function str_format(Value : REAL; precision : natural := 3) return string;
+	-- A number as a binary number without leading zeros. ``Value`` must be less than ``integer'high``.
+	function raw_format_nat_bin(Value : natural) return string;
+	-- A number as an octal number. ``Value`` must be less than ``integer'high``.
+	--
+	-- .. attention::
+	--
+	--    The number of bits needed for ``Value`` must be a multiple of 3, e.g. for ``4`` to ``7``. Else, e.g. for ``0``
+	--    or ``8``, the simulation aborts, see :vhdl:func:`raw_format_slv_oct`.
+	function raw_format_nat_oct(Value : natural) return string;
+	-- A number as a decimal number, as returned by ``integer'image``.
+	function raw_format_nat_dec(Value : natural) return string;
+	-- A number as a hexadecimal number in upper case without leading zeros. ``Value`` must be less than
+	-- ``integer'high``.
+	function raw_format_nat_hex(Value : natural) return string;
 
-	-- to_string
+	-- A real number with a fixed number of digits after the decimal point.
+	--
+	-- The number is rounded: ``str_format(3.14159)`` returns ``"3.142"``, and ``str_format(1.9999)`` returns ``"2.000"``.
+	-- There is always a digit after the decimal point: ``str_format(2.6, 0)`` returns ``"3.0"``. A small negative number
+	-- keeps its sign: ``str_format(-0.0001)`` returns ``"-0.000"``.
+	--
+	-- .. attention::
+	--
+	--    The parts before and after the decimal point are computed as integers. If these have 32 bits, a number of
+	--    ``2.0**31`` or more, or a precision larger than ``9``, aborts the simulation.
+	function str_format(
+		Value     : REAL;         -- The number to format.
+		precision : natural := 3  -- The number of digits after the decimal point.
+	) return string;
+
+	-- A boolean value as ``"TRUE"`` or ``"FALSE"``.
 	function to_string(Value : boolean) return string;
-	function to_string(Value : integer; base : positive := 10) return string;
-	function to_string(slv : std_logic_vector; format : character := 'h'; Length : natural := 0; fill : character := '0') return string;
-	function to_string(slv : unsigned;         format : character := 'h'; Length : natural := 0; fill : character := '0') return string;
+
+	-- An integer number in a chosen base, with a leading ``-`` for a negative number.
+	--
+	-- VHDL-2008 has a predefined function ``to_string(integer)``. So a call without ``base`` can be ambiguous; then write
+	-- ``PoC.strings.to_string(Value)``.
+	--
+	-- .. attention::
+	--
+	--    * The number of digits is computed for base 10. For a smaller base, digits are missing: ``to_string(5, 2)``
+	--      returns ``"1"``. For a larger base, there can be leading zeros: ``to_string(255, 16)`` returns ``"0FF"``.
+	--    * The digits are ``0`` to ``F``. So a base larger than ``16`` can abort the simulation.
+	--    * With integers of 32 bits, a number above ``10**9`` or below ``-10**9`` aborts the simulation, for base 10,
+	--      too. For another base, the limit can be lower.
+	function to_string(
+		Value : integer;        -- The number to format.
+		base  : positive := 10  -- The base, from ``2`` to ``16``.
+	) return string;
+
+	-- A vector as an unsigned number: hexadecimal (upper case), binary or decimal.
+	--
+	-- For example, the vector ``x"2C"`` with the range ``7 downto 0`` returns ``"2C"``, ``"00101100"`` or ``"44"``. The
+	-- hexadecimal and the binary number have leading zeros.
+	--
+	-- VHDL-2008 has a predefined function ``to_string(std_ulogic_vector)``. So a call with only a vector can be
+	-- ambiguous.
+	--
+	-- .. attention::
+	--
+	--    * The vector must have a descending range. For an ascending range, e.g. of a literal, the binary number is
+	--      reversed, the decimal number can be wrong, and the hexadecimal format aborts the simulation.
+	--    * The decimal number of a vector with more than 31 bits is ``0``.
+	--    * The binary format aborts the simulation, if ``Length`` is larger than the length of the vector.
+	--    * The hexadecimal format ignores ``fill``: it always adds ``0``, and reports warnings.
+	function to_string(
+		slv    : std_logic_vector;  -- The vector to format. It must not be empty.
+		format : character := 'h';  -- ``'h'``: hexadecimal, ``'b'``: binary, ``'d'``: decimal. Others are a failure.
+		Length : natural   := 0;    -- The minimum length of the result; ``0`` for as many digits as needed.
+		fill   : character := '0'   -- The character added at the left side up to ``Length``.
+	) return string;
+	-- An unsigned number: hexadecimal, binary or decimal. Same behavior and limits as the function above.
+	function to_string(
+		slv    : unsigned;          -- The number to format. It must not be empty.
+		format : character := 'h';  -- ``'h'``: hexadecimal, ``'b'``: binary, ``'d'``: decimal. Others are a failure.
+		Length : natural   := 0;    -- The minimum length of the result; ``0`` for as many digits as needed.
+		fill   : character := '0'   -- The character added at the left side up to ``Length``.
+	) return string;
+	-- The string of a vector of bytes. The byte with the lowest index is the first character.
 	function to_string(rawstring : T_RAWSTRING) return string;
+	-- The digits of a BCD number. The digit with the lowest index is the last character.
+	--
+	-- Each digit is a hexadecimal digit, so a code which isn't a decimal digit is ``A`` to ``F``.
 	function to_string(Value : T_BCD_VECTOR) return string;
 
-	-- to_slv
+	-- All bytes in one vector. The byte with the lowest index is in the bits ``7 downto 0``.
 	function to_slv(rawstring : T_RAWSTRING) return std_logic_vector;
 
-	-- digit subtypes incl. error Value (-1)
-	subtype T_DIGIT_BIN  is integer range -1 to 1;
-	subtype T_DIGIT_OCT  is integer range -1 to 7;
-	subtype T_DIGIT_DEC  is integer range -1 to 9;
-	subtype T_DIGIT_HEX  is integer range -1 to 15;
+	subtype T_DIGIT_BIN is integer range -1 to 1;   -- The value of a binary digit, or ``-1`` for an error.
+	subtype T_DIGIT_OCT is integer range -1 to 7;   -- The value of an octal digit, or ``-1`` for an error.
+	subtype T_DIGIT_DEC is integer range -1 to 9;   -- The value of a decimal digit, or ``-1`` for an error.
+	subtype T_DIGIT_HEX is integer range -1 to 15;  -- The value of a hexadecimal digit, or ``-1`` for an error.
 
-	-- to_digit*
+	-- The value of the binary digit ``chr``, or ``-1`` for another character.
 	function to_digit_bin(chr : character) return T_DIGIT_BIN;
+	-- The value of the octal digit ``chr``, or ``-1`` for another character.
 	function to_digit_oct(chr : character) return T_DIGIT_OCT;
+	-- The value of the decimal digit ``chr``, or ``-1`` for another character.
 	function to_digit_dec(chr : character) return T_DIGIT_DEC;
+	-- The value of the hexadecimal digit ``chr`` in upper or lower case, or ``-1`` for another character.
 	function to_digit_hex(chr : character) return T_DIGIT_HEX;
-	function to_digit(chr : character; base : character := 'd') return integer;
+	-- The value of the digit ``chr`` in a chosen base, or ``-1``, if it isn't a digit of this base.
+	function to_digit(
+		chr  : character;        -- The digit.
+		base : character := 'd'  -- ``'b'``: binary, ``'o'``: octal, ``'d'``: decimal, ``'h'``: hexadecimal. Others: failure.
+	) return integer;
 
-	-- to_natural*
+	-- The value of the binary number ``str``, or ``-1`` for an error.
+	--
+	-- Each character must be a digit. So a sign, a space, an underscore or a ``NUL`` is an error; :vhdl:func:`str_trim`
+	-- removes the ``NUL`` characters. An empty string is ``0``. A number larger than ``integer'high`` aborts the
+	-- simulation.
 	function to_natural_bin(str : string) return integer;
+	-- The value of the octal number ``str``, or ``-1`` for an error, see :vhdl:func:`to_natural_bin`.
 	function to_natural_oct(str : string) return integer;
+	-- The value of the decimal number ``str``, or ``-1`` for an error, see :vhdl:func:`to_natural_bin`.
 	function to_natural_dec(str : string) return integer;
+	-- The value of the hexadecimal number ``str`` in upper or lower case, or ``-1`` for an error, see
+	-- :vhdl:func:`to_natural_bin`.
+	--
+	-- A prefix like ``0x`` is an error.
 	function to_natural_hex(str : string) return integer;
-	function to_natural(str : string; base : character := 'd') return integer;
+	-- The value of the number ``str`` in a chosen base, or ``-1`` for an error, see :vhdl:func:`to_natural_bin`.
+	function to_natural(
+		str  : string;           -- The number: only digits, no sign.
+		base : character := 'd'  -- ``'b'``: binary, ``'o'``: octal, ``'d'``: decimal, ``'h'``: hexadecimal. Others: failure.
+	) return integer;
 
-	-- to_raw*
+	-- The byte of a character. The reverse function is :vhdl:func:`to_char(T_RAWCHAR)`.
 	function to_RawChar(char : character) return T_RAWCHAR;
-	function to_RawString(str : string)   return T_RAWSTRING;
+	-- The bytes of a string. The first character has the index ``0``.
+	--
+	-- The reverse function is :vhdl:func:`to_string(T_RAWSTRING)`.
+	function to_RawString(str : string) return T_RAWSTRING;
 
-	-- resize
-	function resize(str : string; size : positive; FillChar : character := NUL)      return string;
---  function resize(rawstr : T_RAWSTRING; size : POSITIVE; FillChar : T_RAWCHAR := x"00")  return T_RAWSTRING;
+	-- The string ``str`` with a new length: it's cut or filled at its end. The result has the range ``1 to size``.
+	function resize(
+		str      : string;           -- The string to resize; it can be empty.
+		size     : positive;         -- The new length.
+		FillChar : character := NUL  -- The character added at the end.
+	) return string;
 
-	-- Character functions
+	-- The lower case letter for ``'A'`` to ``'Z'``. Other characters are returned unchanged.
 	function chr_toLower(chr : character) return character;
+	-- The upper case letter for ``'a'`` to ``'z'``. Other characters are returned unchanged.
 	function chr_toUpper(chr : character) return character;
 
-	-- String functions
+	-- The lowest index of ``str``, the same as ``str'low``.
+	--
+	-- Vivado 2017.4 and older, and GHDL 0.36-dev and older may need it as a workaround.
 	function str_low(str : string) return integer;
+	-- The same characters as ``str``, but with the range ``1 to str'length``.
 	function str_normalize(str : string) return string;
-	function str_length(str : string)                   return natural;
-	function str_equal(str1 : string; str2 : string)    return boolean;
-	function str_match(str1 : string; str2 : string)    return boolean;
-	function str_imatch(str1 : string; str2 : string)   return boolean;
-	function str_pos(str : string; chr : character; start : natural := 0)   return integer;
-	function str_pos(str : string; pattern : string; start : natural := 0)  return integer;
-	function str_ipos(str : string; chr : character; start : natural := 0)  return integer;
-	function str_ipos(str : string; pattern : string; start : natural := 0) return integer;
-	function str_find(str : string; chr : character)    return boolean;
-	function str_find(str : string; pattern : string)   return boolean;
-	function str_ifind(str : string; chr : character)   return boolean;
-	function str_ifind(str : string; pattern : string)  return boolean;
-	function str_replace(str : string; pattern : string; replace : string)            return string;
-	function str_replace_all(str : string; pattern : character; replace : character)  return string;
-	function str_substr(str : string; start : integer := 0; Length : integer := 0) return string;
-	function str_ltrim(str : string; char : character := ' ')  return string;
-	function str_rtrim(str : string; char : character := ' ')  return string;
-	function str_trim(str : string)                            return string;
-	function str_calign(str : string; Length : natural; FillChar : character := ' ') return string;
-	function str_lalign(str : string; Length : natural; FillChar : character := ' ') return string;
-	function str_ralign(str : string; Length : natural; FillChar : character := ' ') return string;
-	function str_toLower(str : string)                        return string;
-	function str_toUpper(str : string)                        return string;
+	-- The number of characters before the first ``NUL``. Without a ``NUL``, it's ``str'length``.
+	function str_length(str : string) return natural;
 
+	-- True, if both strings have the same length and the same characters. ``NUL`` is a character like any other.
+	function str_equal(str1 : string; str2 : string) return boolean;
+	-- True, if both strings have the same characters before their first ``NUL``.
+	--
+	-- So ``"Hello"`` matches ``"Hello" & NUL & NUL``, but not ``"Hello World"``.
+	function str_match(str1 : string; str2 : string) return boolean;
+	-- True, if both strings match as in :vhdl:func:`str_match`, but upper and lower case are the same.
+	function str_imatch(str1 : string; str2 : string) return boolean;
+
+	-- The index of the first character ``chr`` in ``str``, or ``-1``, if it isn't found.
+	--
+	-- The search ends at the first ``NUL``. So ``NUL`` itself is never found.
+	function str_pos(
+		str   : string;        -- The string to search in.
+		chr   : character;     -- The character to search for.
+		start : natural := 0   -- The index where the search starts; ``0`` for the beginning of the string.
+	) return integer;
+	-- The index where the first ``pattern`` in ``str`` starts, or ``-1``, if it isn't found.
+	--
+	-- The search ends at the first ``NUL``. For example, ``str_pos("Hello World", "World")`` returns ``7``.
+	function str_pos(
+		str     : string;       -- The string to search in.
+		pattern : string;       -- The string to search for. An empty one is found at the first searched character.
+		start   : natural := 0  -- The index where the search starts; ``0`` for the beginning of the string.
+	) return integer;
+	-- The index of a character as :vhdl:func:`str_pos(string, character, natural)`, but upper and lower case are the
+	-- same.
+	function str_ipos(
+		str   : string;        -- The string to search in.
+		chr   : character;     -- The character to search for.
+		start : natural := 0   -- The index where the search starts; ``0`` for the beginning of the string.
+	) return integer;
+	-- The index of a pattern as :vhdl:func:`str_pos(string, string, natural)`, but upper and lower case are the same.
+	function str_ipos(
+		str     : string;       -- The string to search in.
+		pattern : string;       -- The string to search for. An empty one is found at the first searched character.
+		start   : natural := 0  -- The index where the search starts; ``0`` for the beginning of the string.
+	) return integer;
+
+	-- True, if ``str`` contains the character ``chr`` before the first ``NUL``.
+	function str_find(str : string; chr : character) return boolean;
+	-- True, if ``str`` contains the string ``pattern``, and it starts before the first ``NUL``.
+	function str_find(str : string; pattern : string) return boolean;
+	-- True, if ``str`` contains the character ``chr`` before the first ``NUL``; upper and lower case are the same.
+	function str_ifind(str : string; chr : character) return boolean;
+	-- True, if ``str`` contains the string ``pattern``, and it starts before the first ``NUL``; upper and lower case are
+	-- the same.
+	function str_ifind(str : string; pattern : string) return boolean;
+
+	-- The string ``str`` with the first ``pattern`` replaced by ``replace``.
+	--
+	-- The strings can have different lengths: ``str_replace("Hello World", "World", "PoC")`` returns ``"Hello PoC"``. If
+	-- ``pattern`` isn't found, ``str`` is returned unchanged.
+	--
+	-- .. attention::
+	--
+	--    ``str`` must start at index ``1``, see :vhdl:func:`str_normalize`. For another string, the simulation can abort
+	--    with an index error.
+	function str_replace(
+		str     : string;  -- The string to search in.
+		pattern : string;  -- The string to search for.
+		replace : string   -- The new string.
+	) return string;
+	-- The string ``str`` with each character ``pattern`` replaced by the character ``replace``.
+	--
+	-- Characters behind a ``NUL`` are replaced, too.
+	function str_replace_all(str : string; pattern : character; replace : character) return string;
+
+	-- The part of ``str`` from the index ``start`` to the end.
+	--
+	-- A negative ``start`` is counted from the end: ``str_substr("Hello World.", 7)`` and
+	-- ``str_substr("Hello World.", -6)`` return ``"World."``.
+	--
+	-- .. attention::
+	--
+	--    ``Length`` can't be used to cut the end. If the part ends before the end of ``str``, a failure is reported, e.g.
+	--    for ``str_substr("Hello World.", 7, 5)``. So keep the default ``0``.
+	function str_substr(
+		str    : string;        -- The string to cut. It must not be empty.
+		start  : integer := 0;  -- The index of the first character; ``0`` for the beginning of the string.
+		Length : integer := 0   -- The number of characters; ``0`` for all up to the end.
+	) return string;
+
+	-- The string ``str`` without the characters ``char`` at its beginning.
+	function str_ltrim(str : string; char : character := ' ') return string;
+	-- The string ``str`` without the characters ``char`` at its end.
+	function str_rtrim(str : string; char : character := ' ') return string;
+	-- The characters of ``str`` before the first ``NUL``. Spaces are kept.
+	function str_trim(str : string) return string;
+
+	-- The string ``str`` in the center of a string with ``Length`` characters.
+	--
+	-- .. attention::
+	--
+	--    The function doesn't work: each call aborts the simulation, as the range for ``str`` in the result is one
+	--    character too long.
+	function str_calign(
+		str      : string;           -- The string to align.
+		Length   : natural;          -- The length of the result.
+		FillChar : character := ' '  -- The character added at both sides.
+	) return string;
+	-- The string ``str`` at the left side of a string with ``Length`` characters.
+	--
+	-- .. attention::
+	--
+	--    If ``str`` is longer than ``Length``, the simulation aborts with an index error.
+	function str_lalign(
+		str      : string;           -- The string to align.
+		Length   : natural;          -- The length of the result, at least ``str'length``.
+		FillChar : character := ' '  -- The character added at the right side.
+	) return string;
+	-- The string ``str`` at the right side of a string with ``Length`` characters.
+	--
+	-- .. attention::
+	--
+	--    If ``str`` is longer than ``Length``, the simulation aborts with an index error.
+	function str_ralign(
+		str      : string;           -- The string to align.
+		Length   : natural;          -- The length of the result, at least ``str'length``.
+		FillChar : character := ' '  -- The character added at the left side.
+	) return string;
+
+	-- The string ``str`` in lower case, see :vhdl:func:`chr_toLower`.
+	function str_toLower(str : string) return string;
+	-- The string ``str`` in upper case, see :vhdl:func:`chr_toUpper`.
+	function str_toUpper(str : string) return string;
+
+	-- A path with ``/`` as separator and at its end: ``C:\git\PoC`` returns ``C:/git/PoC/``.
+	--
+	-- Each ``\`` is replaced. ``path`` must not be empty.
 	function normalizePath(path : string) return string;
+
+--  function resize(rawstr : T_RAWSTRING; size : POSITIVE; FillChar : T_RAWCHAR := x"00")  return T_RAWSTRING;
 end package;
 
 

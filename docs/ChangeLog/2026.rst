@@ -36,7 +36,7 @@ New in v3.2.0 (unreleased)
     * :ref:`PKG/math`
     * :ref:`PKG/physical` (new page)
     * :ref:`PKG/ProtectedTypes` (new page)
-    * :ref:`PKG/strings`
+    * :ref:`PKG/strings`: each declaration is documented.
     * :ref:`PKG/utils`
     * :ref:`PKG/vectors`
 
