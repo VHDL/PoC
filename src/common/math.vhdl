@@ -2,12 +2,6 @@
 -- Authors:          Patrick Lehmann
 --                   Stefan Unrein
 --
--- Package:          Math extension package.
---
--- Description:
--- -------------------------------------
---    This package provides additional math functions.
---
 -- License:
 -- =============================================================================
 -- Copyright 2025-2026 The PoC-Library Authors
@@ -35,35 +29,81 @@ use     IEEE.math_real.all;
 use     work.utils.all;
 
 
+-- Mathematical functions to compute constants, e.g. sizes and time increments, while a design is elaborated.
+--
+-- * Figurate numbers, e.g. :vhdl:func:`triangularNumber`.
+-- * Combinatorics and number theory: :vhdl:func:`binomialCoefficient`, :vhdl:func:`greatestCommonDivisor` and
+--   :vhdl:func:`leastCommonMultiple`.
+-- * Fractions: :vhdl:func:`fract` approximates a real number by a fraction, and
+--   :vhdl:func:`fract2timing(natural, natural)` distributes the fraction over a sequence of steps.
 package math is
+	-- A number as an integer part and a fraction: ``whole + numerator / denominator``.
 	type T_FRACTIONAL is record
-		whole       : integer;    --integer part
-		numerator   : natural;    --numerator
-		denominator : natural;    --denominator
+		whole       : integer;  -- The integer part.
+		numerator   : natural;  -- The numerator of the fractional part; ``0`` for an integer number.
+		denominator : natural;  -- The denominator of the fractional part.
 	end record;
 
-	-- figurate numbers
+	-- The square number ``N * N``.
 	function squareNumber(N : natural) return natural;
+	-- The cubic number ``N * N * N``.
 	function cubicNumber(N : natural) return natural;
+	-- The triangular number ``N * (N + 1) / 2``, which is the sum of the numbers from ``1`` to ``N``.
 	function triangularNumber(N : natural) return natural;
 
-	-- coefficients
-	-- binomial coefficient (N choose K)
-	function binomialCoefficient(N : positive; K : positive) return positive;
+	-- The binomial coefficient *N choose K*: the number of ways to choose ``K`` of ``N`` elements.
+	--
+	-- .. attention::
+	--
+	--    The result is correct only for ``K <= 2``. For a larger ``K``, it can be too small, as each factor is rounded
+	--    down: ``binomialCoefficient(6, 3)`` returns ``12``, not ``20``.
+	function binomialCoefficient(
+		N : positive;  -- The number of elements to choose from.
+		K : positive   -- The number of chosen elements.
+	) return positive;
 
-	-- greatest common divisor (gcd)
+	-- The greatest common divisor (GCD) of ``N1`` and ``N2``.
 	function greatestCommonDivisor(N1 : positive; N2 : positive) return positive;
-	-- least common multiple (lcm)
+	-- The least common multiple (LCM) of ``N1`` and ``N2``.
 	function leastCommonMultiple(N1 : positive; N2 : positive) return positive;
 
-	-- calculate fraction of positive float and give out as vector of integers
-	-- ReturnValue.whole        -> the real's integer part
-	-- ReturnValue.numerator    -> numerator of the real's fractional part
-	-- ReturnValue.denominator  -> denominator of the real's fractional part
-	function fract(F : real; maxDenominator : natural := 1000; maxError : real := 1.0E-6) return T_FRACTIONAL;
-	-- calculate time increments to met fraction
-	function fract2timing(numerator : natural; denominator : natural) return natural_vector;
-	function fract2timing(fractional : T_FRACTIONAL)                  return natural_vector;
+	-- Approximate the real number ``F`` by an integer part and a fraction.
+	--
+	-- The search for the fraction ends, if its error is at most ``maxError``, or if its denominator reaches
+	-- ``maxDenominator``. If the error of the best fraction isn't less than ``maxError``, an assertion of severity
+	-- ``failure`` is reported.
+	--
+	-- For example, ``fract(6.4)`` returns the integer part ``6`` and the fraction ``2/5``. For a negative number, the
+	-- integer part is negative, and the fraction is the absolute value: ``fract(-1.25)`` returns ``-1`` and ``1/4``.
+	--
+	-- .. attention::
+	--
+	--    ``F`` must not be in the range ``-1.0 < F <= 0.0``. The function divides by ``F``, and can't represent the sign
+	--    of a number without an integer part.
+	function fract(
+		F              : real;               -- The number to approximate.
+		maxDenominator : natural := 1000;    -- The largest denominator tried.
+		maxError       : real    := 1.0E-6   -- The accepted difference between the fractional part and the fraction.
+	) return T_FRACTIONAL;
+
+	-- Distribute ``numerator`` events evenly over ``denominator`` steps, and return the steps with an event.
+	--
+	-- The steps are numbered from ``1`` to ``denominator``, and the last event is in the last step. For example, 2 events
+	-- in 5 steps are in the steps ``(3, 5)``. So a counter, which is incremented once more in each of these steps, is
+	-- correct after ``denominator`` steps. If ``numerator`` is ``0``, the result is ``(0 => 0)``.
+	--
+	-- .. seealso::
+	--
+	--    ``clock_Timer``
+	--       |rarr| A clock using the steps to correct its time.
+	function fract2timing(
+		numerator   : natural;  -- The number of events, at most ``denominator``.
+		denominator : natural   -- The number of steps.
+	) return natural_vector;
+	-- Distribute events as the function above, for the fractional part of a number. Its integer part is ignored.
+	function fract2timing(
+		fractional : T_FRACTIONAL  -- The number, e.g. a result of :vhdl:func:`fract`.
+	) return natural_vector;
 end package;
 
 package body math is

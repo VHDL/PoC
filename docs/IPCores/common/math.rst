@@ -14,9 +14,6 @@
 PoC.math Package
 ================
 
-Additional mathematical functions: figurate numbers, binomial coefficients, greatest common divisor, least common
-multiple, and fractions.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 
