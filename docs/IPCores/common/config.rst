@@ -14,10 +14,6 @@
 PoC.config Package
 ==================
 
-PoC's configuration mechanism. The package evaluates the board and the device, which a project states in the package
-:vhdl:pack:`project_configuration`, and provides the vendor, the device family and further properties of the device to
-the IP cores.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 

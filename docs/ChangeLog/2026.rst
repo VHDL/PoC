@@ -32,7 +32,7 @@ New in v3.2.0 (unreleased)
     VHDLDomain:
 
     * :ref:`PKG/components`
-    * :ref:`PKG/config`, with the two configuration packages of a project
+    * :ref:`PKG/config`, with the two configuration packages of a project: each declaration is documented.
     * :ref:`PKG/math`
     * :ref:`PKG/physical` (new page)
     * :ref:`PKG/ProtectedTypes` (new page)

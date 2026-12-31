@@ -1,22 +1,6 @@
 -- =============================================================================
 -- Authors:         Patrick Lehmann
 --
--- Package:         Project specific configuration.
---
--- Description:
--- ------------------------------------
---    This is a template file for your local machine.
---
---    This file needs to be ignored by your version control system!
---
---        TODO
---
---        USAGE:
---            1) Copy this file into your project's source directory and rename it to
---                 "local_configuration.vhdl".
---            2) Add file to library "poc" in your synthesis tool.
---            3) Change setup appropriately.
---
 -- License:
 -- =============================================================================
 -- Copyright 2007-2015 Technische Universitaet Dresden - Germany,
@@ -36,7 +20,29 @@
 -- =============================================================================
 
 
+-- The configuration of a project on the local computer: the project's directory.
+--
+-- To configure PoC:
+--
+-- #. Copy the template :file:`src/common/local_configuration.vhdl.template` into the project's source directory, and
+--    rename it to :file:`local_configuration.vhdl`.
+-- #. Add the file to the library ``PoC``. It must be compiled before package :vhdl:pack:`config`, which evaluates it.
+-- #. Set :vhdl:const:`LOCAL_PROJECT_DIR`.
+--
+-- The directory is different on each computer. So let the version control system ignore the file, e.g. by an entry in
+-- :file:`.gitignore`.
+--
+-- .. seealso::
+--
+--    :vhdl:pack:`project_configuration`
+--       |rarr| The configuration of a project's board and device.
 package local_configuration is
-	-- Change these lines to setup configuration.
-	constant LOCAL_PROJECT_DIR : string := "CHANGE THIS in local_configuration.vhdl";        -- e.g. "d:/vhdl/myproject/", "/home/me/projects/myproject/"
+	-- The path of the project's directory, e.g. ``d:/vhdl/myproject/`` or ``/home/me/projects/myproject/``.
+	--
+	-- IP cores read files relative to this directory, e.g. ``axi4lite_GitVersionRegister``. They use the constant
+	-- :vhdl:const:`PROJECT_DIR`, in which each ``\`` is replaced by ``/``, and a missing ``/`` is added at the end.
+	--
+	-- The path must not be empty. End it with ``/``, as some of PoC's testbenches append a file name directly. PoC doesn't
+	-- check, if the directory exists.
+	constant LOCAL_PROJECT_DIR : string := "CHANGE THIS in local_configuration.vhdl";
 end package;

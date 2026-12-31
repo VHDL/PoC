@@ -4,13 +4,6 @@
 --                  Patrick Lehmann
 --                  Stefan Unrein
 --
--- Package:         Global configuration settings.
---
--- Description:
--- -------------------------------------
---    This file evaluates the settings declared in the project specific package project_configuration.
---    See also template file project_configuration.vhdl.template.
---
 -- License:
 -- =============================================================================
 -- Copyright 2025-2026 The PoC-Library Authors
@@ -37,48 +30,60 @@ use     IEEE.numeric_std.all;
 use     work.utils.all;
 use     work.strings.all;
 
+
+-- PoC's descriptions of known boards, which are evaluated by the functions of package :vhdl:pack:`config`.
+--
+-- This package is private: only package :vhdl:pack:`config` uses it.
+--
+-- * Strings of fixed size for names and settings, e.g. ``T_BOARD_CONFIG_STRING``. An unused character is ``NUL``.
+-- * Records describing a board (``T_BOARD_INFO``), its UART and its Ethernet interfaces.
+-- * The list of all known boards: ``C_BOARD_INFO_LIST``. To add a board, add it to this list in the package body.
 package config_private is
-	subtype T_BOARD_STRING        is string(1 to 16);
-	subtype T_BOARD_CONFIG_STRING is string(1 to 64);
-	subtype T_DEVICE_STRING       is string(1 to 32);
+	subtype T_BOARD_STRING        is string(1 to 16);  -- A name of a board.
+	subtype T_BOARD_CONFIG_STRING is string(1 to 64);  -- A setting of a board, e.g. its name or its baud rate.
+	subtype T_DEVICE_STRING       is string(1 to 32);  -- A name of a device.
 
-	-- Data structures to describe UART / RS232
+	-- The description of a board's UART (RS-232) interface.
 	type T_BOARD_UART_DESC is record
-		IsDTE           : boolean;                  -- Data terminal Equipment (e.g. PC, Printer)
-		FlowControl     : T_BOARD_CONFIG_STRING;    -- (NONE, SW, HW_CTS_RTS, HW_RTR_RTS)
-		BaudRate        : T_BOARD_CONFIG_STRING;    -- e.g. "115.2 kBd"
-		BaudRate_Max    : T_BOARD_CONFIG_STRING;    -- max. supported baud rate
+		IsDTE           : boolean;                -- ``true`` for a data terminal equipment (DTE), e.g. a PC or a printer.
+		FlowControl     : T_BOARD_CONFIG_STRING;  -- ``NONE``, ``SW``, ``HW_CTS_RTS`` or ``HW_RTR_RTS``.
+		BaudRate        : T_BOARD_CONFIG_STRING;  -- The baud rate, e.g. ``115.2 kBd``.
+		BaudRate_Max    : T_BOARD_CONFIG_STRING;  -- The maximum supported baud rate.
 	end record;
 
-	-- Data structures to describe Ethernet
+	-- The description of one Ethernet interface of a board.
 	type T_BOARD_ETHERNET_DESC is record
-		IPStyle                 : T_BOARD_CONFIG_STRING;
-		RS_DataInterface        : T_BOARD_CONFIG_STRING;
-		PHY_Device              : T_BOARD_CONFIG_STRING;
-		PHY_DeviceAddress       : std_logic_vector(7 downto 0);
-		PHY_DataInterface       : T_BOARD_CONFIG_STRING;
-		PHY_ManagementInterface : T_BOARD_CONFIG_STRING;
+		IPStyle                 : T_BOARD_CONFIG_STRING;         -- The kind of the Ethernet IP core: ``SOFT`` or ``HARD``.
+		RS_DataInterface        : T_BOARD_CONFIG_STRING;         -- The reconciliation sublayer's interface, e.g. ``GMII``.
+		PHY_Device              : T_BOARD_CONFIG_STRING;         -- The name of the PHY, e.g. ``MARVEL_88E1111``.
+		PHY_DeviceAddress       : std_logic_vector(7 downto 0);  -- The address of the PHY at its management interface.
+		PHY_DataInterface       : T_BOARD_CONFIG_STRING;         -- The PHY's data interface, e.g. ``RGMII``.
+		PHY_ManagementInterface : T_BOARD_CONFIG_STRING;         -- The PHY's management interface, e.g. ``MDIO``.
 	end record;
 
-	subtype T_BOARD_ETHERNET_DESC_INDEX   is natural range 0 to 7;
+	subtype T_BOARD_ETHERNET_DESC_INDEX   is natural range 0 to 7;  -- An index of an Ethernet interface.
+	-- A vector of descriptions of Ethernet interfaces.
 	type    T_BOARD_ETHERNET_DESC_VECTOR  is array(natural range <>) of T_BOARD_ETHERNET_DESC;
 
-	-- Data structures to describe a board layout
+	-- The description of a board.
 	type T_BOARD_INFO is record
-		BoardName     : T_BOARD_CONFIG_STRING;
-		FPGADevice    : T_BOARD_CONFIG_STRING;
-		UART          : T_BOARD_UART_DESC;
-		Ethernet      : T_BOARD_ETHERNET_DESC_VECTOR(T_BOARD_ETHERNET_DESC_INDEX);
-		EthernetCount : T_BOARD_ETHERNET_DESC_INDEX;
+		BoardName     : T_BOARD_CONFIG_STRING;                                      -- The name of the board.
+		FPGADevice    : T_BOARD_CONFIG_STRING;                                      -- The name of the board's device.
+		UART          : T_BOARD_UART_DESC;                                          -- The UART interface.
+		Ethernet      : T_BOARD_ETHERNET_DESC_VECTOR(T_BOARD_ETHERNET_DESC_INDEX);  -- The Ethernet interfaces.
+		EthernetCount : T_BOARD_ETHERNET_DESC_INDEX;                                -- The number of Ethernet interfaces.
 	end record;
 
+	-- A vector of descriptions of boards.
 	type T_BOARD_INFO_VECTOR  is array (natural range <>) of T_BOARD_INFO;
 
-	constant C_BOARD_STRING_EMPTY         : T_BOARD_STRING;
-	constant C_BOARD_CONFIG_STRING_EMPTY  : T_BOARD_CONFIG_STRING;
-	constant C_DEVICE_STRING_EMPTY        : T_DEVICE_STRING;
-	constant C_BOARD_INFO_LIST            : T_BOARD_INFO_VECTOR;
+	constant C_BOARD_STRING_EMPTY         : T_BOARD_STRING;         -- No board: use the board of the project.
+	constant C_BOARD_CONFIG_STRING_EMPTY  : T_BOARD_CONFIG_STRING;  -- An empty setting.
+	constant C_DEVICE_STRING_EMPTY        : T_DEVICE_STRING;        -- No device: use the device of the project.
+	constant C_BOARD_INFO_LIST            : T_BOARD_INFO_VECTOR;    -- The descriptions of all known boards.
 
+	-- The string ``str`` with a size of 64 characters: a longer string is cut, a shorter one is filled with ``NUL``.
+	-- The index range of ``str`` must begin at ``1``.
 	function conf(str : string) return T_BOARD_CONFIG_STRING;
 end package;
 
@@ -401,227 +406,399 @@ use     work.utils.all;
 use     work.strings.all;
 
 
+-- The configuration of PoC: the board and the device of a project, and their properties.
+--
+-- A project names its board and its device in package :vhdl:pack:`project_configuration`. This package evaluates both
+-- names while a design is elaborated, so an IP core can choose the best implementation for the device.
+--
+-- * Settings of the project: :vhdl:const:`PROJECT_DIR` and :vhdl:const:`POC_VERBOSE`.
+-- * Enumerations of vendors, tools and devices, e.g. :vhdl:type:`T_VENDOR` and :vhdl:type:`T_DEVICE`.
+-- * Properties of the project's device: :vhdl:const:`THIS_DEVICE`.
+-- * Functions reading a property of a board, e.g. :vhdl:func:`BOARD_NAME`. The board is selected by the parameter
+--   ``BoardConfig``; by default, it is the project's board.
+-- * Functions reading a property of a device, e.g. :vhdl:func:`VENDOR` and :vhdl:func:`DEVICE`. The device is selected
+--   by the parameter ``DeviceString``; by default, it is the project's device.
+-- * Settings for tools: :vhdl:func:`getAlteraDeviceName` and :vhdl:func:`getFSMEncoding_gray`.
+--
+-- .. attention::
+--
+--    A design using this package can't be elaborated for an unknown board or an unsupported device: an assertion of
+--    severity ``failure`` is reported. See :vhdl:func:`DEVICE_INFO` for the supported devices.
 package config is
+	-- The directory of the project: ``LOCAL_PROJECT_DIR`` of package :vhdl:pack:`local_configuration` with ``/`` as
+	-- separator and at its end. For example, ``d:\vhdl\myproject`` becomes ``d:/vhdl/myproject/``.
 	constant PROJECT_DIR        : string  := normalizePath(LOCAL_PROJECT_DIR);
+	-- ``true``, if PoC's functions report additional messages; the value of ``MY_VERBOSE`` in package
+	-- :vhdl:pack:`project_configuration`.
 	constant POC_VERBOSE        : boolean := MY_VERBOSE;
 
-	-- List of known FPGA / Chip vendors
-	-- ---------------------------------------------------------------------------
+	-- A vendor of devices. See :vhdl:func:`VENDOR`.
 	type T_VENDOR is (
-		VENDOR_UNKNOWN,
-		VENDOR_GENERIC,
-		VENDOR_ALTERA,
-		VENDOR_LATTICE,
-		VENDOR_MICROSEMI,
-		VENDOR_XILINX
+		VENDOR_UNKNOWN,    -- The vendor is unknown.
+		VENDOR_GENERIC,    -- No vendor: a generic device, e.g. for a simulation.
+		VENDOR_ALTERA,     -- Altera / Intel.
+		VENDOR_LATTICE,    -- Lattice.
+		VENDOR_MICROSEMI,  -- Microsemi / Microchip.
+		VENDOR_XILINX      -- Xilinx / AMD.
 	);
 
-	-- List of known synthesis tool chains
-	-- ---------------------------------------------------------------------------
+	-- A synthesis tool. See :vhdl:func:`SYNTHESIS_TOOL`.
 	type T_SYNTHESIS_TOOL is (
-		SYNTHESIS_TOOL_UNKNOWN,
-		SYNTHESIS_TOOL_GENERIC,
-		SYNTHESIS_TOOL_ALTERA_QUARTUS2,
-		SYNTHESIS_TOOL_LATTICE_LSE,
-		SYNTHESIS_TOOL_SYNOPSIS,
-		SYNTHESIS_TOOL_XILINX_XST,
-		SYNTHESIS_TOOL_XILINX_VIVADO
+		SYNTHESIS_TOOL_UNKNOWN,          -- The tool is unknown.
+		SYNTHESIS_TOOL_GENERIC,          -- No specific tool: the device is generic.
+		SYNTHESIS_TOOL_ALTERA_QUARTUS2,  -- Altera Quartus II.
+		SYNTHESIS_TOOL_LATTICE_LSE,      -- Lattice Synthesis Engine (LSE).
+		SYNTHESIS_TOOL_SYNOPSIS,         -- A synthesis tool from Synopsys.
+		SYNTHESIS_TOOL_XILINX_XST,       -- Xilinx Synthesis Technology (XST) of ISE.
+		SYNTHESIS_TOOL_XILINX_VIVADO     -- Xilinx Vivado.
 	);
 
-	-- List of known device families
-	-- ---------------------------------------------------------------------------
+	-- A family of devices: all generations of devices with the same name. See :vhdl:func:`DEVICE_FAMILY`.
 	type T_DEVICE_FAMILY is (
-		DEVICE_FAMILY_UNKNOWN,
-		DEVICE_FAMILY_GENERIC,
-		-- Altera
-		DEVICE_FAMILY_ARRIA,
-		DEVICE_FAMILY_CYCLONE,
-		DEVICE_FAMILY_STRATIX,
-		-- Lattice
-		DEVICE_FAMILY_ICE,
-		DEVICE_FAMILY_MACHXO,
-		DEVICE_FAMILY_ECP,
-		-- Microsemi
-		DEVICE_FAMILY_SMARTFUSION,
-		DEVICE_FAMILY_POLARFIRE,
-		-- Xilinx
-		DEVICE_FAMILY_SPARTAN,
-		DEVICE_FAMILY_ZYNQ,
-		DEVICE_FAMILY_ARTIX,
-		DEVICE_FAMILY_KINTEX,
-		DEVICE_FAMILY_VIRTEX
+		DEVICE_FAMILY_UNKNOWN,      -- The family is unknown.
+		DEVICE_FAMILY_GENERIC,      -- A generic device.
+		DEVICE_FAMILY_ARRIA,        -- Altera Arria.
+		DEVICE_FAMILY_CYCLONE,      -- Altera Cyclone.
+		DEVICE_FAMILY_STRATIX,      -- Altera Stratix.
+		DEVICE_FAMILY_ICE,          -- Lattice iCE.
+		DEVICE_FAMILY_MACHXO,       -- Lattice MachXO.
+		DEVICE_FAMILY_ECP,          -- Lattice ECP.
+		DEVICE_FAMILY_SMARTFUSION,  -- Microsemi SmartFusion.
+		DEVICE_FAMILY_POLARFIRE,    -- Microsemi PolarFire.
+		DEVICE_FAMILY_SPARTAN,      -- Xilinx Spartan.
+		DEVICE_FAMILY_ZYNQ,         -- Xilinx Zynq.
+		DEVICE_FAMILY_ARTIX,        -- Xilinx Artix.
+		DEVICE_FAMILY_KINTEX,       -- Xilinx Kintex.
+		DEVICE_FAMILY_VIRTEX        -- Xilinx Virtex.
 	);
 
+	-- A series of devices, which share common features, e.g. primitives. See :vhdl:func:`DEVICE_SERIES`.
 	type T_DEVICE_SERIES is (
-		DEVICE_SERIES_UNKNOWN,
-		DEVICE_SERIES_GENERIC,
-
-		-- AMD / Xilinx
-		DEVICE_SERIES_7_SERIES,
-		DEVICE_SERIES_ULTRASCALE,
-		DEVICE_SERIES_ULTRASCALE_PLUS,
-		DEVICE_SERIES_VERSAL,
-
-		-- Intel / Altera
-		DEVICE_SERIES_CYCLONE_10_GX,
-		DEVICE_SERIES_ARRIA_10,
-		DEVICE_SERIES_STRATIX_10,
-		DEVICE_SERIES_AGILEX,
-
-		-- Lattice
-		DEVICE_SERIES_ECP5,
-		DEVICE_SERIES_MACHXO2,
-		DEVICE_SERIES_MACHXO3,
-		DEVICE_SERIES_CROSSLINK_NX,
-		DEVICE_SERIES_CERTUS_NX,
-		DEVICE_SERIES_CERTUSPRO_NX,
-		DEVICE_SERIES_MACHXO5_NX,
-		DEVICE_SERIES_AVANT,
-		DEVICE_SERIES_ICE40,
-
-		-- Microchip
-		DEVICE_SERIES_POLARFIRE,
-		DEVICE_SERIES_POLARFIRE_SOC,
-		DEVICE_SERIES_SMARFUSION2,
-		DEVICE_SERIES_IGLOO2,
-
-		-- Efinix
-		DEVICE_SERIES_TRION,
-		DEVICE_SERIES_TITANIUM
+		DEVICE_SERIES_UNKNOWN,          -- The device belongs to no series known to PoC.
+		DEVICE_SERIES_GENERIC,          -- A generic device.
+		DEVICE_SERIES_7_SERIES,         -- Xilinx 7 series, including Zynq-7000.
+		DEVICE_SERIES_ULTRASCALE,       -- Xilinx UltraScale.
+		DEVICE_SERIES_ULTRASCALE_PLUS,  -- Xilinx UltraScale+, including Zynq UltraScale+.
+		DEVICE_SERIES_VERSAL,           -- AMD Versal.
+		DEVICE_SERIES_CYCLONE_10_GX,    -- Intel Cyclone 10 GX.
+		DEVICE_SERIES_ARRIA_10,         -- Intel Arria 10.
+		DEVICE_SERIES_STRATIX_10,       -- Intel Stratix 10.
+		DEVICE_SERIES_AGILEX,           -- Intel Agilex.
+		DEVICE_SERIES_ECP5,             -- Lattice ECP5.
+		DEVICE_SERIES_MACHXO2,          -- Lattice MachXO2.
+		DEVICE_SERIES_MACHXO3,          -- Lattice MachXO3.
+		DEVICE_SERIES_CROSSLINK_NX,     -- Lattice CrossLink-NX.
+		DEVICE_SERIES_CERTUS_NX,        -- Lattice Certus-NX.
+		DEVICE_SERIES_CERTUSPRO_NX,     -- Lattice CertusPro-NX.
+		DEVICE_SERIES_MACHXO5_NX,       -- Lattice MachXO5-NX.
+		DEVICE_SERIES_AVANT,            -- Lattice Avant.
+		DEVICE_SERIES_ICE40,            -- Lattice iCE40.
+		DEVICE_SERIES_POLARFIRE,        -- Microchip PolarFire.
+		DEVICE_SERIES_POLARFIRE_SOC,    -- Microchip PolarFire SoC.
+		DEVICE_SERIES_SMARFUSION2,      -- Microchip SmartFusion2.
+		DEVICE_SERIES_IGLOO2,           -- Microchip IGLOO2.
+		DEVICE_SERIES_TRION,            -- Efinix Trion.
+		DEVICE_SERIES_TITANIUM          -- Efinix Titanium.
 	);
 
-	-- List of known devices
-	-- ---------------------------------------------------------------------------
+	-- A generation of a device family.
+	--
+	-- Not every device of this enumeration is supported. See :vhdl:func:`DEVICE` for the recognized names, and
+	-- :vhdl:func:`DEVICE_INFO` for the supported devices.
 	type T_DEVICE is (
-		DEVICE_UNKNOWN,
-		DEVICE_GENERIC,
-		-- Altera
-		DEVICE_MAX2, DEVICE_MAX10,                                          -- Altera.Max
-		DEVICE_ARRIA1, DEVICE_ARRIA2, DEVICE_ARRIA5, DEVICE_ARRIA10,        -- Altera.Arria
-		DEVICE_CYCLONE1, DEVICE_CYCLONE2, DEVICE_CYCLONE3, DEVICE_CYCLONE4, -- Altera.Cyclone
-		DEVICE_CYCLONE5,                                                  --
-		DEVICE_STRATIX1, DEVICE_STRATIX2, DEVICE_STRATIX3, DEVICE_STRATIX4, -- Altera.Stratix
-			DEVICE_STRATIX5, DEVICE_STRATIX10,                                --
-		-- Lattice
-		DEVICE_ICE40, DEVICE_ICE65, DEVICE_ICE5,                            -- Lattice.iCE
-		DEVICE_MACHXO, DEVICE_MACHXO2,                                      -- Lattice.MachXO
-		DEVICE_ECP3, DEVICE_ECP4, DEVICE_ECP5,                              -- Lattice.ECP
-		-- Microsemi
-		DEVICE_SMARTFUSION2,                                                -- Microsemi.SmartFusion
-		DEVICE_POLARFIRE,                                                   -- Microsemi.PolarFire
-		-- Xilinx
-		DEVICE_SPARTAN3, DEVICE_SPARTAN6, DEVICE_SPARTAN7,                  -- Xilinx.Spartan
-		DEVICE_ZYNQ7, DEVICE_ZYNQ_ULTRA_PLUS,                               -- Xilinx.Zynq
-		DEVICE_ARTIX7,                                                      -- Xilinx.Artix
-		DEVICE_KINTEX7, DEVICE_KINTEX_ULTRA, DEVICE_KINTEX_ULTRA_PLUS,      -- Xilinx.Kintex
-		DEVICE_VIRTEX4, DEVICE_VIRTEX5,  DEVICE_VIRTEX6, DEVICE_VIRTEX7,    -- Xilinx.Virtex
-		DEVICE_VIRTEX_ULTRA, DEVICE_VIRTEX_ULTRA_PLUS                     --
+		DEVICE_UNKNOWN,            -- The device is unknown.
+		DEVICE_GENERIC,            -- A generic device, e.g. for a simulation.
+		DEVICE_MAX2,               -- Altera MAX II.
+		DEVICE_MAX10,              -- Altera MAX 10.
+		DEVICE_ARRIA1,             -- Altera Arria.
+		DEVICE_ARRIA2,             -- Altera Arria II.
+		DEVICE_ARRIA5,             -- Altera Arria V.
+		DEVICE_ARRIA10,            -- Altera Arria 10.
+		DEVICE_CYCLONE1,           -- Altera Cyclone.
+		DEVICE_CYCLONE2,           -- Altera Cyclone II.
+		DEVICE_CYCLONE3,           -- Altera Cyclone III.
+		DEVICE_CYCLONE4,           -- Altera Cyclone IV.
+		DEVICE_CYCLONE5,           -- Altera Cyclone V.
+		DEVICE_STRATIX1,           -- Altera Stratix.
+		DEVICE_STRATIX2,           -- Altera Stratix II.
+		DEVICE_STRATIX3,           -- Altera Stratix III.
+		DEVICE_STRATIX4,           -- Altera Stratix IV.
+		DEVICE_STRATIX5,           -- Altera Stratix V.
+		DEVICE_STRATIX10,          -- Altera Stratix 10.
+		DEVICE_ICE40,              -- Lattice iCE40.
+		DEVICE_ICE65,              -- Lattice iCE65.
+		DEVICE_ICE5,               -- Lattice iCE5.
+		DEVICE_MACHXO,             -- Lattice MachXO.
+		DEVICE_MACHXO2,            -- Lattice MachXO2.
+		DEVICE_ECP3,               -- Lattice ECP3.
+		DEVICE_ECP4,               -- Lattice ECP4.
+		DEVICE_ECP5,               -- Lattice ECP5.
+		DEVICE_SMARTFUSION2,       -- Microsemi SmartFusion2.
+		DEVICE_POLARFIRE,          -- Microsemi PolarFire.
+		DEVICE_SPARTAN3,           -- Xilinx Spartan-3.
+		DEVICE_SPARTAN6,           -- Xilinx Spartan-6.
+		DEVICE_SPARTAN7,           -- Xilinx Spartan-7.
+		DEVICE_ZYNQ7,              -- Xilinx Zynq-7000.
+		DEVICE_ZYNQ_ULTRA_PLUS,    -- Xilinx Zynq UltraScale+.
+		DEVICE_ARTIX7,             -- Xilinx Artix-7.
+		DEVICE_KINTEX7,            -- Xilinx Kintex-7.
+		DEVICE_KINTEX_ULTRA,       -- Xilinx Kintex UltraScale.
+		DEVICE_KINTEX_ULTRA_PLUS,  -- Xilinx Kintex UltraScale+.
+		DEVICE_VIRTEX4,            -- Xilinx Virtex-4.
+		DEVICE_VIRTEX5,            -- Xilinx Virtex-5.
+		DEVICE_VIRTEX6,            -- Xilinx Virtex-6.
+		DEVICE_VIRTEX7,            -- Xilinx Virtex-7.
+		DEVICE_VIRTEX_ULTRA,       -- Xilinx Virtex UltraScale.
+		DEVICE_VIRTEX_ULTRA_PLUS   -- Xilinx Virtex UltraScale+.
 	);
 
-	-- List of known device subtypes
-	-- ---------------------------------------------------------------------------
+	-- A variant within a generation of devices, e.g. with or without transceivers. See :vhdl:func:`DEVICE_SUBTYPE`.
 	type T_DEVICE_SUBTYPE is (
-		DEVICE_SUBTYPE_NONE,
-		DEVICE_SUBTYPE_GENERIC,
-		-- Altera
-		DEVICE_SUBTYPE_E,
-		DEVICE_SUBTYPE_GS,
-		DEVICE_SUBTYPE_GX,
-		DEVICE_SUBTYPE_GT,
-		-- Lattice
-		DEVICE_SUBTYPE_U,
-		DEVICE_SUBTYPE_UM,
-		-- Microsemi
-		-- Xilinx
-		DEVICE_SUBTYPE_X,
-		DEVICE_SUBTYPE_T,
-		DEVICE_SUBTYPE_XT,
-		DEVICE_SUBTYPE_HT,
-		DEVICE_SUBTYPE_LX,
-		DEVICE_SUBTYPE_SXT,
-		DEVICE_SUBTYPE_LXT,
-		DEVICE_SUBTYPE_TXT,
-		DEVICE_SUBTYPE_FXT,
-		DEVICE_SUBTYPE_CXT,
-		DEVICE_SUBTYPE_HXT
+		DEVICE_SUBTYPE_NONE,     -- The device has no subtype.
+		DEVICE_SUBTYPE_GENERIC,  -- A generic device.
+		DEVICE_SUBTYPE_E,        -- Altera E, e.g. Stratix IV E.
+		DEVICE_SUBTYPE_GS,       -- Altera GS.
+		DEVICE_SUBTYPE_GX,       -- Altera GX, e.g. Stratix II GX.
+		DEVICE_SUBTYPE_GT,       -- Altera GT.
+		DEVICE_SUBTYPE_U,        -- Lattice ECP5U.
+		DEVICE_SUBTYPE_UM,       -- Lattice ECP5UM.
+		DEVICE_SUBTYPE_X,        -- Xilinx X.
+		DEVICE_SUBTYPE_T,        -- Xilinx T, e.g. Artix-7 and Kintex-7.
+		DEVICE_SUBTYPE_XT,       -- Xilinx XT, e.g. Virtex-7 XT.
+		DEVICE_SUBTYPE_HT,       -- Xilinx HT, e.g. Virtex-7 HT.
+		DEVICE_SUBTYPE_LX,       -- Xilinx LX, e.g. Spartan-6 LX.
+		DEVICE_SUBTYPE_SXT,      -- Xilinx SXT, e.g. Virtex-5 SXT.
+		DEVICE_SUBTYPE_LXT,      -- Xilinx LXT, e.g. Spartan-6 LXT.
+		DEVICE_SUBTYPE_TXT,      -- Xilinx TXT, e.g. Virtex-5 TXT.
+		DEVICE_SUBTYPE_FXT,      -- Xilinx FXT, e.g. Virtex-5 FXT.
+		DEVICE_SUBTYPE_CXT,      -- Xilinx CXT, e.g. Virtex-6 CXT.
+		DEVICE_SUBTYPE_HXT       -- Xilinx HXT, e.g. Virtex-6 HXT.
 	);
 
-	-- List of known transceiver (sub-)types
-	-- ---------------------------------------------------------------------------
+	-- A type of high-speed serial transceivers. See :vhdl:func:`TRANSCEIVER_TYPE`.
 	type T_TRANSCEIVER is (
-		TRANSCEIVER_NONE,
-		TRANSCEIVER_GENERIC,
-		-- TODO: add more? Altera transceivers
-		-- Altera transceivers
-		TRANSCEIVER_GXB,                                                                                  -- Altera GXB transceiver
-		--Lattice transceivers
-		TRANSCEIVER_MGT,                                                                                  -- Lattice transceiver
-		-- Xilinx transceivers
-		TRANSCEIVER_GTP_DUAL, TRANSCEIVER_GTPE1, TRANSCEIVER_GTPE2,                                       -- Xilinx GTP transceivers
-		TRANSCEIVER_GTX,      TRANSCEIVER_GTXE1, TRANSCEIVER_GTXE2,                                       -- Xilinx GTX transceivers
-		TRANSCEIVER_GTH,      TRANSCEIVER_GTHE1, TRANSCEIVER_GTHE2, TRANSCEIVER_GTHE3, TRANSCEIVER_GTHE4, -- Xilinx GTH transceivers
-		TRANSCEIVER_GTZ,                                                                                  -- Xilinx GTZ transceivers
-		TRANSCEIVER_GTY,                                            TRANSCEIVER_GTYE3, TRANSCEIVER_GTYE4  -- Xilinx GTY transceivers
+		TRANSCEIVER_NONE,      -- The device has no transceivers.
+		TRANSCEIVER_GENERIC,   -- The transceiver of a generic device.
+		TRANSCEIVER_GXB,       -- Altera GXB.
+		TRANSCEIVER_MGT,       -- Lattice transceiver, e.g. of ECP5.
+		TRANSCEIVER_GTP_DUAL,  -- Xilinx GTP, a pair of transceivers, e.g. of Virtex-5 LXT.
+		TRANSCEIVER_GTPE1,     -- Xilinx GTP, e.g. of Spartan-6 LXT.
+		TRANSCEIVER_GTPE2,     -- Xilinx GTP, e.g. of Artix-7.
+		TRANSCEIVER_GTX,       -- Xilinx GTX, e.g. of Virtex-5 FXT.
+		TRANSCEIVER_GTXE1,     -- Xilinx GTX, e.g. of Virtex-6 LXT.
+		TRANSCEIVER_GTXE2,     -- Xilinx GTX, e.g. of Kintex-7.
+		TRANSCEIVER_GTH,       -- Xilinx GTH.
+		TRANSCEIVER_GTHE1,     -- Xilinx GTH, first generation.
+		TRANSCEIVER_GTHE2,     -- Xilinx GTH, second generation.
+		TRANSCEIVER_GTHE3,     -- Xilinx GTH, third generation.
+		TRANSCEIVER_GTHE4,     -- Xilinx GTH, fourth generation.
+		TRANSCEIVER_GTZ,       -- Xilinx GTZ.
+		TRANSCEIVER_GTY,       -- Xilinx GTY.
+		TRANSCEIVER_GTYE3,     -- Xilinx GTY, third generation.
+		TRANSCEIVER_GTYE4      -- Xilinx GTY, fourth generation.
 	);
 
-	-- Properties of an FPGA architecture
-	-- ===========================================================================
+	-- The properties of a device. See :vhdl:func:`DEVICE_INFO`.
 	type T_DEVICE_INFO is record
-		Vendor          : T_VENDOR;
-		Device          : T_DEVICE;
-		DevFamily       : T_DEVICE_FAMILY;
-		DevGeneration   : natural;
-		DevNumber       : natural;
-		DevSubType      : T_DEVICE_SUBTYPE;
-		DevSeries       : T_DEVICE_SERIES;
+		Vendor          : T_VENDOR;          -- The vendor, from :vhdl:func:`VENDOR`.
+		Device          : T_DEVICE;          -- The device, from :vhdl:func:`DEVICE`.
+		DevFamily       : T_DEVICE_FAMILY;   -- The family, from :vhdl:func:`DEVICE_FAMILY`.
+		DevGeneration   : natural;           -- The generation, from :vhdl:func:`DEVICE_GENERATION`.
+		DevNumber       : natural;           -- The number in the device's name, from :vhdl:func:`DEVICE_NUMBER`.
+		DevSubType      : T_DEVICE_SUBTYPE;  -- The subtype, from :vhdl:func:`DEVICE_SUBTYPE`.
+		DevSeries       : T_DEVICE_SERIES;   -- The series, from :vhdl:func:`DEVICE_SERIES`.
 
-		TransceiverType : T_TRANSCEIVER;
-		LUT_FanIn       : positive;
-		DNA_BITS        : natural;
+		TransceiverType : T_TRANSCEIVER;     -- The type of the transceivers, from :vhdl:func:`TRANSCEIVER_TYPE`.
+		LUT_FanIn       : positive;          -- The number of inputs of a lookup table, from :vhdl:func:`LUT_FANIN`.
+		DNA_BITS        : natural;           -- The size of the unique device identifier, from :vhdl:func:`DNA_BITS`.
 	end record;
 
+	-- The properties of the project's device. An IP core uses them to choose its implementation:
+	-- ``if THIS_DEVICE.Vendor = VENDOR_XILINX generate``.
 	constant THIS_DEVICE : T_DEVICE_INFO;
 
-	-- Functions extracting board and PCB properties from "MY_BOARD"
-	-- which is declared in package "project_configuration".
-	-- ===========================================================================
-	function BOARD                             (BoardConfig : string := C_BOARD_STRING_EMPTY)                       return natural;
-	function BOARD_INFO                        (BoardConfig : string := C_BOARD_STRING_EMPTY)                       return T_BOARD_INFO;
-	function BOARD_NAME                        (BoardConfig : string := C_BOARD_STRING_EMPTY)                       return string;
-	function BOARD_DEVICE                      (BoardConfig : string := C_BOARD_STRING_EMPTY)                       return string;
-	function BOARD_UART_BAUDRATE               (BoardConfig : string := C_BOARD_STRING_EMPTY)                       return string;
-	function BOARD_ETH_IPStyle                 (EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY)  return string;
-	function BOARD_ETH_RS_DataInterface        (EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY)  return string;
-	function BOARD_ETH_PHY_Device              (EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY)  return string;
-	function BOARD_ETH_PHY_DeviceAddress       (EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY)  return std_logic_vector;
-	function BOARD_ETH_PHY_DataInterface       (EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY)  return string;
-	function BOARD_ETH_PHY_ManagementInterface (EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY)  return string;
+	-- The index of a board in PoC's list of known boards.
+	--
+	-- The case of the name is ignored. The string's index range must begin at ``1``. For an unknown or an empty name, an
+	-- assertion of severity ``failure`` is reported.
+	function BOARD(
+		BoardConfig : string := C_BOARD_STRING_EMPTY  -- The name of the board; by default, ``MY_BOARD`` of the project.
+	) return natural;
+	-- The description of a board: its name, its device, its UART and its Ethernet interfaces.
+	function BOARD_INFO(BoardConfig : string := C_BOARD_STRING_EMPTY) return T_BOARD_INFO;
+	-- The name of a board as in PoC's list of known boards: for ``kc705``, the result is ``KC705``.
+	function BOARD_NAME(BoardConfig : string := C_BOARD_STRING_EMPTY) return string;
+	-- The name of a board's device, e.g. ``XC7K325T-2FFG900C`` for the board ``KC705``.
+	--
+	-- ``MY_DEVICE`` of the project isn't evaluated. The board ``Custom`` has no known device, so the result is a text
+	-- stating this.
+	function BOARD_DEVICE(BoardConfig : string := C_BOARD_STRING_EMPTY) return string;
+	-- The baud rate of a board's UART, e.g. ``921.6 kBd``. If PoC knows no UART of the board, it is ``0 Bd``.
+	function BOARD_UART_BAUDRATE(BoardConfig : string := C_BOARD_STRING_EMPTY) return string;
+	-- The kind of the IP core for a board's Ethernet interface: ``SOFT`` or ``HARD``.
+	--
+	-- This function and the following functions read a setting of a board's Ethernet interface. If PoC knows no
+	-- interface ``EthID`` of the board, the setting is an empty string.
+	function BOARD_ETH_IPStyle(
+		EthID       : natural := 0;                    -- The index of the Ethernet interface, from 0 to 7.
+		BoardConfig : string  := C_BOARD_STRING_EMPTY  -- The name of the board; by default, ``MY_BOARD`` of the project.
+	) return string;
+	-- The data interface of the Ethernet reconciliation sublayer (RS), e.g. ``GMII``.
+	function BOARD_ETH_RS_DataInterface(EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY) return string;
+	-- The name of the Ethernet PHY, e.g. ``MARVEL_88E1111``.
+	function BOARD_ETH_PHY_Device(EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY) return string;
+	-- The 8-bit address of the Ethernet PHY at its management interface. Without an interface, it is ``x"00"``.
+	function BOARD_ETH_PHY_DeviceAddress(
+		EthID       : natural := 0;                    -- The index of the Ethernet interface, from 0 to 7.
+		BoardConfig : string  := C_BOARD_STRING_EMPTY  -- The name of the board; by default, ``MY_BOARD`` of the project.
+	) return std_logic_vector;
+	-- The data interface of the Ethernet PHY, e.g. ``SGMII``.
+	function BOARD_ETH_PHY_DataInterface(EthID : natural := 0; BoardConfig : string := C_BOARD_STRING_EMPTY) return string;
+	-- The management interface of the Ethernet PHY, e.g. ``MDIO``.
+	function BOARD_ETH_PHY_ManagementInterface(
+		EthID       : natural := 0;                    -- The index of the Ethernet interface, from 0 to 7.
+		BoardConfig : string  := C_BOARD_STRING_EMPTY  -- The name of the board; by default, ``MY_BOARD`` of the project.
+	) return string;
 
-	-- Functions extracting device and architecture properties from "MY_DEVICE"
-	-- which is declared in package "project_configuration".
-	-- ===========================================================================
-	function VENDOR(DeviceString : string := C_DEVICE_STRING_EMPTY)             return T_VENDOR;
-	function SYNTHESIS_TOOL(DeviceString : string := C_DEVICE_STRING_EMPTY)     return T_SYNTHESIS_TOOL;
-	function DEVICE(DeviceString : string := C_DEVICE_STRING_EMPTY)             return T_DEVICE;
-	function DEVICE_FAMILY(DeviceString : string := C_DEVICE_STRING_EMPTY)      return T_DEVICE_FAMILY;
-	function DEVICE_SUBTYPE(DeviceString : string := C_DEVICE_STRING_EMPTY)     return T_DEVICE_SUBTYPE;
-	function DEVICE_SERIES(DeviceString : string := C_DEVICE_STRING_EMPTY)      return T_DEVICE_SERIES;
-	function DEVICE_GENERATION(DeviceString : string := C_DEVICE_STRING_EMPTY)  return natural;
-	function DEVICE_NUMBER(DeviceString : string := C_DEVICE_STRING_EMPTY)      return natural;
+	-- The vendor of a device, read from the first letters of the device's name.
+	--
+	-- ===================================  ====================
+	-- First letters                        Result
+	-- ===================================  ====================
+	-- ``GE``                               ``VENDOR_GENERIC``
+	-- ``EP``                               ``VENDOR_ALTERA``
+	-- ``ICE``, ``LCM``, ``LFE``            ``VENDOR_LATTICE``
+	-- ``MPF``                              ``VENDOR_MICROSEMI``
+	-- ``XC``                               ``VENDOR_XILINX``
+	-- ===================================  ====================
+	--
+	-- For another name, e.g. ``10AX115`` or ``XA7A35T``, an assertion of severity ``failure`` is reported.
+	--
+	-- As in every function with the parameter ``DeviceString``, the device is the first of these names, which is neither
+	-- empty nor ``None``:
+	--
+	-- #. the parameter ``DeviceString``,
+	-- #. ``MY_DEVICE`` in package :vhdl:pack:`project_configuration`,
+	-- #. the device of the board ``MY_BOARD`` in package :vhdl:pack:`project_configuration`.
+	--
+	-- The case of a name is ignored, and only its first 32 characters are used. The string's index range must begin at
+	-- ``1``.
+	function VENDOR(
+		DeviceString : string := C_DEVICE_STRING_EMPTY  -- The name of the device; by default, the project's device.
+	) return T_VENDOR;
+	-- The synthesis tool, derived from the vendor of the device. It isn't the tool, which reads this code.
+	--
+	-- For a Xilinx device, the result is ``SYNTHESIS_TOOL_XILINX_VIVADO`` only in a tool, in which ``1 fs`` is equal to
+	-- ``1 us``, as in versions of Vivado with a broken type ``time``. In a simulation, it is
+	-- ``SYNTHESIS_TOOL_XILINX_XST``. For Altera, it is ``SYNTHESIS_TOOL_ALTERA_QUARTUS2``, for Lattice
+	-- ``SYNTHESIS_TOOL_LATTICE_LSE``, and for Microsemi ``SYNTHESIS_TOOL_SYNOPSIS``.
+	function SYNTHESIS_TOOL(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_SYNTHESIS_TOOL;
+	-- The device, read from its name: for ``XC7A35T-L1CSG324I``, the result is ``DEVICE_ARTIX7``.
+	--
+	-- These names are recognized. For another name, an assertion of severity ``failure`` is reported.
+	--
+	-- * ``GENERIC``
+	-- * Altera Cyclone (``EP1C``, ``EP2C``, ``EP3C``) and Stratix (``EP1S``, ``EP2S``, ``EP4S``, ``EP5S``)
+	-- * Lattice ECP (``LFE3``, ``LFE4``, ``LFE5``)
+	-- * Xilinx Spartan (``XC3S``, ``XC6S``, ``XC7S``), Artix (``XC7A``), Kintex (``XC7K``, ``XCKU``), Virtex (``XC4V``,
+	--   ``XC5V``, ``XC6V``, ``XC7V``, ``XCVU``) and Zynq (``XC7Z``, ``XCZU``)
+	--
+	-- .. attention::
+	--
+	--    * Lattice iCE isn't recognized. MachXO is recognized only with the digit ``0`` instead of the letter ``O``, e.g.
+	--      ``LCMX02``.
+	--    * A Kintex or Virtex UltraScale+ device is returned as UltraScale: for ``XCKU5P``, the result is
+	--      ``DEVICE_KINTEX_ULTRA``.
+	function DEVICE(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE;
+	-- The family of a device: for ``XC7A35T-L1CSG324I``, the result is ``DEVICE_FAMILY_ARTIX``.
+	--
+	-- .. attention::
+	--
+	--    For a Lattice or Microsemi device, and for a Kintex or Virtex UltraScale device, an assertion of severity
+	--    ``failure`` is reported.
+	function DEVICE_FAMILY(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE_FAMILY;
+	-- The subtype of a device: for ``XC6SLX45-3CSG324``, the result is ``DEVICE_SUBTYPE_LX``.
+	--
+	-- For Altera Cyclone, Zynq and UltraScale devices, the result is ``DEVICE_SUBTYPE_NONE``. For an unknown subtype, an
+	-- assertion of severity ``failure`` is reported. This is always the case for Stratix I, Stratix V, ECP3, ECP4, MachXO,
+	-- Spartan-3 and Virtex-4.
+	--
+	-- .. attention::
+	--
+	--    * A Virtex-7 XT or HT device is returned as ``DEVICE_SUBTYPE_T``, and an ECP5UM device as ``DEVICE_SUBTYPE_U``.
+	--    * A Spartan-6 LX or Virtex-5 LX device is returned as ``DEVICE_SUBTYPE_LXT``, if its package's name contains a
+	--      ``T``, e.g. ``XC6SLX9-2FTG256C``.
+	--    * For a Spartan-7 device without an ``X`` behind its number, e.g. ``XC7S25-1CSGA324C``, an assertion of severity
+	--      ``failure`` is reported.
+	function DEVICE_SUBTYPE(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE_SUBTYPE;
+	-- The series of a device: for ``XC7A35T-L1CSG324I``, the result is ``DEVICE_SERIES_7_SERIES``.
+	--
+	-- For a device without a series in :vhdl:type:`T_DEVICE_SERIES`, e.g. Spartan-6 or Cyclone III, the result is
+	-- ``DEVICE_SERIES_UNKNOWN``. A Kintex or Virtex UltraScale+ device is returned as ``DEVICE_SERIES_ULTRASCALE``.
+	function DEVICE_SERIES(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE_SERIES;
+	-- The generation of a device: ``7`` for the Xilinx 7 series, else ``0``.
+	function DEVICE_GENERATION(DeviceString : string := C_DEVICE_STRING_EMPTY) return natural;
+	-- The number in a device's name, which describes the size of the device: for ``XC7A35T-L1CSG324I``, it is ``35``.
+	--
+	-- For a generic device, the result is ``0``.
+	--
+	-- .. attention::
+	--
+	--    The number is read only, if a letter follows directly. Else, the result is ``0``, e.g. for ``XC7Z020-1CLG484``.
+	function DEVICE_NUMBER(DeviceString : string := C_DEVICE_STRING_EMPTY) return natural;
 
-	function TRANSCEIVER_TYPE(DeviceString : string := C_DEVICE_STRING_EMPTY)   return T_TRANSCEIVER;
-	function LUT_FANIN(DeviceString : string := C_DEVICE_STRING_EMPTY)          return positive;
-	function DNA_BITS(DeviceString : string := C_DEVICE_STRING_EMPTY)       return natural;
+	-- The type of a device's transceivers: for ``XC7K325T-2FFG900C``, the result is ``TRANSCEIVER_GTXE2``.
+	--
+	-- Without transceivers, the result is ``TRANSCEIVER_NONE``. For a device without a known subtype, for Kintex and
+	-- Virtex UltraScale, and for Virtex-6 CXT, an assertion of severity ``failure`` is reported.
+	--
+	-- .. attention::
+	--
+	--    The result is wrong for some devices. It is ``TRANSCEIVER_GTXE2`` for:
+	--
+	--    * each Virtex-7 device, although e.g. ``XC7VX690T`` has GTH transceivers,
+	--    * a Zynq-7000 device with a hyphen behind its number, although e.g. ``XC7Z020-1CLG484`` has no transceivers,
+	--    * each Zynq UltraScale+ device, although these devices have no GTX transceivers.
+	--
+	--    A Spartan-6 LX or Virtex-5 LX device can be returned with transceivers. See :vhdl:func:`DEVICE_SUBTYPE`.
+	function TRANSCEIVER_TYPE(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_TRANSCEIVER;
+	-- The number of inputs of a lookup table (LUT), which PoC assumes for a device.
+	--
+	-- It is ``4`` for Cyclone I to III, Stratix I and II, ECP5 and Spartan-3. It is ``6`` for a generic device, Stratix IV
+	-- and V, and the other Xilinx devices. For ECP3, ECP4 and MachXO, an assertion of severity ``failure`` is reported.
+	function LUT_FANIN(DeviceString : string := C_DEVICE_STRING_EMPTY) return positive;
+	-- The number of bits, which PoC uses for a device's unique identifier (Xilinx: *Device DNA*).
+	--
+	-- It is ``64`` for the Xilinx 7 series, ECP5 and MachXO2, and ``96`` for UltraScale and UltraScale+. For a device
+	-- without a known identifier, it is ``0``.
+	function DNA_BITS(DeviceString : string := C_DEVICE_STRING_EMPTY) return natural;
 
-	function DEVICE_INFO(DeviceString : string := C_DEVICE_STRING_EMPTY)        return T_DEVICE_INFO;
+	-- All properties of a device in one record. Each call reports the properties as notes.
+	--
+	-- Prefer the constant :vhdl:const:`THIS_DEVICE` for the project's device.
+	--
+	-- Every property must be known, otherwise an assertion of severity ``failure`` is reported. These devices are
+	-- supported:
+	--
+	-- * the generic device ``GENERIC``,
+	-- * Altera: Cyclone I to III, Stratix II, and Stratix IV E and GX,
+	-- * Xilinx: Spartan-6, Virtex-5, Virtex-6 (without CXT), Artix-7, Kintex-7, Virtex-7, Zynq-7000 and Zynq UltraScale+.
+	function DEVICE_INFO(DeviceString : string := C_DEVICE_STRING_EMPTY) return T_DEVICE_INFO;
 
-	-- Convert T_DEVICE to string representation as required by "altera_mf" library
-	-- =============================================================================
+	-- The name of an Altera device family, as needed by Altera's library ``altera_mf``: for ``DEVICE_STRATIX4``, the
+	-- result is ``Stratix IV``.
+	--
+	-- For a device, which isn't an Arria, Cyclone or Stratix, an assertion of severity ``failure`` is reported.
 	function getAlteraDeviceName (device : T_DEVICE) return string;
 
-	-- force FSM to predefined encoding in debug mode
-	-- ===========================================================================
+	-- The encoding of a finite state machine (FSM), as a value for a synthesis attribute, e.g. ``fsm_encoding``.
+	--
+	-- If ``debug`` is ``true``, the encoding is ``gray``, so the states are known when debugging. Else, the synthesis tool
+	-- chooses the encoding: the result is ``auto`` for Xilinx and ``default`` for Altera. For the devices of other vendors
+	-- and the generic device, an assertion of severity ``failure`` is reported.
 	function getFSMEncoding_gray(debug : boolean) return string;
+
+	-- TODO: add more? Altera transceivers
 end package;
 
 
