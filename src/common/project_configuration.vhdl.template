@@ -3,21 +3,6 @@
 --                  Martin Zabel
 --                  Patrick Lehmann
 --
--- Package:         Project specific configuration.
---
--- Description:
--- ------------------------------------
---    This is a template file.
---
---    The global packages common/config and common/board evaluate the settings
---    declared in this file.
---
---    USAGE:
---      1) Copy this file into your project's source directory and rename it to
---         "project_configuration.vhdl".
---      2) Add file to library "PoC" in your synthesis tool.
---      3) Change setup appropriately.
---
 -- License:
 -- =============================================================================
 -- Copyright 2007-2015 Technische Universitaet Dresden - Germany,
@@ -37,11 +22,62 @@
 -- =============================================================================
 
 
+-- The configuration of PoC for a project: its board and its device.
+--
+-- To configure PoC:
+--
+-- #. Copy the template :file:`src/common/project_configuration.vhdl.template` into the project's source directory, and
+--    rename it to :file:`project_configuration.vhdl`.
+-- #. Add the file to the library ``PoC``. It must be compiled before package :vhdl:pack:`config`, which evaluates it.
+-- #. Set :vhdl:const:`MY_BOARD` and :vhdl:const:`MY_DEVICE`.
+--
+-- ========================================  ============  ====================
+-- Project                                   ``MY_BOARD``  ``MY_DEVICE``
+-- ========================================  ============  ====================
+-- A board known to PoC                      ``KC705``     ``None``
+-- Another board                             ``Custom``    ``XC6SLX45-3CSG324``
+-- A simulation without a board or a vendor  ``GENERIC``   ``None``
+-- ========================================  ============  ====================
+--
+-- The file describes the project, not the computer. So keep it in the version control system.
+--
+-- .. seealso::
+--
+--    :vhdl:pack:`local_configuration`
+--       |rarr| The configuration of a project on the local computer.
 package project_configuration is
-	-- Change these lines to setup configuration.
-	constant MY_BOARD  : string := "CHANGE THIS"; -- e.g. Custom, ML505, KC705, Atlys
-	constant MY_DEVICE : string := "CHANGE THIS"; -- e.g. GENERIC, XC5VLX50T-1FF1136, EP2SGX90FF1508C3
+	-- The name of the project's board. The case of the name is ignored.
+	--
+	-- * A board known to PoC, e.g. ``KC705``, ``Arty``, ``ZedBoard`` or ``DE4``. All boards are listed in
+	--   :file:`src/common/config.vhdl`, see ``C_BOARD_INFO_LIST``.
+	-- * ``Custom`` for each other board. Then, :vhdl:const:`MY_DEVICE` must name the device.
+	-- * ``GENERIC`` for no specific board, e.g. in a simulation.
+	--
+	-- The board sets the device, if :vhdl:const:`MY_DEVICE` is ``None``. Some IP cores support only some boards, e.g.
+	-- ``io_FanControl``.
+	--
+	-- .. attention::
+	--
+	--    The name must be known, even if :vhdl:const:`MY_DEVICE` is set. Otherwise, e.g. for an unchanged template, an
+	--    assertion of severity ``failure`` is reported.
+	--
+	--    This is also the case for some known boards, as PoC doesn't support their devices, e.g. ``ArtyS7`` and
+	--    ``ECP5 Versa``. See :vhdl:func:`DEVICE_INFO` for the supported devices.
+	constant MY_BOARD  : string := "CHANGE THIS";
+	-- The name of the project's device. The case of the name is ignored.
+	--
+	-- * ``None`` to use the device of the board :vhdl:const:`MY_BOARD`.
+	-- * The full name of a device with its package and its speed grade, e.g. ``XC5VLX50T-1FF1136`` or
+	--   ``EP2SGX90FF1508C3``. It is used instead of the board's device.
+	-- * ``GENERIC`` for no specific device, e.g. in a simulation.
+	--
+	-- PoC reads the vendor and the properties of the device from this name, and many IP cores use them to choose an
+	-- implementation, e.g. ``sync_Bits``. See :vhdl:func:`DEVICE_INFO` for the supported devices. For another device, an
+	-- assertion of severity ``failure`` is reported.
+	constant MY_DEVICE : string := "CHANGE THIS";
 
-	-- For internal use only
-	constant MY_VERBOSE : boolean := FALSE;       -- activate detailed report statements in functions and procedures
+	-- ``true`` to report additional messages of PoC's functions, e.g. the used board and device.
+	--
+	-- It is for internal use, to debug PoC. IP cores read it as :vhdl:const:`POC_VERBOSE`.
+	constant MY_VERBOSE : boolean := FALSE;
 end package;
