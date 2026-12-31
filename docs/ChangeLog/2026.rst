@@ -31,7 +31,7 @@ New in v3.2.0 (unreleased)
   * The pages of the common packages show their types, constants and subprograms, read from the VHDL sources by
     VHDLDomain:
 
-    * :ref:`PKG/components`
+    * :ref:`PKG/components`: each declaration is documented.
     * :ref:`PKG/config`, with the two configuration packages of a project
     * :ref:`PKG/math`
     * :ref:`PKG/physical` (new page)
