@@ -33,7 +33,7 @@ New in v3.2.0 (unreleased)
 
     * :ref:`PKG/components`
     * :ref:`PKG/config`, with the two configuration packages of a project
-    * :ref:`PKG/math`
+    * :ref:`PKG/math`: each declaration is documented.
     * :ref:`PKG/physical` (new page)
     * :ref:`PKG/ProtectedTypes` (new page)
     * :ref:`PKG/strings`
