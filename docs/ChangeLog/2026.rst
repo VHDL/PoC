@@ -16,6 +16,8 @@ New in v3.2.0 (unreleased)
 
   * GitHub Actions: the package index is updated before ``tcllib`` is installed. With an outdated index, the
     installation failed.
+  * GitHub Actions: the documentation is published only for ``main``, ``dev`` and release tags. Pipelines of other
+    branches and of pull-requests failed, as GitHub Pages rejects them.
 
 * VHDL Common Packages
 

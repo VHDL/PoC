@@ -122,13 +122,13 @@ jobs:
       pdf_artifact:   'PoC-PDF'
       can-fail:       'true'
 
-# TODO: only when on master branch
   PublishToGitHubPages:
     uses: pyTooling/Actions/.github/workflows/PublishToGitHubPages.yml@r9
     needs:
+      - Prepare
       - Documentation
       - Simulate
-#    if: (success() || failure()) && needs.Documentation.result == 'success'
+    if: needs.Prepare.outputs.publish_pages == 'true'
     with:
       doc:      'PoC-HTML'
 #      coverage: 'PoC-Coverage-HTML'
@@ -138,7 +138,10 @@ jobs:
     needs:
       - Prepare
       - PublishToGitHubPages
-    if: needs.Prepare.outputs.is_release_commit == 'true' && github.event_name != 'schedule'
+    if: >-
+      !failure() && !cancelled()
+       && needs.Prepare.outputs.is_release_commit == 'true'
+       && github.event_name != 'schedule'
     permissions:
       contents: write  # required for create tag
       actions:  write  # required for trigger workflow
@@ -151,7 +154,9 @@ jobs:
     needs:
       - Prepare
       - PublishToGitHubPages
-    if: needs.Prepare.outputs.is_release_tag == 'true'
+    if: >-
+      !failure() && !cancelled()
+       && needs.Prepare.outputs.is_release_tag == 'true'
     permissions:
       contents: write
       actions:  write
