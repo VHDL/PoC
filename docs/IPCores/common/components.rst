@@ -14,14 +14,6 @@
 PoC.components Package
 ======================
 
-Common primitives like flip-flops, counters, shift registers, comparators and multiplexers as functions, so each is
-used in a single line of code.
-
-.. attention::
-
-   The parameter ``INIT`` of some functions is the reset value, not the value after programming the device, e.g. an
-   FPGA. The initial value must be set in the declaration of the signal.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 

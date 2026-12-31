@@ -14,13 +14,6 @@
 PoC.common Context
 ==================
 
-The common packages are used by all IP cores. The context provides them by a single line:
-
-.. code-block:: VHDL
-
-   library PoC;
-   context PoC.common;
-
 .. vhdl:current-library:: PoC
    :design: PoC
 

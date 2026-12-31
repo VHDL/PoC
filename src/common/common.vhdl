@@ -1,12 +1,6 @@
 -- =============================================================================
 -- Authors:         Patrick Lehmann
 --
--- Context:         Provides all packages from <PoCRoot>/src/common.
---
--- Description:
--- -------------------------------------
---    This package provides all common packages as a single context.
---
 -- License:
 -- =============================================================================
 -- Copyright 2024-2026 The PoC-Library Authors
@@ -26,6 +20,16 @@
 -- limitations under the License.
 -- =============================================================================
 
+-- The common packages of PoC in a single context. Most IP cores use some of these packages.
+--
+-- With the context, a design unit does not need a use clause for each package:
+--
+-- .. code-block:: VHDL
+--
+--    library PoC;
+--    context PoC.common;
+--
+-- The package :vhdl:pack:`ProtectedTypes` isn't part of the context.
 context common is
 	library PoC ;
 	use     PoC.config.all;

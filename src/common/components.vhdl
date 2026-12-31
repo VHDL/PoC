@@ -1,18 +1,6 @@
 -- =============================================================================
 -- Authors:           Patrick Lehmann
 --
--- Package:           Common primitives described as a function
---
--- Description:
--- -------------------------------------
---    This packages describes common primitives like flip flops and multiplexers
---    as a function to use them as one-liners.
---
---  ATTENSION:
---    The parameter 'constant INIT' of some functions is actually the reset
---    value, not the initial value after device programming (e.g. for FPGAs),
---    this value MUST be set via signal declaration!
---
 -- License:
 -- =============================================================================
 -- Copyright 2025-2026 The PoC-Library Authors
@@ -38,54 +26,191 @@ use     IEEE.numeric_std.all;
 
 use     work.utils.all;
 
+
+-- Common primitives like flip-flops, counters, shift registers, comparators and multiplexers as functions, so each is
+-- used in a single line of code.
+--
+-- * Registers: :vhdl:func:`registered` makes a register optional.
+-- * Flip-flops: RS flip-flops, e.g. :vhdl:func:`ffrs`, D flip-flops, e.g. :vhdl:func:`ffdse`, and T flip-flops, e.g.
+--   :vhdl:func:`fftre`.
+-- * Counters: :vhdl:func:`upcounter_next` counts up, and :vhdl:func:`downcounter_neg` checks the end of a counter
+--   counting down.
+-- * Shift registers, e.g. :vhdl:func:`shreg_left`, and rotate registers, e.g. :vhdl:func:`rreg_left`.
+-- * Comparators, e.g. :vhdl:func:`comp(unsigned, unsigned)`, and multiplexers, e.g.
+--   :vhdl:func:`mux(std_logic, std_logic, std_logic)`.
+--
+-- The functions for flip-flops, counters and shift registers compute the next value from the current value. The
+-- assignment with a clock edge creates the register, so set, reset and enable are synchronous:
+--
+-- .. code-block:: VHDL
+--
+--    Counter <= upcounter_next(cnt => Counter, rst => Reset, en => Enable) when rising_edge(Clock);
+--
+-- .. attention::
+--
+--    The parameter ``INIT`` of some functions is the reset value, not the value after programming the device, e.g. an
+--    FPGA. The initial value must be set in the declaration of the signal.
 package components is
-	-- implement an optional register stage
+	-- The condition for an optional register: ``rising_edge(Clock)``, if ``IsRegistered`` is ``true``, else ``true``.
+	--
+	-- For example, ``Output <= Input when registered(Clock, ADD_REGISTER);`` is a register or a wire.
 	function registered(signal Clock : std_logic; constant IsRegistered : boolean) return boolean;
 
-	-- FlipFlop functions
-	-- ===========================================================================
-	-- RS-FlipFlops
-	function ffrs(q : std_logic;  rst : std_logic := '0'; set : std_logic := '0') return std_logic;        -- RS-FlipFlop with dominant rst
-	function ffsr(q : std_logic;  rst : std_logic := '0'; set : std_logic := '0') return std_logic;        -- RS-FlipFlop with dominant set
-	-- D-FlipFlops (Delay)
-	function ffdre(q : std_logic;          d : std_logic;        rst : std_logic := '0'; en : std_logic := '1'; constant INIT : std_logic := '0')                     return std_logic;         -- D-FlipFlop with reset and enable
-	function ffdre(q : std_logic_vector;   d : std_logic_vector; rst : std_logic := '0'; en : std_logic := '1'; constant INIT : std_logic_vector := (0 to 0 => '0'))  return std_logic_vector;  -- D-FlipFlop with reset and enable
-	function ffdse(q : std_logic;          d : std_logic;        set : std_logic := '0'; en : std_logic := '1')                                                       return std_logic;         -- D-FlipFlop with set and enable
-	-- T-FlipFlops (Toggle)
-	function fftre(q : std_logic;          t : std_logic;        rst : std_logic := '0'; en : std_logic := '1'; constant INIT : std_logic := '0')                     return std_logic;         -- T-FlipFlop with reset and enable
-	function fftse(q : std_logic;          t : std_logic;        set : std_logic := '0'; en : std_logic := '1')                                                       return std_logic;         -- T-FlipFlop with set and enable
+	-- The next value of an RS flip-flop. The reset has priority over the set.
+	function ffrs(q : std_logic; rst : std_logic := '0'; set : std_logic := '0') return std_logic;
+	-- The next value of an RS flip-flop. The set has priority over the reset.
+	function ffsr(q : std_logic; rst : std_logic := '0'; set : std_logic := '0') return std_logic;
+	-- The next value of a D flip-flop with reset and enable. The reset has priority over the enable.
+	function ffdre(
+		q             : std_logic;         -- The current value.
+		d             : std_logic;         -- The next value, if enabled.
+		rst           : std_logic := '0';  -- The reset.
+		en            : std_logic := '1';  -- The enable; the value is kept for ``'0'``.
+		constant INIT : std_logic := '0'   -- The reset value; a synthesis supports only ``'0'`` and ``'1'``.
+	) return std_logic;
+	-- The next value of a register of D flip-flops with reset and enable. The reset has priority over the enable.
+	--
+	-- If ``INIT`` is shorter than ``q``, it's filled up with ``'0'``.
+	--
+	-- .. attention::
+	--
+	--    ``d`` must have the same index range as ``q``, because the bits are assigned by their index. The range of a
+	--    literal is ascending, so for ``q(3 downto 0)``, the function ``ffdre(q, "0011")`` returns ``"1100"``.
+	function ffdre(
+		q             : std_logic_vector;                    -- The current value.
+		d             : std_logic_vector;                    -- The next value, if enabled.
+		rst           : std_logic := '0';                    -- The reset.
+		en            : std_logic := '1';                    -- The enable; the value is kept for ``'0'``.
+		constant INIT : std_logic_vector := (0 to 0 => '0')  -- The reset value; by default, all bits are ``'0'``.
+	) return std_logic_vector;
+	-- The next value of a D flip-flop with set and enable. The set has priority over the enable.
+	function ffdse(
+		q   : std_logic;         -- The current value.
+		d   : std_logic;         -- The next value, if enabled.
+		set : std_logic := '0';  -- The set: the next value is ``'1'``.
+		en  : std_logic := '1'   -- The enable; the value is kept for ``'0'``.
+	) return std_logic;
+	-- The next value of a T flip-flop with reset and enable. The reset has priority over the enable.
+	function fftre(
+		q             : std_logic;         -- The current value.
+		t             : std_logic;         -- The toggle: the value is inverted, if enabled.
+		rst           : std_logic := '0';  -- The reset.
+		en            : std_logic := '1';  -- The enable; the value is kept for ``'0'``.
+		constant INIT : std_logic := '0'   -- The reset value; a synthesis supports only ``'0'`` and ``'1'``.
+	) return std_logic;
+	-- The next value of a T flip-flop with set and enable. The set has priority over the enable.
+	function fftse(
+		q   : std_logic;         -- The current value.
+		t   : std_logic;         -- The toggle: the value is inverted, if enabled.
+		set : std_logic := '0';  -- The set: the next value is ``'1'``.
+		en  : std_logic := '1'   -- The enable; the value is kept for ``'0'``.
+	) return std_logic;
 
-	-- counter
-	function upcounter_next(   cnt : unsigned;   rst : std_logic := '0'; en : std_logic := '1'; constant INIT : natural := 0)     return unsigned;
-	function upcounter_equal(  cnt : unsigned; value : natural) return std_logic;
-	function downcounter_next( cnt : signed;    init : unsigned;        rst : std_logic := '0';            en : std_logic := '1') return signed;
-	function downcounter_next( cnt : signed;     rst : std_logic := '0'; en : std_logic := '1'; constant INIT : natural := 0)     return signed;
-	function downcounter_equal(cnt : signed;   value : integer) return std_logic;
-	function downcounter_neg(  cnt : signed) return std_logic;
+	-- The next value of a counter counting up. The reset has priority over the enable.
+	--
+	-- After its highest value, the counter continues with ``0``.
+	function upcounter_next(
+		cnt           : unsigned;          -- The current value.
+		rst           : std_logic := '0';  -- The reset.
+		en            : std_logic := '1';  -- The enable; the value is kept for ``'0'``.
+		constant INIT : natural := 0       -- The reset value.
+	) return unsigned;
+	-- ``'1'``, if a counter counting up has reached ``value``.
+	--
+	-- The comparison is optimized: it checks only the bits, which are ``'1'`` in ``value``. So the result is correct only
+	-- for a counter, which doesn't count further than ``value``. For the value ``5``, the result is also ``'1'`` for
+	-- ``7``.
+	function upcounter_equal(cnt : unsigned; value : natural) return std_logic;
+	-- The next value of a counter counting down, with a signal as reset value. The reset has priority over the enable.
+	--
+	-- The counter doesn't stop at ``0``: it continues with negative numbers, see :vhdl:func:`downcounter_neg`. After its
+	-- lowest value, it continues with its highest value.
+	function downcounter_next(
+		cnt  : signed;            -- The current value, with 1 bit more than ``init``.
+		init : unsigned;          -- The reset value.
+		rst  : std_logic := '0';  -- The reset.
+		en   : std_logic := '1'   -- The enable; the value is kept for ``'0'``.
+	) return signed;
+	-- The next value of a counter counting down, with a constant as reset value. The reset has priority over the enable.
+	--
+	-- The counter must have at least ``log2ceil(INIT) + 2`` bits, else an assertion of severity ``failure`` is reported.
+	-- For example, 5 bits are needed for ``7``. This isn't checked for ``0``.
+	function downcounter_next(
+		cnt           : signed;            -- The current value.
+		rst           : std_logic := '0';  -- The reset.
+		en            : std_logic := '1';  -- The enable; the value is kept for ``'0'``.
+		constant INIT : natural := 0       -- The reset value.
+	) return signed;
+	-- Intended to be ``'1'``, if a counter counting down has reached ``value``.
+	--
+	-- .. attention::
+	--
+	--    The result is wrong: it's always ``'1'``, except for the value ``0`` and the counter ``-1``.
+	function downcounter_equal(cnt : signed; value : integer) return std_logic;
+	-- ``'1'``, if a counter counting down is negative.
+	--
+	-- A counter starting with ``N`` is negative after ``N + 1`` steps. ``cnt`` must have a descending range.
+	function downcounter_neg(cnt : signed) return std_logic;
 
-	-- shiftregisters
-	function shreg_left( q : std_logic_vector; i : std_logic; en : std_logic := '1') return std_logic_vector;
+	-- The next value of a shift register shifting to the left, without a reset.
+	--
+	-- The bit ``i`` is inserted on the right side, and the leftmost bit is lost: ``"1001"`` and ``'1'`` become
+	-- ``"0011"``. If ``en`` is ``'0'``, the value is kept. ``q`` must have a descending range.
+	function shreg_left(q : std_logic_vector; i : std_logic; en : std_logic := '1') return std_logic_vector;
+	-- The next value of a shift register shifting to the right, without a reset. The bit ``i`` is inserted on the left
+	-- side.
+	--
+	-- .. attention::
+	--
+	--    The function can't be used: It reads the bit ``q'right - 1``, which doesn't exist, so a simulation is aborted.
 	function shreg_right(q : std_logic_vector; i : std_logic; en : std_logic := '1') return std_logic_vector;
-	-- rotate registers
-	function rreg_left( q : std_logic_vector; en : std_logic := '1') return std_logic_vector;
+	-- The next value of a register rotating to the left, without a reset.
+	--
+	-- The leftmost bit is moved to the right side: ``"1001"`` becomes ``"0011"``. If ``en`` is ``'0'``, the value is
+	-- kept. ``q`` must have a descending range.
+	function rreg_left(q : std_logic_vector; en : std_logic := '1') return std_logic_vector;
+	-- The next value of a register rotating to the right, without a reset. The rightmost bit is moved to the left side.
+	--
+	-- .. attention::
+	--
+	--    The function can't be used: It reads the bit ``q'right - 1``, which doesn't exist, so a simulation is aborted.
 	function rreg_right(q : std_logic_vector; en : std_logic := '1') return std_logic_vector;
 
-	-- compare
+	-- Compare two vectors as unsigned numbers. Each call reports a warning about this conversion.
+	--
+	-- The result has 2 bits:
+	--
+	-- * ``"10"``: ``value1`` is less than ``value2``.
+	-- * ``"00"``: Both values are equal.
+	-- * ``"01"``: ``value1`` is greater than ``value2``.
 	function comp(value1 : std_logic_vector; value2 : std_logic_vector) return std_logic_vector;
-	function comp(value1 : unsigned;         value2 : unsigned) return unsigned;
-	function comp(value1 : signed;           value2 : signed)   return signed;
+	-- Compare two unsigned numbers: ``"10"`` for less, ``"00"`` for equal, and ``"01"`` for greater.
+	function comp(value1 : unsigned; value2 : unsigned) return unsigned;
+	-- Compare two signed numbers: ``"10"`` for less, ``"00"`` for equal, and ``"01"`` for greater.
+	function comp(value1 : signed; value2 : signed) return signed;
+	-- ``'1'``, if all bits of a vector are ``'0'``. The result for a null vector is ``'0'``.
 	function comp_allzero(value : std_logic_vector) return std_logic;
-	function comp_allzero(value : unsigned)         return std_logic;
-	function comp_allzero(value : signed)           return std_logic;
-	function comp_allone( value : std_logic_vector) return std_logic;
-	function comp_allone( value : unsigned)         return std_logic;
-	function comp_allone( value : signed)           return std_logic;
+	-- ``'1'``, if all bits of an unsigned number are ``'0'``.
+	function comp_allzero(value : unsigned) return std_logic;
+	-- ``'1'``, if all bits of a signed number are ``'0'``.
+	function comp_allzero(value : signed) return std_logic;
+	-- ``'1'``, if all bits of a vector are ``'1'``. The result for a null vector is ``'0'``.
+	function comp_allone(value : std_logic_vector) return std_logic;
+	-- ``'1'``, if all bits of an unsigned number are ``'1'``.
+	function comp_allone(value : unsigned) return std_logic;
+	-- ``'1'``, if all bits of a signed number are ``'1'``.
+	function comp_allone(value : signed) return std_logic;
 
-	-- multiplexing
-	function mux(sel : std_logic; sl0  : std_logic;        sl1  : std_logic)        return std_logic;
+	-- A multiplexer for single bits: ``sl0``, if ``sel`` is ``'0'``, and ``sl1``, if ``sel`` is ``'1'``.
+	function mux(sel : std_logic; sl0 : std_logic; sl1 : std_logic) return std_logic;
+	-- A multiplexer for vectors of the same length: ``slv0``, if ``sel`` is ``'0'``, and ``slv1``, if ``sel`` is ``'1'``.
 	function mux(sel : std_logic; slv0 : std_logic_vector; slv1 : std_logic_vector) return std_logic_vector;
-	function mux(sel : std_logic; us0  : unsigned;         us1  : unsigned)         return unsigned;
-	function mux(sel : std_logic; s0   : signed;           s1   : signed)           return signed;
+	-- A multiplexer for unsigned numbers of the same length: ``us0``, if ``sel`` is ``'0'``, and ``us1``, if ``sel`` is
+	-- ``'1'``.
+	function mux(sel : std_logic; us0 : unsigned; us1 : unsigned) return unsigned;
+	-- A multiplexer for signed numbers of the same length: ``s0``, if ``sel`` is ``'0'``, and ``s1``, if ``sel`` is
+	-- ``'1'``.
+	function mux(sel : std_logic; s0 : signed; s1 : signed) return signed;
 end package;
 
 
