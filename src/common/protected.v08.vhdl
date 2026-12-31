@@ -1,12 +1,6 @@
 -- =============================================================================
 -- Authors:          Patrick Lehmann
 --
--- Package:         Protected type implementations.
---
--- Description:
--- -------------------------------------
--- .. TODO:: No documentation available.
---
 -- License:
 -- =============================================================================
 -- Copyright 2007-2016 Technische Universitaet Dresden - Germany,
@@ -28,66 +22,106 @@
 library IEEE;
 use     IEEE.math_real.all;
 
+
+-- Protected types, which store a value of type ``boolean``, ``integer``, ``natural``, ``positive`` or ``real`` in a
+-- shared variable.
+--
+-- They are used in simulation only, e.g. to count events of several processes. Each type has the methods ``Set``,
+-- ``Get`` and ``Clear``. The types for numbers, e.g. :vhdl:type:`P_INTEGER`, also have the methods ``Add`` and ``Sub``.
+-- :vhdl:type:`P_BOOLEAN` has the method ``Toggle``.
 package ProtectedTypes is
-	-- protected BOOLEAN implementation
-	-- ===========================================================================
+	-- A ``boolean`` value. The initial value is ``false``.
 	type P_BOOLEAN is protected
-		procedure        Clear;
-		procedure        Set(Value : boolean := TRUE);
-		impure function  Get return boolean;
+		-- Set the value to ``false``.
+		procedure Clear;
+		-- Set the value to ``Value``, or to ``true``, if no value is given.
+		procedure Set(Value : boolean := TRUE);
+		-- The stored value.
+		impure function Get return boolean;
+		-- Invert the value, and return the new value.
 		impure function Toggle return boolean;
 	end protected;
 
-	-- protected INTEGER implementation
-	-- ===========================================================================
-	-- TODO: Mult, Div, Pow, Mod, Rem
+	-- An ``integer`` value. The initial value is ``0``.
 	type P_INTEGER is protected
-		procedure        Clear;
-		procedure        Set(Value : integer);
-		impure function  Get return integer;
-		procedure        Add(Value : integer);
+		-- Set the value to ``0``.
+		procedure Clear;
+		-- Set the value to ``Value``.
+		procedure Set(Value : integer);
+		-- The stored value.
+		impure function Get return integer;
+		-- Add ``Value`` to the stored value.
+		procedure Add(Value : integer);
+		-- Add ``Value`` to the stored value, and return the new value.
 		impure function Add(Value : integer) return integer;
-		procedure        Sub(Value : integer);
+		-- Subtract ``Value`` from the stored value.
+		procedure Sub(Value : integer);
+		-- Subtract ``Value`` from the stored value, and return the new value.
 		impure function Sub(Value : integer) return integer;
+
+		-- TODO: Mult, Div, Pow, Mod, Rem
 	end protected;
 
-	-- protected NATURAL implementation
-	-- ===========================================================================
-	-- TODO: Mult, Div, Pow, Mod, Rem
+	-- A ``natural`` value. The initial value is ``0``.
 	type P_NATURAL is protected
-		procedure        Clear;
-		procedure        Set(Value : natural);
-		impure function  Get return natural;
-		procedure        Add(Value : natural);
+		-- Set the value to ``0``.
+		procedure Clear;
+		-- Set the value to ``Value``.
+		procedure Set(Value : natural);
+		-- The stored value.
+		impure function Get return natural;
+		-- Add ``Value`` to the stored value.
+		procedure Add(Value : natural);
+		-- Add ``Value`` to the stored value, and return the new value.
 		impure function Add(Value : natural) return natural;
-		procedure        Sub(Value : natural);
+		-- Subtract ``Value`` from the stored value. A result less than ``0`` aborts the simulation.
+		procedure Sub(Value : natural);
+		-- Subtract ``Value`` from the stored value, and return the new value. A result less than ``0`` aborts the
+		-- simulation.
 		impure function Sub(Value : natural) return natural;
+
+		-- TODO: Mult, Div, Pow, Mod, Rem
 	end protected;
 
-	-- protected POSITIVE implementation
-	-- ===========================================================================
-	-- TODO: Mult, Div, Pow, Mod, Rem
+	-- A ``positive`` value. The initial value is ``1``.
 	type P_POSITIVE is protected
-		procedure        Clear;
-		procedure        Set(Value : positive);
-		impure function  Get return positive;
-		procedure        Add(Value : positive);
+		-- Set the value to ``1``.
+		procedure Clear;
+		-- Set the value to ``Value``.
+		procedure Set(Value : positive);
+		-- The stored value.
+		impure function Get return positive;
+		-- Add ``Value`` to the stored value.
+		procedure Add(Value : positive);
+		-- Add ``Value`` to the stored value, and return the new value.
 		impure function Add(Value : positive) return positive;
-		procedure        Sub(Value : positive);
+		-- Subtract ``Value`` from the stored value. A result less than ``1`` aborts the simulation.
+		procedure Sub(Value : positive);
+		-- Subtract ``Value`` from the stored value, and return the new value. A result less than ``1`` aborts the
+		-- simulation.
 		impure function Sub(Value : positive) return positive;
+
+		-- TODO: Mult, Div, Pow, Mod, Rem
 	end protected;
 
-	-- protected REAL implementation
-	-- ===========================================================================
-	-- TODO: Round, Mult, Div, Pow, Mod
+	-- A ``real`` value. The initial value is ``0.0``.
 	type P_REAL is protected
-		procedure        Clear;
-		procedure        Set(Value : REAL);
-		impure function  Get return REAL;
-		procedure        Add(Value : REAL);
+		-- Set the value to ``0.0``.
+		procedure Clear;
+		-- Set the value to ``Value``.
+		procedure Set(Value : REAL);
+		-- The stored value.
+		impure function Get return REAL;
+		-- Add ``Value`` to the stored value.
+		procedure Add(Value : REAL);
+		-- Add ``Value`` to the stored value, and return the new value.
 		impure function Add(Value : REAL) return REAL;
-		procedure        Sub(Value : REAL);
+		-- Subtract ``Value`` from the stored value.
+		procedure Sub(Value : REAL);
+		-- Subtract ``Value`` from the stored value, and return the new value.
 		impure function Sub(Value : REAL) return REAL;
+
+		-- TODO: Round, Mult, Div, Pow, Mod
 	end protected;
 end package;
 

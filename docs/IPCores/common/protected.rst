@@ -14,9 +14,6 @@
 PoC.ProtectedTypes Package
 ==========================
 
-Protected types, which store a value of type ``boolean``, ``integer``, ``natural``, ``positive`` or ``real`` in a shared
-variable. They are used in simulation only.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 
