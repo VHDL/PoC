@@ -4,12 +4,6 @@
 --                  Patrick Lehmann
 --                  Stefan Unrein
 --
--- Package:         Common functions and types
---
--- Description:
--- -------------------------------------
---    For detailed documentation see below.
---
 -- License:
 -- =============================================================================
 -- Copyright 2025-2026 The PoC-Library Authors
@@ -37,296 +31,505 @@ use     work.utils.all;
 use     work.strings.all;
 
 
+-- Vectors of vectors and matrices of bits, with functions to assign, slice and convert them.
+--
+-- * Vectors of a fixed length, e.g. :vhdl:type:`T_SLV_8`, :vhdl:type:`T_SLU_8` and :vhdl:type:`T_SLS_8`.
+-- * Vectors of vectors: :vhdl:type:`T_SLVV`, :vhdl:type:`T_SLUV` and :vhdl:type:`T_SLSV`, each with subtypes for a
+--   fixed length of the elements, e.g. :vhdl:type:`T_SLVV_8`.
+-- * Matrices: :vhdl:type:`T_SLM`, a matrix of bits, and :vhdl:type:`T_SLM_8`, a matrix of bytes.
+-- * Bounds of slices in a flat vector: :vhdl:func:`low(positive_vector, natural)` and
+--   :vhdl:func:`high(positive_vector, natural)`.
+-- * Rows and columns of a matrix, e.g. :vhdl:func:`get_row(T_SLM, natural)` and
+--   :vhdl:func:`slm_slice(T_SLM, natural, natural, natural, natural)`. Procedures like ``assign_row`` assign them.
+-- * Conversions between flat vectors, vectors of vectors and matrices, e.g. :vhdl:func:`to_slv(T_SLVV)`,
+--   :vhdl:func:`to_slvv(std_logic_vector, natural)` and :vhdl:func:`to_slm(T_SLVV)`. The element or row with the lowest
+--   index is in the least significant bits of the flat vector.
+-- * Order of the elements: :vhdl:func:`dir(T_SLVV)` and :vhdl:func:`rev(T_SLVV)`.
 package vectors is
-	-- Type declarations
-	-- ==========================================================================
-	-- STD_LOGIC_VECTORs
-	subtype T_SLV_2             is std_logic_vector(1 downto 0);
-	subtype T_SLV_3             is std_logic_vector(2 downto 0);
-	subtype T_SLV_4             is std_logic_vector(3 downto 0);
-	subtype T_SLV_8             is std_logic_vector(7 downto 0);
-	subtype T_SLV_12            is std_logic_vector(11 downto 0);
-	subtype T_SLV_16            is std_logic_vector(15 downto 0);
-	subtype T_SLV_24            is std_logic_vector(23 downto 0);
-	subtype T_SLV_32            is std_logic_vector(31 downto 0);
-	subtype T_SLV_48            is std_logic_vector(47 downto 0);
-	subtype T_SLV_64            is std_logic_vector(63 downto 0);
-	subtype T_SLV_96            is std_logic_vector(95 downto 0);
-	subtype T_SLV_128           is std_logic_vector(127 downto 0);
-	subtype T_SLV_256           is std_logic_vector(255 downto 0);
-	subtype T_SLV_512           is std_logic_vector(511 downto 0);
-	-- UNSIGNEDs
-	subtype T_SLU_2             is unsigned(1 downto 0);
-	subtype T_SLU_3             is unsigned(2 downto 0);
-	subtype T_SLU_4             is unsigned(3 downto 0);
-	subtype T_SLU_8             is unsigned(7 downto 0);
-	subtype T_SLU_12            is unsigned(11 downto 0);
-	subtype T_SLU_16            is unsigned(15 downto 0);
-	subtype T_SLU_24            is unsigned(23 downto 0);
-	subtype T_SLU_32            is unsigned(31 downto 0);
-	subtype T_SLU_48            is unsigned(47 downto 0);
-	subtype T_SLU_64            is unsigned(63 downto 0);
-	subtype T_SLU_96            is unsigned(95 downto 0);
-	subtype T_SLU_128           is unsigned(127 downto 0);
-	subtype T_SLU_256           is unsigned(255 downto 0);
-	subtype T_SLU_512           is unsigned(511 downto 0);
-	-- SIGNEDs
-	subtype T_SLS_2             is signed(1 downto 0);
-	subtype T_SLS_3             is signed(2 downto 0);
-	subtype T_SLS_4             is signed(3 downto 0);
-	subtype T_SLS_8             is signed(7 downto 0);
-	subtype T_SLS_12            is signed(11 downto 0);
-	subtype T_SLS_16            is signed(15 downto 0);
-	subtype T_SLS_24            is signed(23 downto 0);
-	subtype T_SLS_32            is signed(31 downto 0);
-	subtype T_SLS_48            is signed(47 downto 0);
-	subtype T_SLS_64            is signed(63 downto 0);
-	subtype T_SLS_96            is signed(95 downto 0);
-	subtype T_SLS_128           is signed(127 downto 0);
-	subtype T_SLS_256           is signed(255 downto 0);
-	subtype T_SLS_512           is signed(511 downto 0);
+	subtype T_SLV_2             is std_logic_vector(1 downto 0);    -- A ``std_logic_vector`` of 2 bits.
+	subtype T_SLV_3             is std_logic_vector(2 downto 0);    -- A ``std_logic_vector`` of 3 bits.
+	subtype T_SLV_4             is std_logic_vector(3 downto 0);    -- A ``std_logic_vector`` of 4 bits.
+	subtype T_SLV_8             is std_logic_vector(7 downto 0);    -- A ``std_logic_vector`` of 8 bits.
+	subtype T_SLV_12            is std_logic_vector(11 downto 0);   -- A ``std_logic_vector`` of 12 bits.
+	subtype T_SLV_16            is std_logic_vector(15 downto 0);   -- A ``std_logic_vector`` of 16 bits.
+	subtype T_SLV_24            is std_logic_vector(23 downto 0);   -- A ``std_logic_vector`` of 24 bits.
+	subtype T_SLV_32            is std_logic_vector(31 downto 0);   -- A ``std_logic_vector`` of 32 bits.
+	subtype T_SLV_48            is std_logic_vector(47 downto 0);   -- A ``std_logic_vector`` of 48 bits.
+	subtype T_SLV_64            is std_logic_vector(63 downto 0);   -- A ``std_logic_vector`` of 64 bits.
+	subtype T_SLV_96            is std_logic_vector(95 downto 0);   -- A ``std_logic_vector`` of 96 bits.
+	subtype T_SLV_128           is std_logic_vector(127 downto 0);  -- A ``std_logic_vector`` of 128 bits.
+	subtype T_SLV_256           is std_logic_vector(255 downto 0);  -- A ``std_logic_vector`` of 256 bits.
+	subtype T_SLV_512           is std_logic_vector(511 downto 0);  -- A ``std_logic_vector`` of 512 bits.
+	subtype T_SLU_2             is unsigned(1 downto 0);    -- An ``unsigned`` number of 2 bits.
+	subtype T_SLU_3             is unsigned(2 downto 0);    -- An ``unsigned`` number of 3 bits.
+	subtype T_SLU_4             is unsigned(3 downto 0);    -- An ``unsigned`` number of 4 bits.
+	subtype T_SLU_8             is unsigned(7 downto 0);    -- An ``unsigned`` number of 8 bits.
+	subtype T_SLU_12            is unsigned(11 downto 0);   -- An ``unsigned`` number of 12 bits.
+	subtype T_SLU_16            is unsigned(15 downto 0);   -- An ``unsigned`` number of 16 bits.
+	subtype T_SLU_24            is unsigned(23 downto 0);   -- An ``unsigned`` number of 24 bits.
+	subtype T_SLU_32            is unsigned(31 downto 0);   -- An ``unsigned`` number of 32 bits.
+	subtype T_SLU_48            is unsigned(47 downto 0);   -- An ``unsigned`` number of 48 bits.
+	subtype T_SLU_64            is unsigned(63 downto 0);   -- An ``unsigned`` number of 64 bits.
+	subtype T_SLU_96            is unsigned(95 downto 0);   -- An ``unsigned`` number of 96 bits.
+	subtype T_SLU_128           is unsigned(127 downto 0);  -- An ``unsigned`` number of 128 bits.
+	subtype T_SLU_256           is unsigned(255 downto 0);  -- An ``unsigned`` number of 256 bits.
+	subtype T_SLU_512           is unsigned(511 downto 0);  -- An ``unsigned`` number of 512 bits.
+	subtype T_SLS_2             is signed(1 downto 0);    -- A ``signed`` number of 2 bits.
+	subtype T_SLS_3             is signed(2 downto 0);    -- A ``signed`` number of 3 bits.
+	subtype T_SLS_4             is signed(3 downto 0);    -- A ``signed`` number of 4 bits.
+	subtype T_SLS_8             is signed(7 downto 0);    -- A ``signed`` number of 8 bits.
+	subtype T_SLS_12            is signed(11 downto 0);   -- A ``signed`` number of 12 bits.
+	subtype T_SLS_16            is signed(15 downto 0);   -- A ``signed`` number of 16 bits.
+	subtype T_SLS_24            is signed(23 downto 0);   -- A ``signed`` number of 24 bits.
+	subtype T_SLS_32            is signed(31 downto 0);   -- A ``signed`` number of 32 bits.
+	subtype T_SLS_48            is signed(47 downto 0);   -- A ``signed`` number of 48 bits.
+	subtype T_SLS_64            is signed(63 downto 0);   -- A ``signed`` number of 64 bits.
+	subtype T_SLS_96            is signed(95 downto 0);   -- A ``signed`` number of 96 bits.
+	subtype T_SLS_128           is signed(127 downto 0);  -- A ``signed`` number of 128 bits.
+	subtype T_SLS_256           is signed(255 downto 0);  -- A ``signed`` number of 256 bits.
+	subtype T_SLS_512           is signed(511 downto 0);  -- A ``signed`` number of 512 bits.
 
-	-- Data BE Vector
+	-- A data word with its byte enables. The lengths of both vectors are set by a constraint.
 	type T_DATA_BE is record
-		be        : std_logic_vector;
-		data      : std_logic_vector;
+		be        : std_logic_vector;  -- The byte enables of ``data``.
+		data      : std_logic_vector;  -- The data word.
 	end record;
 
+	-- A vector of data words with byte enables.
 	type T_DATA_BE_VECTOR is array(natural range <>) of T_DATA_BE;
 
-	-- STD_LOGIC_VECTOR_VECTORs
+	-- A vector of ``std_logic_vector``. All elements have the same length.
 	type    T_SLVV              is array(NATURAL range <>) of STD_LOGIC_VECTOR;
-	subtype T_SLVV_2            is T_SLVV(open)(1 downto 0);
-	subtype T_SLVV_3            is T_SLVV(open)(2 downto 0);
-	subtype T_SLVV_4            is T_SLVV(open)(3 downto 0);
-	subtype T_SLVV_8            is T_SLVV(open)(7 downto 0);
-	subtype T_SLVV_12           is T_SLVV(open)(11 downto 0);
-	subtype T_SLVV_16           is T_SLVV(open)(15 downto 0);
-	subtype T_SLVV_24           is T_SLVV(open)(23 downto 0);
-	subtype T_SLVV_32           is T_SLVV(open)(31 downto 0);
-	subtype T_SLVV_48           is T_SLVV(open)(47 downto 0);
-	subtype T_SLVV_64           is T_SLVV(open)(63 downto 0);
-	subtype T_SLVV_128          is T_SLVV(open)(127 downto 0);
-	subtype T_SLVV_256          is T_SLVV(open)(255 downto 0);
-	subtype T_SLVV_512          is T_SLVV(open)(511 downto 0);
-	-- UNSIGNED_VECTORs
+	subtype T_SLVV_2            is T_SLVV(open)(1 downto 0);    -- A vector of ``std_logic_vector`` with 2 bits each.
+	subtype T_SLVV_3            is T_SLVV(open)(2 downto 0);    -- A vector of ``std_logic_vector`` with 3 bits each.
+	subtype T_SLVV_4            is T_SLVV(open)(3 downto 0);    -- A vector of ``std_logic_vector`` with 4 bits each.
+	subtype T_SLVV_8            is T_SLVV(open)(7 downto 0);    -- A vector of ``std_logic_vector`` with 8 bits each.
+	subtype T_SLVV_12           is T_SLVV(open)(11 downto 0);   -- A vector of ``std_logic_vector`` with 12 bits each.
+	subtype T_SLVV_16           is T_SLVV(open)(15 downto 0);   -- A vector of ``std_logic_vector`` with 16 bits each.
+	subtype T_SLVV_24           is T_SLVV(open)(23 downto 0);   -- A vector of ``std_logic_vector`` with 24 bits each.
+	subtype T_SLVV_32           is T_SLVV(open)(31 downto 0);   -- A vector of ``std_logic_vector`` with 32 bits each.
+	subtype T_SLVV_48           is T_SLVV(open)(47 downto 0);   -- A vector of ``std_logic_vector`` with 48 bits each.
+	subtype T_SLVV_64           is T_SLVV(open)(63 downto 0);   -- A vector of ``std_logic_vector`` with 64 bits each.
+	subtype T_SLVV_128          is T_SLVV(open)(127 downto 0);  -- A vector of ``std_logic_vector`` with 128 bits each.
+	subtype T_SLVV_256          is T_SLVV(open)(255 downto 0);  -- A vector of ``std_logic_vector`` with 256 bits each.
+	subtype T_SLVV_512          is T_SLVV(open)(511 downto 0);  -- A vector of ``std_logic_vector`` with 512 bits each.
+
+	-- A vector of ``unsigned`` numbers. All elements have the same length.
 	type    T_SLUV              is array(NATURAL range <>) of UNSIGNED;
-	subtype T_SLUV_2            is T_SLUV(open)(1 downto 0);
-	subtype T_SLUV_3            is T_SLUV(open)(2 downto 0);
-	subtype T_SLUV_4            is T_SLUV(open)(3 downto 0);
-	subtype T_SLUV_8            is T_SLUV(open)(7 downto 0);
-	subtype T_SLUV_12           is T_SLUV(open)(11 downto 0);
-	subtype T_SLUV_16           is T_SLUV(open)(15 downto 0);
-	subtype T_SLUV_24           is T_SLUV(open)(23 downto 0);
-	subtype T_SLUV_32           is T_SLUV(open)(31 downto 0);
-	subtype T_SLUV_48           is T_SLUV(open)(47 downto 0);
-	subtype T_SLUV_64           is T_SLUV(open)(63 downto 0);
-	subtype T_SLUV_128          is T_SLUV(open)(127 downto 0);
-	subtype T_SLUV_256          is T_SLUV(open)(255 downto 0);
-	subtype T_SLUV_512          is T_SLUV(open)(511 downto 0);
-	-- SIGNED_VECTORs
+	subtype T_SLUV_2            is T_SLUV(open)(1 downto 0);    -- A vector of ``unsigned`` numbers with 2 bits each.
+	subtype T_SLUV_3            is T_SLUV(open)(2 downto 0);    -- A vector of ``unsigned`` numbers with 3 bits each.
+	subtype T_SLUV_4            is T_SLUV(open)(3 downto 0);    -- A vector of ``unsigned`` numbers with 4 bits each.
+	subtype T_SLUV_8            is T_SLUV(open)(7 downto 0);    -- A vector of ``unsigned`` numbers with 8 bits each.
+	subtype T_SLUV_12           is T_SLUV(open)(11 downto 0);   -- A vector of ``unsigned`` numbers with 12 bits each.
+	subtype T_SLUV_16           is T_SLUV(open)(15 downto 0);   -- A vector of ``unsigned`` numbers with 16 bits each.
+	subtype T_SLUV_24           is T_SLUV(open)(23 downto 0);   -- A vector of ``unsigned`` numbers with 24 bits each.
+	subtype T_SLUV_32           is T_SLUV(open)(31 downto 0);   -- A vector of ``unsigned`` numbers with 32 bits each.
+	subtype T_SLUV_48           is T_SLUV(open)(47 downto 0);   -- A vector of ``unsigned`` numbers with 48 bits each.
+	subtype T_SLUV_64           is T_SLUV(open)(63 downto 0);   -- A vector of ``unsigned`` numbers with 64 bits each.
+	subtype T_SLUV_128          is T_SLUV(open)(127 downto 0);  -- A vector of ``unsigned`` numbers with 128 bits each.
+	subtype T_SLUV_256          is T_SLUV(open)(255 downto 0);  -- A vector of ``unsigned`` numbers with 256 bits each.
+	subtype T_SLUV_512          is T_SLUV(open)(511 downto 0);  -- A vector of ``unsigned`` numbers with 512 bits each.
+
+	-- A vector of ``signed`` numbers. All elements have the same length.
 	type    T_SLSV              is array(NATURAL range <>) of SIGNED;
-	subtype T_SLSV_2            is T_SLSV(open)(1 downto 0);
-	subtype T_SLSV_3            is T_SLSV(open)(2 downto 0);
-	subtype T_SLSV_4            is T_SLSV(open)(3 downto 0);
-	subtype T_SLSV_8            is T_SLSV(open)(7 downto 0);
-	subtype T_SLSV_12           is T_SLSV(open)(11 downto 0);
-	subtype T_SLSV_16           is T_SLSV(open)(15 downto 0);
-	subtype T_SLSV_24           is T_SLSV(open)(23 downto 0);
-	subtype T_SLSV_32           is T_SLSV(open)(31 downto 0);
-	subtype T_SLSV_48           is T_SLSV(open)(47 downto 0);
-	subtype T_SLSV_64           is T_SLSV(open)(63 downto 0);
-	subtype T_SLSV_128          is T_SLSV(open)(127 downto 0);
-	subtype T_SLSV_256          is T_SLSV(open)(255 downto 0);
-	subtype T_SLSV_512          is T_SLSV(open)(511 downto 0);
+	subtype T_SLSV_2            is T_SLSV(open)(1 downto 0);    -- A vector of ``signed`` numbers with 2 bits each.
+	subtype T_SLSV_3            is T_SLSV(open)(2 downto 0);    -- A vector of ``signed`` numbers with 3 bits each.
+	subtype T_SLSV_4            is T_SLSV(open)(3 downto 0);    -- A vector of ``signed`` numbers with 4 bits each.
+	subtype T_SLSV_8            is T_SLSV(open)(7 downto 0);    -- A vector of ``signed`` numbers with 8 bits each.
+	subtype T_SLSV_12           is T_SLSV(open)(11 downto 0);   -- A vector of ``signed`` numbers with 12 bits each.
+	subtype T_SLSV_16           is T_SLSV(open)(15 downto 0);   -- A vector of ``signed`` numbers with 16 bits each.
+	subtype T_SLSV_24           is T_SLSV(open)(23 downto 0);   -- A vector of ``signed`` numbers with 24 bits each.
+	subtype T_SLSV_32           is T_SLSV(open)(31 downto 0);   -- A vector of ``signed`` numbers with 32 bits each.
+	subtype T_SLSV_48           is T_SLSV(open)(47 downto 0);   -- A vector of ``signed`` numbers with 48 bits each.
+	subtype T_SLSV_64           is T_SLSV(open)(63 downto 0);   -- A vector of ``signed`` numbers with 64 bits each.
+	subtype T_SLSV_128          is T_SLSV(open)(127 downto 0);  -- A vector of ``signed`` numbers with 128 bits each.
+	subtype T_SLSV_256          is T_SLSV(open)(255 downto 0);  -- A vector of ``signed`` numbers with 256 bits each.
+	subtype T_SLSV_512          is T_SLSV(open)(511 downto 0);  -- A vector of ``signed`` numbers with 512 bits each.
 
-	-- STD_LOGIC_MATRIXs
+	-- A matrix of bits.
 	--
-	-- ATTENTION:
-	--   You MUST initialize your matrix signal with 'Z' to get correct simulation results (iSIM, vSIM, ghdl/gtkwave).
+	-- * Dimension 1 selects the row, e.g. a word.
+	-- * Dimension 2 selects the column, e.g. a bit or byte in a word.
 	--
-	--   Example: ``signal myMatrix : T_SLM(3 downto 0, 7 downto 0) := (others => (others => 'Z'));``
+	-- .. attention::
 	--
-	-- USAGE NOTES:
-	--   * dimension 1 => rows, e.g. words
-	--   * dimension 2 => columns, e.g. bits/bytes in a word
+	--    You **must** initialize your matrix signal with ``'Z'`` to get correct simulation results (iSIM, vSIM,
+	--    GHDL/GTKWave), if it's assigned by several concurrent calls of ``assign_row`` or ``assign_col``. Each call drives
+	--    all elements of the matrix, so elements assigned by another call are ``'U'`` without this initial value.
+	--
+	--    Example: ``signal myMatrix : T_SLM(3 downto 0, 7 downto 0) := (others => (others => 'Z'));``
 	type    T_SLM               is array(natural range <>, natural range <>) of std_logic;
-
-	-- STD_LOGIC_3D_MATRIXs
+	-- A matrix of bytes: dimension 1 selects the row, and dimension 2 the byte in the row.
 	type    T_SLM_8             is array(natural range <>, natural range <>) of T_SLV_8;
+	-- A matrix of 32-bit words: dimension 1 selects the row, and dimension 2 the word in the row.
 	type    T_SLM_32            is array(natural range <>, natural range <>) of T_SLV_32;
 
-	-- Function declarations
-	-- ==========================================================================
-	-- slicing boundary calculations
+	-- The lowest bit of slice ``index`` in a flat vector, which is a concatenation of slices with the lengths ``lenvec``.
+	--
+	-- The slice with the lowest index is in the least significant bits. For example, the lengths ``(8, 4, 2)`` give the
+	-- slices ``7 downto 0``, ``11 downto 8`` and ``13 downto 12``. Select a slice by
+	-- ``flat(high(lenvec, index) downto low(lenvec, index))``.
 	function low (lenvec : positive_vector; index : natural) return natural;
+	-- The lowest bit of a slice, as the function above. A slice can be empty (length ``0``).
 	function low (lenvec : natural_vector; index : natural) return natural;
+	-- The highest bit of a slice in a flat vector; see :vhdl:func:`low(positive_vector, natural)`.
 	function high(lenvec : positive_vector; index : natural) return natural;
+	-- The highest bit of a slice, as the function above. For an empty slice, it's one less than the lowest bit.
+	--
+	-- .. attention::
+	--
+	--    If all slices from the first to this one are empty, the result ``-1`` is an error, as it isn't a ``natural``.
 	function high(lenvec : natural_vector; index : natural) return natural;
 
-	-- Make vector of constant
+	-- A vector of ``length`` bits with the value ``const`` and the range ``length - 1 downto 0``.
 	function genVector(const : std_logic;        length : natural) return std_logic_vector;
+	-- A vector of ``length`` elements with the value ``const`` and the range ``length - 1 downto 0``.
 	function genVector(const : std_logic_vector; length : natural) return T_SLVV;
-	-- FIXME: provide also for SLUV, SLSV
 
-	-- Assign procedures: assign_*
-	procedure assign_row(signal slm : out T_SLM   ; slv : std_logic_vector; constant RowIndex : natural);                                  -- assign vector to complete row
-	procedure assign_row(signal slm : out T_SLM_8 ; slv : T_SLVV_8        ; constant RowIndex : natural);                                  -- assign vector to complete row
-	procedure assign_row(signal slm : out T_SLM_32; slv : T_SLVV_32       ; constant RowIndex : natural);                                  -- assign vector to complete row
-	procedure assign_row(signal slm : out T_SLM   ; slv : std_logic_vector; constant RowIndex : natural; Position : natural);              -- assign short vector to row starting at position
-	procedure assign_row(signal slm : out T_SLM   ; slv : std_logic_vector; constant RowIndex : natural; High : natural; Low : natural);   -- assign short vector to row in range high:low
-	procedure assign_row(signal slm : out T_SLM_8 ; slv : T_SLVV_8        ; constant RowIndex : natural; High : natural; Low : natural);   -- assign short vector to row in range high:low
-	procedure assign_col(signal slm : out T_SLM   ; slv : std_logic_vector; constant ColIndex : natural);                                  -- assign vector to complete column
-	-- ATTENTION:  see T_SLM definition for further details and work-arounds
+	-- Assign a vector to a complete row of a matrix.
+	--
+	-- The leftmost bit is assigned to the leftmost column. The vector's length must be the number of columns.
+	--
+	-- .. attention::
+	--
+	--    Initialize the matrix signal with ``'Z'``, if it's assigned by several concurrent calls of ``assign_row`` or
+	--    ``assign_col``; see :vhdl:type:`T_SLM`.
+	procedure assign_row(signal slm : out T_SLM   ; slv : std_logic_vector; constant RowIndex : natural);
+	-- Assign a vector of bytes to a complete row of a matrix of bytes.
+	procedure assign_row(signal slm : out T_SLM_8 ; slv : T_SLVV_8        ; constant RowIndex : natural);
+	-- Assign a vector of 32-bit words to a complete row of a matrix of 32-bit words.
+	procedure assign_row(signal slm : out T_SLM_32; slv : T_SLVV_32       ; constant RowIndex : natural);
+	-- Assign a short vector to a part of a row. The rightmost bit is assigned to the column ``Position``, and the bits to
+	-- its left to the next higher columns. The other columns aren't assigned.
+	procedure assign_row(signal slm : out T_SLM; slv : std_logic_vector; constant RowIndex : natural; Position : natural);
+	-- Assign a short vector to the columns ``High downto Low`` of a row. The other columns aren't assigned.
+	procedure assign_row(
+		signal   slm      : out T_SLM;         -- The matrix.
+		slv               : std_logic_vector;  -- The ``High - Low + 1`` bits to assign.
+		constant RowIndex : natural;           -- The row.
+		High              : natural;           -- The highest column, which gets the leftmost bit.
+		Low               : natural            -- The lowest column.
+	);
+	-- Assign bytes to the columns ``High downto Low`` of a row in a matrix of bytes. The other columns aren't assigned.
+	procedure assign_row(
+		signal   slm      : out T_SLM_8;  -- The matrix.
+		slv               : T_SLVV_8;     -- The ``High - Low + 1`` bytes to assign.
+		constant RowIndex : natural;      -- The row.
+		High              : natural;      -- The highest column, which gets the leftmost byte.
+		Low               : natural       -- The lowest column.
+	);
+	-- Assign a vector to a complete column of a matrix.
+	-- The leftmost bit is assigned to the leftmost row index. The vector's length must be the number of rows.
+	procedure assign_col(signal slm : out T_SLM   ; slv : std_logic_vector; constant ColIndex : natural);
 
-	-- Matrix to matrix conversion: slm_slice*
-	function slm_slice(slm : T_SLM; RowIndex : natural; ColIndex : natural; Height : natural; Width : natural) return T_SLM;            -- get submatrix in boundingbox RowIndex,ColIndex,Height,Width
-	function slm_slice_rows(slm : T_SLM; High : natural; Low : natural) return T_SLM;                                                   -- get submatrix / all rows in RowIndex range high:low
-	function slm_slice_cols(slm : T_SLM; High : natural; Low : natural) return T_SLM;                                                   -- get submatrix / all columns in ColIndex range high:low
+	-- Get a part of a matrix.
+	--
+	-- The ranges of the result are ``Height - 1 downto 0`` and ``Width - 1 downto 0``. Its element ``(0, 0)`` is the
+	-- element ``(RowIndex, ColIndex)`` of ``slm``.
+	function slm_slice(
+		slm      : T_SLM;    -- The matrix.
+		RowIndex : natural;  -- The lowest row of the part.
+		ColIndex : natural;  -- The lowest column of the part.
+		Height   : natural;  -- The number of rows.
+		Width    : natural   -- The number of columns.
+	) return T_SLM;
+	-- Get the rows ``High downto Low`` of a matrix with all columns. Both ranges of the result are descending to ``0``.
+	function slm_slice_rows(slm : T_SLM; High : natural; Low : natural) return T_SLM;
+	-- Get the columns ``High downto Low`` of a matrix with all rows. Both ranges of the result are descending to ``0``.
+	function slm_slice_cols(slm : T_SLM; High : natural; Low : natural) return T_SLM;
 
-	-- Boolean Operators
+	-- Invert each element of a matrix. The result has the ranges of ``a``.
 	function "not" (a    : t_slm) return t_slm;
+	-- Combine two matrices element by element with *and*.
+	--
+	-- Both matrices must have the same number of rows and columns. The elements are combined by position from left to
+	-- right, not by index. The result has the ranges of ``a``.
 	function "and" (a, b : t_slm) return t_slm;
+	-- Combine two matrices element by element with *or*, by position as for *and*.
 	function "or"  (a, b : t_slm) return t_slm;
+	-- Combine two matrices element by element with *xor*, by position as for *and*.
 	function "xor" (a, b : t_slm) return t_slm;
+	-- Combine two matrices element by element with *nand*, by position as for *and*.
 	function "nand"(a, b : t_slm) return t_slm;
+	-- Combine two matrices element by element with *nor*, by position as for *and*.
 	function "nor" (a, b : t_slm) return t_slm;
+	-- Combine two matrices element by element with *xnor*, by position as for *and*.
 	function "xnor"(a, b : t_slm) return t_slm;
-	-- FIXME: add binary operators for SLVV, SLUV, SLSV
-	-- FIXME: add unary operators
 
-	-- Matrix concatenation: slm_merge_*
+	-- Append the rows of ``slm2`` to the rows of ``slm1``.
+	--
+	-- The rows of ``slm1`` keep their indices, and the rows of ``slm2`` follow at the higher indices. Both ranges of the
+	-- result are descending to ``0``. Both matrices must have the same number of columns, and start at index ``0``.
 	function slm_merge_rows(slm1 : T_SLM; slm2 : T_SLM) return T_SLM;
+	-- Append the columns of ``slm2`` to the columns of ``slm1``, as :vhdl:func:`slm_merge_rows` does for rows. Both
+	-- matrices must have the same number of rows, and start at index ``0``.
 	function slm_merge_cols(slm1 : T_SLM; slm2 : T_SLM) return T_SLM;
 
-	-- Matrix to vector conversion: get_*
-	function get_col(slm     : T_SLM    ; ColIndex : natural) return std_logic_vector;                                  -- get a matrix column
-	function get_row(slm     : T_SLM    ; RowIndex : natural) return std_logic_vector;                                  -- get a matrix row
-	function get_row(slm     : T_SLM_8  ; RowIndex : natural) return T_SLVV_8;                                  -- get a matrix row
-	function get_row(slm     : T_SLM_32 ; RowIndex : natural) return T_SLVV_32;                                  -- get a matrix row
-	function get_row(slm     : T_SLM    ; RowIndex : natural; Length : positive) return std_logic_vector;              -- get a matrix row of defined length [length - 1 downto 0]
-	function get_row(slm     : T_SLM    ; RowIndex : natural; High : natural; Low : natural) return std_logic_vector;    -- get a sub vector of a matrix row at high:low
+	-- Get a column of a matrix. The result has the range of the rows.
+	function get_col(slm     : T_SLM    ; ColIndex : natural) return std_logic_vector;
+	-- Get a row of a matrix. The result has the range of the columns.
+	function get_row(slm     : T_SLM    ; RowIndex : natural) return std_logic_vector;
+	-- Get a row of a matrix of bytes. The result has the range of the columns.
+	function get_row(slm     : T_SLM_8  ; RowIndex : natural) return T_SLVV_8;
+	-- Get a row of a matrix of 32-bit words. The result has the range of the columns.
+	function get_row(slm     : T_SLM_32 ; RowIndex : natural) return T_SLVV_32;
+	-- Get the columns ``Length - 1 downto 0`` of a row.
+	function get_row(slm     : T_SLM    ; RowIndex : natural; Length : positive) return std_logic_vector;
+	-- Get the columns ``High downto Low`` of a row. The result has the range ``High downto Low``, too.
+	function get_row(slm     : T_SLM    ; RowIndex : natural; High : natural; Low : natural) return std_logic_vector;
 
-	-- Vector-vector to vector conversion: extract_*
+	-- Get the bit ``RowIndex`` of each element. The result has the range of ``slvv``.
+	--
+	-- .. attention::
+	--
+	--    This isn't the element ``slvv(RowIndex)``, but a column of the matrix returned by :vhdl:func:`to_slm(T_SLVV)`.
 	function extract_row(slvv : T_SLVV; RowIndex : natural) return std_logic_vector;
+	-- Get the bit ``RowIndex`` of each element, as the function above.
 	function extract_row(sluv : T_SLUV; RowIndex : natural) return unsigned;
+	-- Get the bit ``RowIndex`` of each element, as the function above.
 	function extract_row(slsv : T_SLSV; RowIndex : natural) return signed;
 
-	-- Convert to vector: to_slv
-	function to_slv(slvv : T_SLVV)                return std_logic_vector;                -- convert vector-vector to flatten vector
-	function to_slv(sluv : T_SLUV)                return std_logic_vector;                --
-	function to_slv(slsv : T_SLSV)                return std_logic_vector;                --
-	function to_unsigned(sluv : T_SLUV)           return unsigned;                        --
-	function to_signed(slsv : T_SLSV)             return signed;                          --
+	-- Concatenate all elements to a flat vector with a range descending to ``0``.
+	--
+	-- The element with the lowest index is in the least significant bits, for each direction of the range. For example,
+	-- ``(1 => x"A", 0 => x"5")`` is converted to ``x"A5"``. The vector must have at least one element.
+	function to_slv(slvv : T_SLVV)                return std_logic_vector;
+	-- Concatenate all elements to a flat vector, as the function above.
+	function to_slv(sluv : T_SLUV)                return std_logic_vector;
+	-- Concatenate all elements to a flat vector, as the function above.
+	function to_slv(slsv : T_SLSV)                return std_logic_vector;
+	-- Concatenate all elements to a flat vector, as :vhdl:func:`to_slv(T_SLUV)`. The lowest index must be ``0``.
+	function to_unsigned(sluv : T_SLUV)           return unsigned;
+	-- Concatenate all elements to a flat vector, as :vhdl:func:`to_slv(T_SLSV)`. The lowest index must be ``0``.
+	function to_signed(slsv : T_SLSV)             return signed;
 
-	function to_slv(slm : T_SLM)                  return std_logic_vector;                -- convert matrix to flatten vector
-	function to_unsigned(slm : T_SLM)             return unsigned;                        -- convert matrix to flatten vector
-	function to_signed(slm : T_SLM)               return signed;                          -- convert matrix to flatten vector
+	-- Concatenate all rows of a matrix to a flat vector with a range descending to ``0``.
+	--
+	-- Row ``0`` is in the least significant bits, and column ``0`` is the least significant bit of a row. The lowest index
+	-- of the rows and columns must be ``0``.
+	function to_slv(slm : T_SLM)                  return std_logic_vector;
+	-- Concatenate all rows of a matrix to a flat vector, as :vhdl:func:`to_slv(T_SLM)`.
+	function to_unsigned(slm : T_SLM)             return unsigned;
+	-- Concatenate all rows of a matrix to a flat vector, as :vhdl:func:`to_slv(T_SLM)`.
+	function to_signed(slm : T_SLM)               return signed;
 
-	-- Convert flat vector to a vector-vector: to_slvv_*
-	function to_slvv(slv : std_logic_vector; sub_element_length : natural)      return T_SLVV;        --
-	function to_slvv_2(slv : std_logic_vector)    return T_SLVV_2;                        --
-	function to_slvv_4(slv : std_logic_vector)    return T_SLVV_4;                        --
-	function to_slvv_8(slv : std_logic_vector)    return T_SLVV_8;                        --
-	function to_slvv_12(slv : std_logic_vector)   return T_SLVV_12;                       --
-	function to_slvv_16(slv : std_logic_vector)   return T_SLVV_16;                       --
-	function to_slvv_32(slv : std_logic_vector)   return T_SLVV_32;                       --
-	function to_slvv_64(slv : std_logic_vector)   return T_SLVV_64;                       --
-	function to_slvv_128(slv : std_logic_vector)  return T_SLVV_128;                      --
-	function to_slvv_256(slv : std_logic_vector)  return T_SLVV_256;                      --
-	function to_slvv_512(slv : std_logic_vector)  return T_SLVV_512;                      --
+	-- Split a flat vector into elements of ``sub_element_length`` bits.
+	--
+	-- The least significant bits are element ``0``. The ranges of the vector and of its elements are descending to ``0``.
+	-- For example, the value ``x"A5"`` is split into the 4-bit elements ``(1 => x"A", 0 => x"5")``.
+	--
+	-- .. attention::
+	--
+	--    The range of ``slv`` must be descending, and its length must be a multiple of ``sub_element_length``. Otherwise,
+	--    an assertion of severity ``failure`` is reported. A string literal or a concatenation by ``&`` has an ascending
+	--    range: assign it to a constant or signal with a descending range first.
+	function to_slvv(slv : std_logic_vector; sub_element_length : natural)      return T_SLVV;
+	-- Split a flat vector into elements of 2 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_2(slv : std_logic_vector)    return T_SLVV_2;
+	-- Split a flat vector into elements of 4 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_4(slv : std_logic_vector)    return T_SLVV_4;
+	-- Split a flat vector into elements of 8 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_8(slv : std_logic_vector)    return T_SLVV_8;
+	-- Split a flat vector into elements of 12 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_12(slv : std_logic_vector)   return T_SLVV_12;
+	-- Split a flat vector into elements of 16 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_16(slv : std_logic_vector)   return T_SLVV_16;
+	-- Split a flat vector into elements of 32 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_32(slv : std_logic_vector)   return T_SLVV_32;
+	-- Split a flat vector into elements of 64 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_64(slv : std_logic_vector)   return T_SLVV_64;
+	-- Split a flat vector into elements of 128 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_128(slv : std_logic_vector)  return T_SLVV_128;
+	-- Split a flat vector into elements of 256 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_256(slv : std_logic_vector)  return T_SLVV_256;
+	-- Split a flat vector into elements of 512 bits; see :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slvv_512(slv : std_logic_vector)  return T_SLVV_512;
 
-	-- Convert flat vector to a vector-vector: to_sluv_*
-	function to_sluv(us : unsigned; sub_element_length : natural) return T_SLUV; --
-	function to_sluv_2(us : unsigned)    return T_SLUV_2;                        --
-	function to_sluv_4(us : unsigned)    return T_SLUV_4;                        --
-	function to_sluv_8(us : unsigned)    return T_SLUV_8;                        --
-	function to_sluv_12(us : unsigned)   return T_SLUV_12;                       --
-	function to_sluv_16(us : unsigned)   return T_SLUV_16;                       --
-	function to_sluv_32(us : unsigned)   return T_SLUV_32;                       --
-	function to_sluv_64(us : unsigned)   return T_SLUV_64;                       --
-	function to_sluv_128(us : unsigned)  return T_SLUV_128;                      --
-	function to_sluv_256(us : unsigned)  return T_SLUV_256;                      --
-	function to_sluv_512(us : unsigned)  return T_SLUV_512;                      --
+	-- Split a flat vector into numbers of ``sub_element_length`` bits, as :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_sluv(us : unsigned; sub_element_length : natural) return T_SLUV;
+	-- Split a flat vector into numbers of 2 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_2(us : unsigned)    return T_SLUV_2;
+	-- Split a flat vector into numbers of 4 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_4(us : unsigned)    return T_SLUV_4;
+	-- Split a flat vector into numbers of 8 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_8(us : unsigned)    return T_SLUV_8;
+	-- Split a flat vector into numbers of 12 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_12(us : unsigned)   return T_SLUV_12;
+	-- Split a flat vector into numbers of 16 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_16(us : unsigned)   return T_SLUV_16;
+	-- Split a flat vector into numbers of 32 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_32(us : unsigned)   return T_SLUV_32;
+	-- Split a flat vector into numbers of 64 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_64(us : unsigned)   return T_SLUV_64;
+	-- Split a flat vector into numbers of 128 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_128(us : unsigned)  return T_SLUV_128;
+	-- Split a flat vector into numbers of 256 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_256(us : unsigned)  return T_SLUV_256;
+	-- Split a flat vector into numbers of 512 bits; see :vhdl:func:`to_sluv(unsigned, natural)`.
+	function to_sluv_512(us : unsigned)  return T_SLUV_512;
 
-	-- Convert flat vector to a vector-vector: to_slsv_*
-	function to_slsv(s : signed; sub_element_length : natural) return T_SLSV; --
-	function to_slsv_2(s : signed)    return T_SLSV_2;                        --
-	function to_slsv_4(s : signed)    return T_SLSV_4;                        --
-	function to_slsv_8(s : signed)    return T_SLSV_8;                        --
-	function to_slsv_12(s : signed)   return T_SLSV_12;                       --
-	function to_slsv_16(s : signed)   return T_SLSV_16;                       --
-	function to_slsv_32(s : signed)   return T_SLSV_32;                       --
-	function to_slsv_64(s : signed)   return T_SLSV_64;                       --
-	function to_slsv_128(s : signed)  return T_SLSV_128;                      --
-	function to_slsv_256(s : signed)  return T_SLSV_256;                      --
-	function to_slsv_512(s : signed)  return T_SLSV_512;                      --
+	-- Split a flat vector into numbers of ``sub_element_length`` bits, as :vhdl:func:`to_slvv(std_logic_vector, natural)`.
+	function to_slsv(s : signed; sub_element_length : natural) return T_SLSV;
+	-- Split a flat vector into numbers of 2 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_2(s : signed)    return T_SLSV_2;
+	-- Split a flat vector into numbers of 4 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_4(s : signed)    return T_SLSV_4;
+	-- Split a flat vector into numbers of 8 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_8(s : signed)    return T_SLSV_8;
+	-- Split a flat vector into numbers of 12 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_12(s : signed)   return T_SLSV_12;
+	-- Split a flat vector into numbers of 16 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_16(s : signed)   return T_SLSV_16;
+	-- Split a flat vector into numbers of 32 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_32(s : signed)   return T_SLSV_32;
+	-- Split a flat vector into numbers of 64 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_64(s : signed)   return T_SLSV_64;
+	-- Split a flat vector into numbers of 128 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_128(s : signed)  return T_SLSV_128;
+	-- Split a flat vector into numbers of 256 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_256(s : signed)  return T_SLSV_256;
+	-- Split a flat vector into numbers of 512 bits; see :vhdl:func:`to_slsv(signed, natural)`.
+	function to_slsv_512(s : signed)  return T_SLSV_512;
 
+	-- Convert each row of a matrix to an element of a vector.
+	--
+	-- Row ``i`` is element ``i``, and the leftmost column is the leftmost bit. The ranges of the vector and its elements
+	-- are descending to ``0``. The lowest index of the rows must be ``0``.
+	--
+	-- The functions for a fixed length of the elements, e.g. :vhdl:func:`to_slvv_8(T_SLM)`, report a message of severity
+	-- ``failure``, if the matrix has another number of columns.
+	function to_slvv(slm : T_SLM)     return T_SLVV;
+	-- Convert each row of a matrix with 2 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_2(slm : T_SLM)   return T_SLVV_2;
+	-- Convert each row of a matrix with 4 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_4(slm : T_SLM)   return T_SLVV_4;
+	-- Convert each row of a matrix with 8 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_8(slm : T_SLM)   return T_SLVV_8;
+	-- Convert each row of a matrix with 12 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_12(slm : T_SLM)  return T_SLVV_12;
+	-- Convert each row of a matrix with 16 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_16(slm : T_SLM)  return T_SLVV_16;
+	-- Convert each row of a matrix with 32 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_32(slm : T_SLM)  return T_SLVV_32;
+	-- Convert each row of a matrix with 64 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_64(slm : T_SLM)  return T_SLVV_64;
+	-- Convert each row of a matrix with 128 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_128(slm : T_SLM) return T_SLVV_128;
+	-- Convert each row of a matrix with 256 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_256(slm : T_SLM) return T_SLVV_256;
+	-- Convert each row of a matrix with 512 columns to an element; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slvv_512(slm : T_SLM) return T_SLVV_512;
 
-	-- Convert matrix to avector-vector: to_slvv_*
-	function to_slvv(slm : T_SLM)     return T_SLVV;                                      --
-	function to_slvv_2(slm : T_SLM)   return T_SLVV_2;                                    --
-	function to_slvv_4(slm : T_SLM)   return T_SLVV_4;                                    --
-	function to_slvv_8(slm : T_SLM)   return T_SLVV_8;                                    --
-	function to_slvv_12(slm : T_SLM)  return T_SLVV_12;                                   --
-	function to_slvv_16(slm : T_SLM)  return T_SLVV_16;                                   --
-	function to_slvv_32(slm : T_SLM)  return T_SLVV_32;                                   --
-	function to_slvv_64(slm : T_SLM)  return T_SLVV_64;                                   --
-	function to_slvv_128(slm : T_SLM) return T_SLVV_128;                                  --
-	function to_slvv_256(slm : T_SLM) return T_SLVV_256;                                  --
-	function to_slvv_512(slm : T_SLM) return T_SLVV_512;                                  --
+	-- Convert each row of a matrix to an unsigned number, as :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv(slm : T_SLM)     return T_SLUV;
+	-- Convert each row of a matrix with 2 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_2(slm : T_SLM)   return T_SLUV_2;
+	-- Convert each row of a matrix with 4 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_4(slm : T_SLM)   return T_SLUV_4;
+	-- Convert each row of a matrix with 8 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_8(slm : T_SLM)   return T_SLUV_8;
+	-- Convert each row of a matrix with 12 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_12(slm : T_SLM)  return T_SLUV_12;
+	-- Convert each row of a matrix with 16 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_16(slm : T_SLM)  return T_SLUV_16;
+	-- Convert each row of a matrix with 32 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_32(slm : T_SLM)  return T_SLUV_32;
+	-- Convert each row of a matrix with 64 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_64(slm : T_SLM)  return T_SLUV_64;
+	-- Convert each row of a matrix with 128 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_128(slm : T_SLM) return T_SLUV_128;
+	-- Convert each row of a matrix with 256 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_256(slm : T_SLM) return T_SLUV_256;
+	-- Convert each row of a matrix with 512 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_sluv_512(slm : T_SLM) return T_SLUV_512;
 
-	-- Convert matrix to avector-vector: to_sluv_*
-	function to_sluv(slm : T_SLM)     return T_SLUV;                                      --
-	function to_sluv_2(slm : T_SLM)   return T_SLUV_2;                                    --
-	function to_sluv_4(slm : T_SLM)   return T_SLUV_4;                                    --
-	function to_sluv_8(slm : T_SLM)   return T_SLUV_8;                                    --
-	function to_sluv_12(slm : T_SLM)  return T_SLUV_12;                                   --
-	function to_sluv_16(slm : T_SLM)  return T_SLUV_16;                                   --
-	function to_sluv_32(slm : T_SLM)  return T_SLUV_32;                                   --
-	function to_sluv_64(slm : T_SLM)  return T_SLUV_64;                                   --
-	function to_sluv_128(slm : T_SLM) return T_SLUV_128;                                  --
-	function to_sluv_256(slm : T_SLM) return T_SLUV_256;                                  --
-	function to_sluv_512(slm : T_SLM) return T_SLUV_512;                                  --
+	-- Convert each row of a matrix to a signed number, as :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv(slm : T_SLM)     return T_SLSV;
+	-- Convert each row of a matrix with 2 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_2(slm : T_SLM)   return T_SLSV_2;
+	-- Convert each row of a matrix with 4 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_4(slm : T_SLM)   return T_SLSV_4;
+	-- Convert each row of a matrix with 8 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_8(slm : T_SLM)   return T_SLSV_8;
+	-- Convert each row of a matrix with 12 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_12(slm : T_SLM)  return T_SLSV_12;
+	-- Convert each row of a matrix with 16 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_16(slm : T_SLM)  return T_SLSV_16;
+	-- Convert each row of a matrix with 32 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_32(slm : T_SLM)  return T_SLSV_32;
+	-- Convert each row of a matrix with 64 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_64(slm : T_SLM)  return T_SLSV_64;
+	-- Convert each row of a matrix with 128 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_128(slm : T_SLM) return T_SLSV_128;
+	-- Convert each row of a matrix with 256 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_256(slm : T_SLM) return T_SLSV_256;
+	-- Convert each row of a matrix with 512 columns to a number; see :vhdl:func:`to_slvv(T_SLM)`.
+	function to_slsv_512(slm : T_SLM) return T_SLSV_512;
 
-	-- Convert matrix to avector-vector: to_slsv_*
-	function to_slsv(slm : T_SLM)     return T_SLSV;                                      --
-	function to_slsv_2(slm : T_SLM)   return T_SLSV_2;                                    --
-	function to_slsv_4(slm : T_SLM)   return T_SLSV_4;                                    --
-	function to_slsv_8(slm : T_SLM)   return T_SLSV_8;                                    --
-	function to_slsv_12(slm : T_SLM)  return T_SLSV_12;                                   --
-	function to_slsv_16(slm : T_SLM)  return T_SLSV_16;                                   --
-	function to_slsv_32(slm : T_SLM)  return T_SLSV_32;                                   --
-	function to_slsv_64(slm : T_SLM)  return T_SLSV_64;                                   --
-	function to_slsv_128(slm : T_SLM) return T_SLSV_128;                                  --
-	function to_slsv_256(slm : T_SLM) return T_SLSV_256;                                  --
-	function to_slsv_512(slm : T_SLM) return T_SLSV_512;                                  --
+	-- Convert a flat vector to a matrix of ``ROWS`` rows and ``COLS`` columns.
+	--
+	-- The element ``(i, j)`` is the bit ``slv(i * COLS + j)``, so row ``0`` is in the least significant bits of a
+	-- descending vector. Further bits are ignored. Both ranges of the matrix are descending to ``0``.
+	function to_slm(slv  : std_logic_vector; ROWS : positive; COLS : positive) return T_SLM;
+	-- Convert a flat vector to a matrix, as the function above.
+	function to_slm(us   : unsigned;         ROWS : positive; COLS : positive) return T_SLM;
+	-- Convert a flat vector to a matrix, as the function above.
+	function to_slm(s    : signed;           ROWS : positive; COLS : positive) return T_SLM;
+	-- Convert a vector of vectors to a matrix: element ``i`` is row ``i``. The ranges of vector and elements are kept.
+	function to_slm(slvv : T_SLVV)  return T_SLM;
+	-- Convert a vector of unsigned numbers to a matrix, as :vhdl:func:`to_slm(T_SLVV)`.
+	function to_slm(sluv : T_SLUV)  return T_SLM;
+	-- Convert a vector of signed numbers to a matrix, as :vhdl:func:`to_slm(T_SLVV)`.
+	function to_slm(slsv : T_SLSV)  return T_SLM;
 
-
-	-- Convert vector-vector to matrix: to_slm
-	function to_slm(slv  : std_logic_vector; ROWS : positive; COLS : positive) return T_SLM; -- create matrix from vector
-	function to_slm(us   : unsigned;         ROWS : positive; COLS : positive) return T_SLM; -- create matrix from vector
-	function to_slm(s    : signed;           ROWS : positive; COLS : positive) return T_SLM; -- create matrix from vector
-	function to_slm(slvv : T_SLVV)  return T_SLM;                                            -- create matrix from vector-vector
-	function to_slm(sluv : T_SLUV)  return T_SLM;                                            -- create matrix from vector-vector
-	function to_slm(slsv : T_SLSV)  return T_SLM;                                            -- create matrix from vector-vector
-
-	-- Change vector direction
+	-- Change the direction of the range, but keep the order of the elements from left to right.
+	--
+	-- For example, the range ``2 downto 0`` becomes ``0 to 2``, so element ``2`` becomes element ``0``.
 	function dir(slvv : T_SLVV)     return T_SLVV;
+	-- Change the direction of the range, as the function above.
 	function dir(sluv : T_SLUV)     return T_SLUV;
+	-- Change the direction of the range, as the function above.
 	function dir(slsv : T_SLSV)     return T_SLSV;
 
-	-- Reverse vector elements
+	-- Reverse the order of the elements, but keep the range.
+	--
+	-- The first element becomes the last one. The elements themselves aren't changed. The lowest index must be ``0``.
 	function rev(slvv : T_SLVV)     return T_SLVV;
+	-- Reverse the order of the elements, as the function above.
 	function rev(sluv : T_SLUV)     return T_SLUV;
+	-- Reverse the order of the elements, as the function above.
 	function rev(slsv : T_SLSV)     return T_SLSV;
 
-	-- TODO:
+	-- Extend a matrix to ``size`` rows.
+	--
+	-- The rows of ``slm`` keep their indices, and the other rows are filled with ``'0'``. Both ranges of the result are
+	-- descending, and the indices of the columns are kept.
+	--
+	-- .. attention::
+	--
+	--    The function can't remove rows: ``size`` must be greater than the highest row index of ``slm``.
 	function resize(slm : T_SLM; size : positive) return T_SLM;
 
-	-- to_string
+	-- Format bytes as hexadecimal numbers from left to right, separated by ``sep``, e.g. ``12:AB:0F``. If ``sep`` is
+	-- ``NUL``, there is no separator.
 	function to_string(slvv : T_SLVV_8; sep : character := ':') return string;
-	function to_string(slm : T_SLM; groups : positive := 4; format : character := 'b') return string;
+	-- Format a matrix as binary numbers with one line per row, starting with the lowest row index. The result starts and
+	-- ends with a line break.
+	--
+	-- .. attention::
+	--
+	--    The number of columns must be a multiple of ``groups``. Otherwise, the last column is missing in each line: the
+	--    row ``001101`` is formatted as ``0011 0`` in groups of 4 columns.
+	function to_string(
+		slm    : T_SLM;            -- The matrix to format.
+		groups : positive := 4;    -- The number of columns in a group; groups are separated by a space.
+		format : character := 'b'  -- Only ``'b'`` is supported, else the result is ``Format not supported.``
+	) return string;
+
+	-- FIXME: genVector: provide also for SLUV, SLSV
+	-- FIXME: add binary operators for SLVV, SLUV, SLSV
+	-- FIXME: add unary operators
+	-- TODO: resize
 end package vectors;
 
 

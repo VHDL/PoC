@@ -38,7 +38,7 @@ New in v3.2.0 (unreleased)
     * :ref:`PKG/ProtectedTypes` (new page)
     * :ref:`PKG/strings`
     * :ref:`PKG/utils`
-    * :ref:`PKG/vectors`
+    * :ref:`PKG/vectors`: each declaration is documented.
 
   * The page of the context :ref:`PoC.common <PKG/common>` draws the packages' dependencies.
   * The page of the package ``fileio``, which was removed in v2.1.0, is removed.

@@ -14,9 +14,6 @@
 PoC.vectors Package
 ===================
 
-Vectors of vectors (``T_SLVV_***``) and matrices of bits (:vhdl:type:`T_SLM`), with functions to assign, read, slice and
-convert rows and columns.
-
 .. vhdl:current-library:: PoC
    :design: PoC
 
